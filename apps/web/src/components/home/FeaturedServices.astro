@@ -1,0 +1,61 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { servicePages } from '../../data/services';
+---
+
+<section class="section container-shell section--tight">
+  <SectionHeading
+    eyebrow="02 / What we make"
+    titlePrefix="One partner."
+    titleAccent="Many possibilities."
+    note="The printed essentials for growing businesses, memorable occasions and brands that care about the details."
+    linkHref="/services/"
+    linkLabel="View all services"
+  />
+
+  <div class="services-panel">
+    {
+      servicePages.map((service, index) => (
+        <a
+          class="service-item"
+          href={`/services/${service.slug}/`}
+          data-reveal
+          style={`--reveal-delay:${index * 55}ms`}
+        >
+          <span class="service-no">0{index + 1}</span>
+          <h3>{service.navTitle}</h3>
+          <p>{service.intro}</p>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<section class="container-shell section--tight">
+  <div class="feature-band" data-reveal>
+    <div class="feature-copy">
+      <div class="eyebrow">03 / Corporate & festive gifting</div>
+      <h2>
+        A thoughtful gift<br />
+        goes a <em>long way.</em>
+      </h2>
+      <p>
+        Useful products, considered combinations and a presentation that feels special. Bring us your occasion or brand brief and let's put something together.
+      </p>
+      <a class="button button--accent" href="/services/corporate-gifting/">
+        Explore gifting <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <a class="feature-photo" href="/gifting/" aria-label="Explore corporate gifting">
+      <img
+        src="https://images.unsplash.com/photo-1549465220-1a8c9238b2a0?auto=format&fit=crop&w=1400&q=85"
+        alt="Gift packages arranged for a celebration"
+        width="1400"
+        height="1080"
+        loading="lazy"
+      />
+    </a>
+  </div>
+</section>

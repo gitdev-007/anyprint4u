@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anyprint4ufrontend.vercel.app/sitemap.xml

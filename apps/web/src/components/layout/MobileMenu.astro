@@ -1,0 +1,22 @@
+---
+import type { NavLinkItem } from '../../data/site';
+
+interface Props {
+  links: NavLinkItem[];
+  current?: string;
+}
+
+const { links, current = '' } = Astro.props;
+---
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+  {
+    links.map((link) => (
+      <a class:list={[{ active: current === link.key }]} href={link.href}>
+        {link.label}
+        <span aria-hidden="true">↗</span>
+      </a>
+    ))
+  }
+  <a href="/contact/" class="mobile-nav-cta">Tell us about your project ↗</a>
+</nav>

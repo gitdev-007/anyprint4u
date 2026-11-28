@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import ContactForm from '../../components/forms/ContactForm';
+---
+
+<BaseLayout
+  title="Contact & Enquiries | Shree Computers & Printers"
+  current="contact"
+  description="Request a printing, packaging or corporate gifting quote from Shree Computers & Printers in Jaipur."
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+    <div class="page-hero-grid">
+      <div>
+        <div class="eyebrow">Start a conversation</div>
+        <h1>
+          Tell us what<br />
+          you have in <em>mind.</em>
+        </h1>
+      </div>
+      <p class="page-hero-copy">
+        A few details are enough to get the conversation started. Share your requirement and we'll take it from there.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <div class="contact-layout">
+      <div class="contact-sidebar" data-reveal>
+        <div class="eyebrow">We'd love to hear from you</div>
+        <h2>
+          Let's make<br />
+          <em>it happen.</em>
+        </h2>
+        <p>
+          Whether you know exactly what you need or are still figuring out the best format, tell us about the project.
+        </p>
+        <div class="contact-meta">
+          <strong>SHREE COMPUTERS & PRINTERS</strong>
+          <br />
+          Jaipur, Rajasthan, India
+          <br />
+          <br />
+          Phone, WhatsApp, email and shop address can be added here once confirmed.
+        </div>
+      </div>
+
+      <ContactForm client:load />
+    </div>
+  </section>
+</BaseLayout>

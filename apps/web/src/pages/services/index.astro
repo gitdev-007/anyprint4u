@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import ServiceGrid from '../../components/services/ServiceGrid.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import { servicePages } from '../../data/services';
+---
+
+<BaseLayout
+  title="Printing, Packaging & Design Services in Jaipur | Shree Computers & Printers"
+  current="services"
+  description="Explore visiting cards, flyers, brochures, packaging cartons, labels, business stationery, posters, banners, graphic design and corporate gifting in Jaipur."
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
+    <div class="page-hero-grid">
+      <div>
+        <div class="eyebrow">Print, packaging, gifting & design</div>
+        <h1>
+          Good work starts<br />with <em>good details.</em>
+        </h1>
+      </div>
+      <p class="page-hero-copy">
+        From a crisp batch of visiting cards to coordinated business stationery, product cartons or corporate gift sets, find the right service for your project.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <div class="services-panel mb-16">
+      {
+        servicePages.map((service, index) => (
+          <a
+            class="service-item"
+            href={`/services/${service.slug}/`}
+            data-reveal
+            style={`--reveal-delay:${index * 55}ms`}
+          >
+            <span class="service-no">0{index + 1}</span>
+            <h3>{service.navTitle}</h3>
+            <p>{service.intro}</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <ServiceGrid services={servicePages} />
+  </section>
+
+  <section class="section container-shell">
+    <div class="page-intro">
+      <h2>Not sure where to start?</h2>
+      <div>
+        <p>
+          Tell us what you are trying to make, how it will be used and the approximate quantity you have in mind. We can help you choose the paper weight, carton structure, finish and production path.
+        </p>
+        <a class="button button--accent mt-4" href="/contact/">
+          Talk through your project <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Custom specifications welcome"
+    headingLine1="Ready when"
+    headingAccent="you are."
+    body="Send us your brief or existing artwork and our Jaipur studio team will respond with next steps."
+    buttonHref="/contact/"
+    buttonLabel="Start an enquiry"
+  />
+</BaseLayout>

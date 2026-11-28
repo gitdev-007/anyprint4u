@@ -1,0 +1,21 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+const doubled = [...items, ...items];
+---
+
+<div class="marquee-band" aria-label="Services overview ticker">
+  <div class="marquee-track">
+    {
+      doubled.map((item) => (
+        <span class="marquee-item">
+          <span>{item}</span>
+          <span class="marquee-dot" aria-hidden="true"></span>
+        </span>
+      ))
+    }
+  </div>
+</div>

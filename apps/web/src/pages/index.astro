@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Intro from '../components/home/Intro.astro';
+import FeaturedWork from '../components/home/FeaturedWork.astro';
+import FeaturedServices from '../components/home/FeaturedServices.astro';
+import Process from '../components/home/Process.astro';
+import HomeCTA from '../components/home/HomeCTA.astro';
+---
+
+<BaseLayout
+  title="Shree Computers & Printers | Printing, Packaging & Gifting in Jaipur"
+  current="home"
+  description="Commercial printing, graphic design, packaging and corporate gifting in Jaipur, Rajasthan. Shree Computers & Printers helps bring your ideas into the real world."
+>
+  <Hero />
+  <Intro />
+  <FeaturedWork />
+  <FeaturedServices />
+  <Process />
+  <HomeCTA />
+</BaseLayout>

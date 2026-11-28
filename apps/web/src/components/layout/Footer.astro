@@ -1,0 +1,65 @@
+---
+import { siteConfig } from '../../data/site';
+import { servicePages } from '../../data/services';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container-shell">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="/">
+        <span class="brand-symbol" aria-hidden="true">S</span>
+        <span class="brand-name">
+          {siteConfig.shortBrand}
+          <span>{siteConfig.tagline}</span>
+        </span>
+      </a>
+
+      <div class="footer-statement">
+        Good ideas deserve<br />
+        <em>good print.</em>
+      </div>
+
+      <a class="footer-contact" href="/contact/">
+        Have a project in mind?
+        <strong>Let's talk ↗</strong>
+      </a>
+    </div>
+
+    <div class="footer-links-row">
+      <div>
+        <h4>Navigation</h4>
+        <div class="footer-links-list">
+          <a href="/">Home</a>
+          <a href="/work/">Work</a>
+          <a href="/services/">Services</a>
+          <a href="/gifting/">Gifting</a>
+          <a href="/studio/">Studio</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <div class="footer-links-list">
+          {
+            servicePages.map((service) => (
+              <a href={`/services/${service.slug}/`}>{service.navTitle}</a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-current-year>{currentYear}</span> Shree Computers & Printers</span>
+      <span>Jaipur, Rajasthan</span>
+      <div class="flex items-center gap-4">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>

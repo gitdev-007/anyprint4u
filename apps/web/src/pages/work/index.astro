@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import PortfolioGallery from '../../components/portfolio/PortfolioGallery.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import { portfolioProjects } from '../../data/portfolio';
+---
+
+<BaseLayout
+  title="Selected Work | Shree Computers & Printers"
+  current="work"
+  description="Explore print, packaging and corporate gifting concepts from Shree Computers & Printers in Jaipur."
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Work' }]} />
+    <div class="page-hero-grid">
+      <div>
+        <div class="eyebrow">A selection of what we make</div>
+        <h1>
+          Made to be <em>remembered.</em>
+        </h1>
+      </div>
+      <p class="page-hero-copy">
+        Print is something people can touch, keep and pass along. Explore the formats, finishes and details that help a brand show up in the real world.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <PortfolioGallery items={portfolioProjects} />
+  </section>
+
+  <CTASection
+    eyebrow="Have a project in mind?"
+    headingLine1="Let's make"
+    headingAccent="something yours."
+    body="Share your idea, quantity and preferred finish. We'll help you take it forward."
+    buttonHref="/contact/"
+    buttonLabel="Request a quote"
+  />
+</BaseLayout>

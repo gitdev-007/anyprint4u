@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.astro/
+build/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Environment variables (keep all secrets private)
+.env
+.env.*
+!.env.example
+
+# Testing & coverage
+coverage/
+.nyc_output/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

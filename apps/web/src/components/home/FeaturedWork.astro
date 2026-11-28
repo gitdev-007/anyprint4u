@@ -1,0 +1,30 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import WorkCard from '../portfolio/WorkCard.astro';
+import { portfolioProjects } from '../../data/portfolio';
+
+const featured = portfolioProjects.slice(0, 3);
+---
+
+<section class="section container-shell">
+  <SectionHeading
+    eyebrow="01 / Selected work"
+    titlePrefix="Print that makes"
+    titleAccent="an impression."
+    note="A considered look at the print, packaging and gifting possibilities we can help bring to life."
+    linkHref="/work/"
+    linkLabel="View all work"
+  />
+
+  <div class="work-grid">
+    {
+      featured.map((project, index) => (
+        <WorkCard
+          project={project}
+          subtitle={`${project.label} · Illustrative showcase`}
+          delayMs={index * 100}
+        />
+      ))
+    }
+  </div>
+</section>

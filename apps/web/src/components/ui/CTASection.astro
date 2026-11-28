@@ -1,0 +1,31 @@
+---
+interface Props {
+  eyebrow: string;
+  headingLine1: string;
+  headingAccent: string;
+  body: string;
+  buttonHref: string;
+  buttonLabel: string;
+}
+
+const { eyebrow, headingLine1, headingAccent, body, buttonHref, buttonLabel } = Astro.props;
+---
+
+<section class="cta-section">
+  <div class="container-shell cta-layout" data-reveal>
+    <div>
+      <div class="eyebrow">{eyebrow}</div>
+      <h2>
+        {headingLine1}
+        <br />
+        <em>{headingAccent}</em>
+      </h2>
+    </div>
+    <div>
+      <p>{body}</p>
+      <a class="button" href={buttonHref}>
+        {buttonLabel} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>

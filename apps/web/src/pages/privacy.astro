@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/layout/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy | Shree Computers & Printers"
+  description="Privacy practices for enquiries submitted through the Shree Computers & Printers website."
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+    <div class="eyebrow">Legal</div>
+    <h1>Privacy <em>Policy.</em></h1>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <div class="max-w-3xl space-y-6 text-sm text-[#54514b] leading-relaxed">
+      <p>
+        Shree Computers & Printers ("we", "our") collects contact and project details that you voluntarily submit through our enquiry form — including your name, phone number, optional email address, requested service, approximate quantity and project notes.
+      </p>
+      <p>
+        We use this information solely to respond to your printing, packaging, graphic design or corporate gifting request and to coordinate quotation discussions. We do not sell or rent customer enquiry details to third-party marketers.
+      </p>
+      <p>
+        Enquiry records are transmitted securely over HTTPS and stored in our database for customer follow-up. If you would like your submitted enquiry details updated or removed, please contact us directly through the enquiry page.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

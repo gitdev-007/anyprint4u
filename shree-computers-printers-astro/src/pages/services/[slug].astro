@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { servicePages } from '../../data';
+
+export function getStaticPaths() {
+  return servicePages.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const splitAt = service.title.toLowerCase().indexOf(service.accent.toLowerCase());
+const before = service.title.slice(0, splitAt);
+const accent = service.title.slice(splitAt, splitAt + service.accent.length);
+const after = service.title.slice(splitAt + service.accent.length);
+---
+<BaseLayout title={`${service.navTitle} | Shree Computers & Printers`} current="services" description={service.intro}>
+  <section class="page-hero container-shell">
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span>{service.navTitle}</span></div>
+    <div class="page-hero-grid"><div><div class="eyebrow">{service.category} / Shree Print Studio</div><h1>{before}<em>{accent}</em>{after}</h1></div><p class="page-hero-copy">{service.intro}</p></div>
+  </section>
+  <section class="container-shell">
+    <img class="page-banner" src={service.image} alt={`${service.navTitle} visual reference`} />
+  </section>
+  <section class="container-shell">
+    <div class="page-intro"><h2>{service.introHeading}</h2><p>{service.introText}</p></div>
+  </section>
+  <section class="section container-shell section--tight">
+    <div class="section-head"><div><div class="eyebrow">Explore the possibilities</div><h2>Made for <em>your brief.</em></h2></div><p class="section-note">These are starting points. Share what you have in mind and we can discuss the right specifications.</p></div>
+    <div class="detail-grid">
+      {service.products.map((item, index) => <article class="detail-card" data-reveal style={`--reveal-delay:${index * 80}ms`}><div class="detail-card-image"><img src={item.image} alt={item.title} loading="lazy" /></div><div class="detail-card-copy"><h3>{item.title}</h3><p>{item.text}</p></div></article>)}
+    </div>
+  </section>
+  <section class="cta-section"><div class="container-shell cta-layout"><div><div class="eyebrow">Let's discuss your requirements</div><h2>Let's make it<br /><em>work for you.</em></h2></div><div><p>Share the quantity, size, material or finish you have in mind. We'll take it from there.</p><a class="button" href={`/contact/?service=${encodeURIComponent(service.navTitle)}`}>Enquire about {service.navTitle} <span>↗</span></a></div></div></section>
+</BaseLayout>

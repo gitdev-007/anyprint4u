@@ -1,0 +1,187 @@
+import { useEffect, useState } from 'react';
+import type { ComponentProps } from 'react';
+import { siteConfig } from '../../data/site';
+import { ApiClientError, submitEnquiry } from '../../lib/api';
+import { DEFAULT_ENQUIRY_SOURCE } from '../../lib/constants';
+import { normalizePhoneInput, parseOptionalQuantity } from '../../lib/formatters';
+
+interface ContactFormProps {
+  initialService?: string;
+}
+
+export default function ContactForm({ initialService = '' }: ContactFormProps) {
+  const [selectedService, setSelectedService] = useState(initialService);
+  const [status, setStatus] = useState('');
+  const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get('service')?.trim();
+    if (serviceParam) {
+      const matched = siteConfig.serviceOptions.find(
+        (opt) => opt.toLowerCase() === serviceParam.toLowerCase(),
+      );
+      setSelectedService(matched ?? serviceParam);
+    }
+  }, []);
+
+  const handleSubmit: NonNullable<ComponentProps<'form'>['onSubmit']> = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    const name = String(data.get('name') ?? '').trim();
+    const phone = normalizePhoneInput(String(data.get('phone') ?? ''));
+    const email = String(data.get('email') ?? '').trim();
+    const service = String(data.get('service') ?? '').trim();
+    const quantity = parseOptionalQuantity(data.get('quantity'));
+    const message = String(data.get('message') ?? '').trim();
+
+    if (!name || !phone || !service || !message) {
+      setState('error');
+      setStatus('Please fill in your name, phone number, service, and project details.');
+      return;
+    }
+
+    const digitsOnly = phone.replace(/\D/g, '');
+    if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+      setState('error');
+      setStatus('Please provide a valid phone or WhatsApp number.');
+      return;
+    }
+
+    setState('sending');
+    setStatus('Submitting your enquiry…');
+
+    try {
+      const result = await submitEnquiry({
+        name,
+        phone,
+        email: email || undefined,
+        service,
+        quantity,
+        message,
+        source: DEFAULT_ENQUIRY_SOURCE,
+      });
+
+      setState('success');
+      setStatus(
+        result.message ||
+          'Thank you — your enquiry has been submitted successfully. Our Jaipur team will get back to you shortly.',
+      );
+      form.reset();
+      setSelectedService('');
+    } catch (error) {
+      setState('error');
+      if (error instanceof ApiClientError) {
+        setStatus(error.message);
+      } else {
+        setStatus('Something went wrong while sending your enquiry. Please try again.');
+      }
+    }
+  }
+
+  return (
+    <form className="form-panel" onSubmit={handleSubmit} noValidate>
+      <div className="form-grid">
+        <div className="form-field">
+          <label htmlFor="contact-name">Your name *</label>
+          <input
+            id="contact-name"
+            name="name"
+            autoComplete="name"
+            placeholder="Full name"
+            maxLength={120}
+            required
+          />
+        </div>
+
+        <div className="form-field">
+          <label htmlFor="contact-phone">Phone / WhatsApp *</label>
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="e.g. +91 98XXXXXXXX"
+            maxLength={30}
+            required
+          />
+        </div>
+
+        <div className="form-field">
+          <label htmlFor="contact-email">Email (optional)</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            maxLength={160}
+          />
+        </div>
+
+        <div className="form-field">
+          <label htmlFor="contact-quantity">Approximate quantity (optional)</label>
+          <input
+            id="contact-quantity"
+            name="quantity"
+            type="number"
+            min={1}
+            max={10000000}
+            step={1}
+            placeholder="e.g. 500"
+          />
+        </div>
+
+        <div className="form-field form-field--full">
+          <label htmlFor="contact-service">What do you need? *</label>
+          <select
+            id="contact-service"
+            name="service"
+            value={selectedService}
+            onChange={(e) => setSelectedService(e.target.value)}
+            required
+          >
+            <option value="" disabled>
+              Select a print, packaging or gifting service
+            </option>
+            {siteConfig.serviceOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+            {selectedService &&
+              !siteConfig.serviceOptions.includes(selectedService) && (
+                <option value={selectedService}>{selectedService}</option>
+              )}
+          </select>
+        </div>
+
+        <div className="form-field form-field--full">
+          <label htmlFor="contact-message">Tell us about your project *</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            placeholder="Paper weight, dimensions, finishes, packaging details, timeline or anything else we should know…"
+            maxLength={2000}
+            required
+          ></textarea>
+        </div>
+      </div>
+
+      <button
+        className="button button--accent form-submit"
+        type="submit"
+        disabled={state === 'sending'}
+      >
+        {state === 'sending' ? 'Sending enquiry…' : 'Send enquiry'}
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <p className={`form-status ${state}`} role="status" aria-live="polite">
+        {status}
+      </p>
+    </form>
+  );
+}

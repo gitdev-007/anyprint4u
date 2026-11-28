@@ -1,0 +1,15 @@
+---
+import WorkFilterGrid from './WorkFilterGrid';
+import type { PortfolioProject } from '../../data/portfolio';
+
+interface Props {
+  items: PortfolioProject[];
+}
+
+const { items } = Astro.props;
+---
+
+<WorkFilterGrid client:load items={items} />
+<p class="section-note mt-8">
+  The images on this preview are visual references, not confirmed client projects. Replace them with Shree's own completed work before launch.
+</p>

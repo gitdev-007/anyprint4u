@@ -1,0 +1,18 @@
+---
+interface Props {
+  direction?: 'up' | 'left' | 'right' | 'clip';
+  delayMs?: number;
+  class?: string;
+}
+
+const { direction = 'up', delayMs = 0, class: className = '' } = Astro.props;
+const revealAttr = direction === 'up' ? '' : direction;
+---
+
+<div
+  data-reveal={revealAttr}
+  style={delayMs > 0 ? `--reveal-delay:${delayMs}ms` : undefined}
+  class={className}
+>
+  <slot />
+</div>

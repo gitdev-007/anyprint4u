@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import ProductDetailGrid from '../../components/services/ProductDetailGrid.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import { servicePages } from '../../data/services';
+import type { ServicePageData } from '../../data/services';
+
+export function getStaticPaths() {
+  return servicePages.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServicePageData;
+}
+
+const { service } = Astro.props;
+const splitAt = service.title.toLowerCase().indexOf(service.accent.toLowerCase());
+const hasAccent = splitAt >= 0;
+const before = hasAccent ? service.title.slice(0, splitAt) : service.title;
+const accent = hasAccent ? service.title.slice(splitAt, splitAt + service.accent.length) : '';
+const after = hasAccent ? service.title.slice(splitAt + service.accent.length) : '';
+---
+
+<BaseLayout
+  title={service.seoTitle ?? `${service.navTitle} | Shree Computers & Printers`}
+  current="services"
+  description={service.seoDescription ?? service.intro}
+  ogImage={service.image}
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services/' },
+        { label: service.navTitle },
+      ]}
+    />
+    <div class="page-hero-grid">
+      <div>
+        <div class="eyebrow">{service.category} / Shree Print Studio</div>
+        <h1>
+          {before}
+          {hasAccent && <em>{accent}</em>}
+          {after}
+        </h1>
+      </div>
+      <p class="page-hero-copy">{service.intro}</p>
+    </div>
+  </section>
+
+  <section class="container-shell">
+    <img
+      class="page-banner"
+      src={service.image}
+      alt={`${service.navTitle} visual reference`}
+      width="1800"
+      height="840"
+    />
+  </section>
+
+  <section class="container-shell">
+    <div class="page-intro">
+      <h2>{service.introHeading}</h2>
+      <p>{service.introText}</p>
+    </div>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <div class="section-head" data-reveal>
+      <div>
+        <div class="eyebrow">Explore the possibilities</div>
+        <h2>
+          Made for <em>your brief.</em>
+        </h2>
+      </div>
+      <p class="section-note">
+        These are starting points. Share what you have in mind and we can discuss the right specifications.
+      </p>
+    </div>
+
+    <ProductDetailGrid products={service.products} />
+  </section>
+
+  <CTASection
+    eyebrow="Let's discuss your requirements"
+    headingLine1="Let's make it"
+    headingAccent="work for you."
+    body="Share the quantity, size, material or finish you have in mind. We'll take it from there."
+    buttonHref={`/contact/?service=${encodeURIComponent(service.navTitle)}`}
+    buttonLabel={`Enquire about ${service.navTitle}`}
+  />
+</BaseLayout>

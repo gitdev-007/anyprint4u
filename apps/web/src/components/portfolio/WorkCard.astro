@@ -1,0 +1,35 @@
+---
+import type { PortfolioProject } from '../../data/portfolio';
+
+interface Props {
+  project: PortfolioProject;
+  subtitle?: string;
+  delayMs?: number;
+}
+
+const { project, subtitle, delayMs = 0 } = Astro.props;
+---
+
+<a
+  class="work-card"
+  href={project.href}
+  data-reveal
+  style={delayMs > 0 ? `--reveal-delay:${delayMs}ms` : undefined}
+>
+  <div class="work-image">
+    <img
+      src={project.image}
+      alt={project.label}
+      width="1400"
+      height="1120"
+      loading="lazy"
+    />
+  </div>
+  <div class="work-meta">
+    <div>
+      <strong>{project.title}</strong>
+      <small>{subtitle ?? project.label}</small>
+    </div>
+    <span class="work-number">{project.number}</span>
+  </div>
+</a>

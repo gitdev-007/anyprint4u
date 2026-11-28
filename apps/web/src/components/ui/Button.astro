@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  variant?: 'dark' | 'light' | 'accent';
+  class?: string;
+}
+
+const { href, variant = 'dark', class: className = '' } = Astro.props;
+const variantClass =
+  variant === 'accent'
+    ? 'button--accent'
+    : variant === 'light'
+      ? 'button--light'
+      : '';
+---
+
+<a class:list={['button', variantClass, className]} href={href}>
+  <slot />
+  <span aria-hidden="true">↗</span>
+</a>

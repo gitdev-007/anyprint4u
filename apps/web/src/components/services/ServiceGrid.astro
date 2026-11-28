@@ -1,0 +1,14 @@
+---
+import type { ServicePageData } from '../../data/services';
+import ServiceCard from './ServiceCard.astro';
+
+interface Props {
+  services: ServicePageData[];
+}
+
+const { services } = Astro.props;
+---
+
+<div class="service-cards-grid">
+  {services.map((service, index) => <ServiceCard service={service} index={index} delayMs={index * 65} />)}
+</div>

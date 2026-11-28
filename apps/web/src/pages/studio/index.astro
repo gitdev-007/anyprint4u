@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+---
+
+<BaseLayout
+  title="About the Studio | Shree Computers & Printers Jaipur"
+  current="studio"
+  description="Meet Shree Computers & Printers, a local print and gifting partner in Jaipur."
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Studio' }]} />
+    <div class="page-hero-grid">
+      <div>
+        <div class="eyebrow">A local print partner</div>
+        <h1>
+          Good ideas deserve<br />
+          <em>good details.</em>
+        </h1>
+      </div>
+      <p class="page-hero-copy">
+        We bring design thinking and print production together for businesses, creators and celebrations in Jaipur.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-shell">
+    <img
+      class="page-banner"
+      src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=88"
+      alt="Bright, organised creative workspace"
+      width="1800"
+      height="840"
+    />
+  </section>
+
+  <section class="section container-shell">
+    <div class="studio-statement" data-reveal>
+      <p>
+        We believe the things people <em>touch, hold and keep</em> deserve the same thought as the ideas behind them.
+      </p>
+    </div>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <div class="section-head" data-reveal>
+      <div>
+        <div class="eyebrow">How we think</div>
+        <h2>
+          Make it useful.<br />
+          <em>Make it matter.</em>
+        </h2>
+      </div>
+      <p class="section-note">
+        Every project starts with understanding what you need and ends with attention to the details that make the final piece work.
+      </p>
+    </div>
+
+    <div class="studio-values">
+      <article class="studio-value" data-reveal>
+        <span class="kicker">01 / Understand</span>
+        <h3>Start with the purpose.</h3>
+        <p>
+          We begin with the job the printed piece needs to do — who it is for, where it will be used and what it should communicate.
+        </p>
+      </article>
+
+      <article class="studio-value" data-reveal style="--reveal-delay:100ms">
+        <span class="kicker">02 / Consider</span>
+        <h3>Get the details right.</h3>
+        <p>
+          Format, paper, material, quantity and finish all shape how the final result feels and performs.
+        </p>
+      </article>
+
+      <article class="studio-value" data-reveal style="--reveal-delay:200ms">
+        <span class="kicker">03 / Make</span>
+        <h3>Bring it into the world.</h3>
+        <p>
+          Thoughtful preparation and clear approvals help turn the brief into a finished piece you can use with confidence.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Based in Jaipur"
+    headingLine1="Let's make"
+    headingAccent="something good."
+    body="Have a print, packaging or gifting requirement? We'd be happy to hear about it."
+    buttonHref="/contact/"
+    buttonLabel="Get in touch"
+  />
+</BaseLayout>

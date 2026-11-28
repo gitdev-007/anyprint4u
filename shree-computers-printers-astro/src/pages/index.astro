@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { portfolioProjects, servicePages } from '../data';
+const featured = portfolioProjects.slice(0, 3);
+---
+<BaseLayout title="Shree Computers & Printers | Ideas, made tangible" current="home" description="Printing, packaging and corporate gifting in Jaipur. A thoughtful print partner for businesses, brands and celebrations.">
+  <section class="hero container-shell">
+    <div class="hero-topline" data-reveal>
+      <span class="eyebrow eyebrow--plain">Independent print & creative studio</span>
+      <span class="hero-location">Jaipur · Rajasthan · India</span>
+    </div>
+    <div class="hero-grid">
+      <div data-reveal>
+        <div class="kicker">Print / Design / Make</div>
+        <h1>Good ideas<br />deserve <em>great print.</em></h1>
+        <p class="hero-copy">From business cards and bold brochures to custom packaging and thoughtful gifts — we help bring your ideas into the real world.</p>
+        <div class="hero-actions">
+          <a class="button button--accent" href="/work/">Explore our work <span>↗</span></a>
+          <a class="button button--light" href="/contact/">Request a quote <span>↗</span></a>
+        </div>
+        <div class="hero-small">A print partner for businesses, creators & celebrations.</div>
+      </div>
+      <a class="hero-visual" href="/services/" aria-label="Explore Shree printing and design services" data-reveal="right">
+        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1600&q=88" alt="Paper stationery and printed notebooks arranged on a desk" fetchpriority="high" />
+        <span class="hero-visual-index">SHREE / PRINT STUDIO</span>
+        <span class="hero-visual-caption">Designed to be seen. Made to be held.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section container-shell">
+    <div class="section-head" data-reveal>
+      <div><div class="eyebrow">01 / Selected work</div><h2>Print that makes<br /><em>an impression.</em></h2></div>
+      <div class="section-note">A considered look at the print, packaging and gifting possibilities we can help bring to life.<br /><br /><a class="text-link" href="/work/">View all work ↗</a></div>
+    </div>
+    <div class="work-grid">
+      {featured.map((project, index) => <a class="work-card" href={project.href} data-reveal style={`--reveal-delay:${index * 100}ms`}>
+        <div class="work-image"><img src={project.image} alt={project.label} loading="lazy" /></div>
+        <div class="work-meta"><div><strong>{project.title}</strong><small>{project.label} · Illustrative showcase</small></div><span class="work-number">{project.number}</span></div>
+      </a>)}
+    </div>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <div class="section-head" data-reveal>
+      <div><div class="eyebrow">02 / What we make</div><h2>One partner.<br /><em>Many possibilities.</em></h2></div>
+      <p class="section-note">The printed essentials for growing businesses, memorable occasions and brands that care about the details.</p>
+    </div>
+    <div class="services-panel">
+      {servicePages.map((service, index) => <a class="service-item" href={`/services/${service.slug}/`} data-reveal style={`--reveal-delay:${index * 55}ms`}>
+        <span class="service-no">0{index + 1}</span><h3>{service.navTitle}</h3><p>{service.intro}</p><span class="service-arrow">↗</span>
+      </a>)}
+    </div>
+  </section>
+
+  <section class="container-shell section--tight">
+    <div class="feature-band" data-reveal>
+      <div class="feature-copy">
+        <div class="eyebrow">03 / Corporate & festive gifting</div>
+        <h2>A thoughtful gift<br />goes a <em>long way.</em></h2>
+        <p>Useful products, considered combinations and a presentation that feels special. Bring us your occasion or brand brief and let's put something together.</p>
+        <a class="button button--accent" href="/services/corporate-gifting/">Explore gifting <span>↗</span></a>
+      </div>
+      <a class="feature-photo" href="/gifting/" aria-label="Explore corporate gifting">
+        <img src="https://images.unsplash.com/photo-1549465220-1a8c9238b2a0?auto=format&fit=crop&w=1400&q=85" alt="Gift packages arranged for a celebration" loading="lazy" />
+      </a>
+    </div>
+  </section>
+
+  <section class="section container-shell">
+    <div class="section-head" data-reveal>
+      <div><div class="eyebrow">04 / A simple process</div><h2>From first idea<br />to final <em>print.</em></h2></div>
+      <p class="section-note">Clear steps, considered choices and a final result that feels right for your brief.</p>
+    </div>
+    <div class="process-grid">
+      {[
+        ['01 / SHARE', 'Start with the brief.', 'Tell us what you need, who it is for and what you want it to feel like.'],
+        ['02 / EXPLORE', 'Choose the right fit.', 'Discuss formats, paper, materials, finishes and quantities.'],
+        ['03 / APPROVE', 'Check every detail.', 'Review the artwork and specifications before production.'],
+        ['04 / MAKE', 'Bring it to life.', 'Your approved design becomes something to use, share and keep.'],
+      ].map((step, index) => <div class="process-step" data-reveal style={`--reveal-delay:${index * 70}ms`}><span class="step-index">{step[0]}</span><h3>{step[1]}</h3><p>{step[2]}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section container-shell">
+    <div class="studio-strip">
+      <a href="/studio/" class="studio-strip-image" data-reveal="left"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Bright creative studio workspace" loading="lazy" /></a>
+      <div class="studio-strip-copy" data-reveal="right">
+        <div class="eyebrow">05 / The studio</div>
+        <h2>Your local print partner, with <em>an eye for detail.</em></h2>
+        <p>Shree Computers & Printers brings design thinking and print production together for businesses, creators and celebrations in Jaipur. We believe the details matter — from the first draft to the feel of the final piece.</p>
+        <a class="text-link" href="/studio/">Meet Shree ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container-shell cta-layout" data-reveal>
+      <div><div class="eyebrow">06 / Start a conversation</div><h2>Have an idea?<br /><em>Let's make it real.</em></h2></div>
+      <div><p>Tell us what you are planning. We can help you figure out the format, finish and next step.</p><a class="button" href="/contact/">Start an enquiry <span>↗</span></a></div>
+    </div>
+  </section>
+</BaseLayout>

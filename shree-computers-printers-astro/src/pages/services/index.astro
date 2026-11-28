@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { servicePages } from '../../data';
+---
+<BaseLayout title="Printing & Design Services | Shree Computers & Printers" current="services">
+  <section class="page-hero container-shell">
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Services</span></div>
+    <div class="page-hero-grid"><div><div class="eyebrow">Print, packaging & more</div><h1>Good work starts<br />with <em>good details.</em></h1></div><p class="page-hero-copy">From one simple print job to a complete set of branded materials, find the service that fits your next idea.</p></div>
+  </section>
+  <section class="section container-shell section--tight">
+    <div class="services-panel">
+      {servicePages.map((service, index) => <a class="service-item" href={`/services/${service.slug}/`} data-reveal style={`--reveal-delay:${index * 65}ms`}><span class="service-no">0{index + 1}</span><h3>{service.navTitle}</h3><p>{service.intro}</p><span class="service-arrow">↗</span></a>)}
+    </div>
+  </section>
+  <section class="section container-shell"><div class="page-intro"><h2>Not sure where to start?</h2><p>Tell us what you are trying to make, how it will be used and the quantity you have in mind. We can help you narrow down the format, paper or material, finish and next step.</p></div><a class="button button--accent" href="/contact/">Talk through your project <span>↗</span></a></section>
+</BaseLayout>

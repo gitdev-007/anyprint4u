@@ -1,0 +1,31 @@
+---
+import type { ServiceProductItem } from '../../data/services';
+
+interface Props {
+  products: ServiceProductItem[];
+}
+
+const { products } = Astro.props;
+---
+
+<div class="detail-grid">
+  {
+    products.map((item, index) => (
+      <article class="detail-card" data-reveal style={`--reveal-delay:${index * 80}ms`}>
+        <div class="detail-card-image">
+          <img
+            src={item.image}
+            alt={item.alt ?? item.title}
+            width="900"
+            height="750"
+            loading="lazy"
+          />
+        </div>
+        <div class="detail-card-copy">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>

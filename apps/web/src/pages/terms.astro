@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/layout/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="Terms & Conditions | Shree Computers & Printers"
+  description="General terms governing enquiries, artwork approvals and print production at Shree Computers & Printers, Jaipur."
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Terms & Conditions' }]} />
+    <div class="eyebrow">Legal</div>
+    <h1>Terms & <em>Conditions.</em></h1>
+  </section>
+
+  <section class="section container-shell section--tight">
+    <div class="max-w-3xl space-y-6 text-sm text-[#54514b] leading-relaxed">
+      <p>
+        <strong>1. Quotations & Enquiries:</strong> Submissions sent through this website represent project enquiries rather than binding orders. Final pricing, timelines and stock availability are confirmed after reviewing exact artwork and specifications.
+      </p>
+      <p>
+        <strong>2. Artwork & Proof Approval:</strong> Customers remain responsible for verifying text accuracy, spelling, phone numbers, dimensions and layout before giving final production approval.
+      </p>
+      <p>
+        <strong>3. Color & Material Variations:</strong> Minor variations between digital screen previews (RGB) and printed ink on paper, cartons or gift items (CMYK / laser / UV) may occur due to substrate texture and lighting.
+      </p>
+      <p>
+        <strong>4. Intellectual Property:</strong> Customers confirm they hold rights to logos, typography and artwork provided for reproduction.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

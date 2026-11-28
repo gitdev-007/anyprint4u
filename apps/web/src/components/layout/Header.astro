@@ -1,0 +1,50 @@
+---
+import { siteConfig } from '../../data/site';
+import MobileMenu from './MobileMenu.astro';
+
+interface Props {
+  current?: string;
+}
+
+const { current = '' } = Astro.props;
+const links = siteConfig.navLinks;
+---
+
+<header class="site-header" id="top">
+  <div class="header-inner container-shell">
+    <a class="brand" href="/" aria-label="Shree Computers and Printers home">
+      <span class="brand-symbol" aria-hidden="true">S</span>
+      <span class="brand-name">
+        {siteConfig.shortBrand}
+        <span>{siteConfig.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {
+        links.map((link) => (
+          <a class:list={[{ active: current === link.key }, 'nav-link']} href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a class="header-cta" href="/contact/">
+      Start a project <span aria-hidden="true">↗</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <MobileMenu links={links} current={current} />
+</header>

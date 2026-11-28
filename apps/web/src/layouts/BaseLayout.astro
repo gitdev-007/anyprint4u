@@ -1,0 +1,94 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import BackToTop from '../components/layout/BackToTop.astro';
+import { siteConfig } from '../data/site';
+import { buildCanonicalUrl } from '../lib/seo';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+  noFooter?: boolean;
+  ogImage?: string;
+}
+
+const {
+  title = siteConfig.defaultTitle,
+  description = siteConfig.defaultDescription,
+  current = '',
+  noFooter = false,
+  ogImage = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85',
+} = Astro.props;
+
+const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f2ec" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter / Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <ClientRouter fallback="animate" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main" transition:animate="fade">
+      <slot />
+    </main>
+    {!noFooter && <Footer />}
+    <BackToTop />
+    <script>
+      import { cleanupMotion, initMotion } from '../scripts/motion';
+      import { closeMobileMenu, initNavigation } from '../scripts/navigation';
+      import { initInteractions } from '../scripts/interactions';
+
+      function bootPage() {
+        initMotion();
+        initNavigation();
+        initInteractions();
+      }
+
+      document.addEventListener('astro:before-swap', () => {
+        cleanupMotion();
+        closeMobileMenu();
+      });
+
+      document.addEventListener('astro:page-load', bootPage);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootPage, { once: true });
+      } else {
+        bootPage();
+      }
+    </script>
+  </body>
+</html>
