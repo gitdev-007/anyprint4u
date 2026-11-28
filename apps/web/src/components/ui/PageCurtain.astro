@@ -1,0 +1,59 @@
+---
+import RegistrationMark from './RegistrationMark.astro';
+---
+
+<div
+  id="shree-page-curtain"
+  class="page-curtain"
+  aria-hidden="true"
+  transition:persist="page-curtain"
+>
+  <!-- 4 Corner Crop Marks -->
+  <span class="crop-corner crop-corner--tl top-5 left-5" />
+  <span class="crop-corner crop-corner--tr top-5 right-5" />
+  <span class="crop-corner crop-corner--bl bottom-5 left-5" />
+  <span class="crop-corner crop-corner--br bottom-5 right-5" />
+
+  <!-- Top Row -->
+  <div class="flex items-center justify-between pt-2 px-3">
+    <div class="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
+      SHREE · NEXT PROOF
+    </div>
+    <div class="text-orange">
+      <RegistrationMark size={16} />
+    </div>
+    <div class="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
+      JAIPUR · PRINT STUDIO
+    </div>
+  </div>
+
+  <!-- Center Target Route Label + PROOF Stamp -->
+  <div class="flex items-center justify-center my-auto px-4">
+    <div class="relative inline-flex items-start gap-3">
+      <div
+        id="curtain-route-title"
+        class="text-[clamp(44px,8vw,108px)] font-black tracking-[-0.045em] leading-[0.9] uppercase text-ink text-center"
+      >
+        SHREE
+      </div>
+      <span class="curtain-proof-stamp -mt-2">PROOF</span>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Brand Color Control Bar -->
+  <div class="flex items-center justify-between pb-2 px-3">
+    <div class="flex items-center gap-1.5" aria-hidden="true">
+      <span class="w-6 h-2.5 bg-ink" />
+      <span class="w-6 h-2.5 bg-orange" />
+      <span class="w-6 h-2.5 bg-eblue" />
+      <span class="w-6 h-2.5 bg-spink" />
+      <span class="w-6 h-2.5 bg-ivory-deep border border-rule" />
+    </div>
+    <div class="text-orange">
+      <RegistrationMark size={16} />
+    </div>
+    <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-muted">
+      REGISTERING ROUTE
+    </div>
+  </div>
+</div>

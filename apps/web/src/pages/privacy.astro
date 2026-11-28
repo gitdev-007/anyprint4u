@@ -1,22 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/layout/Breadcrumb.astro';
+import RegistrationMark from '../components/ui/RegistrationMark.astro';
 ---
 
 <BaseLayout
   title="Privacy Policy | Shree Computers & Printers"
+  headerTheme="light"
   description="Privacy practices for enquiries submitted through the Shree Computers & Printers website."
 >
   <section class="page-hero container-shell">
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
-    <div class="eyebrow">Legal</div>
+    <div class="reg-label">
+      <span class="text-orange"><RegistrationMark size={14} /></span>
+      <span>[ Legal ]</span>
+    </div>
     <h1>Privacy <em>Policy.</em></h1>
   </section>
 
-  <section class="section container-shell section--tight">
-    <div class="max-w-3xl space-y-6 text-sm text-[#54514b] leading-relaxed">
+  <section class="pb-20 container-shell">
+    <div class="max-w-3xl space-y-6 text-sm text-[#4f4d47] leading-relaxed">
       <p>
-        Shree Computers & Printers ("we", "our") collects contact and project details that you voluntarily submit through our enquiry form — including your name, phone number, optional email address, requested service, approximate quantity and project notes.
+        Shree Computers &amp; Printers ("we", "our") collects contact and project details that you voluntarily submit through our enquiry form — including your name, phone number, optional email address, requested service, approximate quantity and project notes.
       </p>
       <p>
         We use this information solely to respond to your printing, packaging, graphic design or corporate gifting request and to coordinate quotation discussions. We do not sell or rent customer enquiry details to third-party marketers.

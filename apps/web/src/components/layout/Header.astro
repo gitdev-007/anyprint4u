@@ -5,20 +5,27 @@ import RegistrationMark from '../ui/RegistrationMark.astro';
 
 interface Props {
   current?: string;
-  darkOverHero?: boolean;
+  headerTheme?: 'dark' | 'light' | 'hero';
 }
 
-const { current = '', darkOverHero = false } = Astro.props;
+const { current = '', headerTheme = 'light' } = Astro.props;
 const links = siteConfig.navLinks;
+const initialDark = headerTheme === 'dark';
+const initialHero = headerTheme === 'hero';
 ---
 
 <header
-  class:list={['site-header', darkOverHero && 'site-header--hero']}
+  class:list={[
+    'site-header',
+    initialDark && 'is-dark-surface',
+    initialHero && 'is-transparent-hero',
+  ]}
   id="top"
+  transition:persist="site-header"
 >
   <div class="header-inner container-shell">
     <a class="brand" href="/" aria-label="Shree Computers and Printers home">
-      <span class="text-magentapress flex items-center justify-center">
+      <span class="text-orange flex items-center justify-center">
         <RegistrationMark size={20} />
       </span>
       <span class="brand-wordmark">
@@ -30,7 +37,11 @@ const links = siteConfig.navLinks;
     <nav class="desktop-nav" aria-label="Main navigation">
       {
         links.map((link) => (
-          <a class:list={[{ active: current === link.key }, 'nav-link']} href={link.href}>
+          <a
+            class:list={[{ active: current === link.key }, 'nav-link']}
+            href={link.href}
+            data-nav-key={link.key}
+          >
             {link.label}
           </a>
         ))
@@ -40,9 +51,10 @@ const links = siteConfig.navLinks;
     <div class="header-cta-wrap">
       <a
         href="/contact/"
+        data-header-cta
         class:list={[
           'pill-btn',
-          darkOverHero ? 'pill-btn--glass' : 'pill-btn--paper-outline',
+          initialHero || initialDark ? 'pill-btn--glass' : 'pill-btn--ivory-outline',
         ]}
       >
         <span class="pill-btn__icon">

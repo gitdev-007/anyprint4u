@@ -13,22 +13,22 @@ interface Props {
 const { eyebrow, headingLine1, headingAccent, body, buttonHref, buttonLabel } = Astro.props;
 ---
 
-<section class="dark-grid-surface py-20 lg:py-28 border-t border-white/10">
+<section class="dark-grid-surface py-20 lg:py-28 border-t border-ivory/10">
   <div class="container-shell flex flex-col lg:flex-row lg:items-end justify-between gap-10" data-reveal>
     <div>
-      <div class="reg-label reg-label--light mb-4">
-        <span class="text-cyanpress"><RegistrationMark size={14} /></span>
+      <div class="reg-label reg-label--ivory mb-4">
+        <span class="text-orange"><RegistrationMark size={14} /></span>
         <span>[ {eyebrow} ]</span>
       </div>
-      <h2 class="reg-heading reg-heading--lg text-white">
+      <h2 class="reg-heading reg-heading--lg text-ivory">
         {headingLine1}<br />
-        <span class="cmyk-gradient-text">{headingAccent}</span>
+        <span class="text-orange">{headingAccent}</span>
       </h2>
     </div>
 
     <div class="max-w-sm space-y-5">
-      <p class="text-sm text-white/75 leading-relaxed mb-0">{body}</p>
-      <a class="pill-btn pill-btn--light-solid" href={buttonHref}>
+      <p class="text-sm text-ivory/75 leading-relaxed mb-0">{body}</p>
+      <a class="pill-btn pill-btn--orange" href={buttonHref}>
         <span class="pill-btn__icon">
           <RegistrationMark size={13} />
         </span>

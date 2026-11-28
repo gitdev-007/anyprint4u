@@ -24,6 +24,7 @@ export interface SwatchServiceItem {
   name: string;
   tagline: string;
   color: string;
+  textColor: string;
   colorLabel: string;
   turnaround: string;
   moqNote: string;
@@ -81,7 +82,7 @@ export const siteConfig = {
         'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1800&q=85',
       alt: 'Editorial stationery and paper cards showcase (visual reference)',
       href: '/services/visiting-cards/',
-      color: '#ec1a92',
+      color: '#FF5A36',
     },
     {
       id: '02',
@@ -94,9 +95,9 @@ export const siteConfig = {
         'Custom printed cartons, bottle labels, waterproof stickers and pouches tailored cleanly to your dimensions and shelf presence.',
       image:
         'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Printed product boxes and packaging structure (visual reference)',
+      alt: 'Printed paper labels and tactile packaging stock (visual reference)',
       href: '/services/packaging/',
-      color: '#00a8e8',
+      color: '#444DCE',
     },
     {
       id: '03',
@@ -109,9 +110,9 @@ export const siteConfig = {
         'Thoughtfully assembled welcome kits, festive gift packages, personalized mugs, insulated flasks and executive stationery.',
       image:
         'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Curated corporate gifting boxes and hampers (visual reference)',
+      alt: 'Curated corporate gifting box and presentation (visual reference)',
       href: '/services/corporate-gifting/',
-      color: '#f5c518',
+      color: '#F2B8D4',
     },
     {
       id: '04',
@@ -126,7 +127,7 @@ export const siteConfig = {
         'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1800&q=85',
       alt: 'Multi-page brochure layout spread (visual reference)',
       href: '/services/flyers-brochures/',
-      color: '#ed5b3d',
+      color: '#FF5A36',
     },
     {
       id: '05',
@@ -141,7 +142,7 @@ export const siteConfig = {
         'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85',
       alt: 'Coordinated business stationery and notebook (visual reference)',
       href: '/services/business-stationery/',
-      color: '#4d5cbd',
+      color: '#444DCE',
     },
     {
       id: '06',
@@ -156,18 +157,18 @@ export const siteConfig = {
         'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1800&q=85',
       alt: 'Large format poster layouts and design collateral (visual reference)',
       href: '/services/posters-banners/',
-      color: '#00a8e8',
+      color: '#F2B8D4',
     },
   ] satisfies HeroProofItem[],
-  cmykTickerItems: [
-    { label: 'VISITING CARDS', sub: 'PRINT', color: '#00a8e8' },
-    { label: 'PACKAGING & CARTONS', sub: 'BOXES', color: '#ec1a92' },
-    { label: 'CORPORATE GIFTING', sub: 'HAMPERS', color: '#f5c518' },
-    { label: 'FLYERS & BROCHURES', sub: 'COLLATERAL', color: '#151518' },
-    { label: 'LABELS & STICKERS', sub: 'ADHESIVE', color: '#ed5b3d' },
-    { label: 'BUSINESS STATIONERY', sub: 'OFFICE', color: '#4d5cbd' },
-    { label: 'POSTERS & BANNERS', sub: 'DISPLAY', color: '#00a8e8' },
-    { label: 'GRAPHIC & PACKAGING DESIGN', sub: 'ARTWORK', color: '#ec1a92' },
+  brandTickerItems: [
+    { label: 'VISITING CARDS', sub: 'PRINT', bg: '#FF5A36', fg: '#FFFFFF' },
+    { label: 'PACKAGING & CARTONS', sub: 'BOXES', bg: '#444DCE', fg: '#F5F2EB' },
+    { label: 'CORPORATE GIFTING', sub: 'HAMPERS', bg: '#F2B8D4', fg: '#171717' },
+    { label: 'FLYERS & BROCHURES', sub: 'COLLATERAL', bg: '#F5F2EB', fg: '#171717' },
+    { label: 'LABELS & STICKERS', sub: 'ADHESIVE', bg: '#FF5A36', fg: '#FFFFFF' },
+    { label: 'BUSINESS STATIONERY', sub: 'OFFICE', bg: '#212121', fg: '#F5F2EB' },
+    { label: 'POSTERS & BANNERS', sub: 'DISPLAY', bg: '#444DCE', fg: '#F5F2EB' },
+    { label: 'GRAPHIC & PACKAGING DESIGN', sub: 'ARTWORK', bg: '#F2B8D4', fg: '#171717' },
   ],
   swatchServices: [
     {
@@ -175,8 +176,9 @@ export const siteConfig = {
       slug: 'visiting-cards',
       name: 'Visiting Cards',
       tagline: 'Business cards & executive introductions built on substantial stocks.',
-      color: '#00a8e8',
-      colorLabel: 'CYAN · PLATE 01',
+      color: '#FF5A36',
+      textColor: '#FFFFFF',
+      colorLabel: 'CREATIVE ORANGE · PLATE 01',
       turnaround: 'Jaipur Studio · Custom batch runs',
       moqNote: 'Single & multi-name team sets',
       included: [
@@ -193,8 +195,9 @@ export const siteConfig = {
       slug: 'packaging',
       name: 'Packaging & Labels',
       tagline: 'Printed cartons, labels, stickers and pouches calibrated for retail.',
-      color: '#ec1a92',
-      colorLabel: 'MAGENTA · PLATE 02',
+      color: '#444DCE',
+      textColor: '#F5F2EB',
+      colorLabel: 'ELECTRIC BLUE · PLATE 02',
       turnaround: 'Structural dielines & label rolls',
       moqNote: 'Custom sizes built to product dimensions',
       included: [
@@ -211,8 +214,9 @@ export const siteConfig = {
       slug: 'corporate-gifting',
       name: 'Corporate Gifting',
       tagline: 'Branded merchandise and curated gift hampers built for teams and clients.',
-      color: '#f5c518',
-      colorLabel: 'YELLOW · PLATE 03',
+      color: '#F2B8D4',
+      textColor: '#171717',
+      colorLabel: 'SOFT PINK · PLATE 03',
       turnaround: 'Onboarding, events & festive seasons',
       moqNote: 'Customized sets packed to order',
       included: [
@@ -229,8 +233,9 @@ export const siteConfig = {
       slug: 'flyers-brochures',
       name: 'Flyers & Brochures',
       tagline: 'Crisp folds and clean color spreads that put offers and catalogues first.',
-      color: '#4d5cbd',
-      colorLabel: 'COBALT · PLATE 04',
+      color: '#171717',
+      textColor: '#F5F2EB',
+      colorLabel: 'INK BLACK · PLATE 04',
       turnaround: 'Launches, retail & events',
       moqNote: 'A4, A5, DL & folded formats',
       included: [
@@ -247,8 +252,9 @@ export const siteConfig = {
       slug: 'business-stationery',
       name: 'Business Stationery',
       tagline: 'Everyday letterheads, envelopes, folders and pads held in tight register.',
-      color: '#ed5b3d',
-      colorLabel: 'VERMILION · PLATE 05',
+      color: '#FF5A36',
+      textColor: '#FFFFFF',
+      colorLabel: 'CREATIVE ORANGE · PLATE 05',
       turnaround: 'Matched paper & ink systems',
       moqNote: 'Full office identity stationery suites',
       included: [
@@ -265,8 +271,9 @@ export const siteConfig = {
       slug: 'custom-printing',
       name: 'Custom Print & Design',
       tagline: 'Graphic design, branding collateral and wide-format posters prepared for press.',
-      color: '#181817',
-      colorLabel: 'KEY · PLATE 06',
+      color: '#444DCE',
+      textColor: '#F5F2EB',
+      colorLabel: 'ELECTRIC BLUE · PLATE 06',
       turnaround: 'Design to finished press output',
       moqNote: 'Posters, banners & bespoke artwork',
       included: [
@@ -282,29 +289,33 @@ export const siteConfig = {
   pressPasses: [
     {
       num: '01',
-      plate: 'C',
-      color: '#00a8e8',
+      plate: '01',
+      bg: '#FF5A36',
+      fg: '#FFFFFF',
       title: 'Brief & Spec',
       description: 'We understand who receives the piece, select dimensions, paper stock or packaging format, and plan quantities.',
     },
     {
       num: '02',
-      plate: 'M',
-      color: '#ec1a92',
+      plate: '02',
+      bg: '#444DCE',
+      fg: '#F5F2EB',
       title: 'Artwork & Layout',
       description: 'Graphic layout, dielines, typography, color hierarchy and custom branding prepared accurately for press.',
     },
     {
       num: '03',
-      plate: 'Y',
-      color: '#f5c518',
+      plate: '03',
+      bg: '#F2B8D4',
+      fg: '#171717',
       title: 'Pre-Flight Proof',
       description: 'Bleed, safe margins, resolution and stock alignment are checked before a single sheet goes into production.',
     },
     {
       num: '04',
-      plate: 'K',
-      color: '#0a0a0b',
+      plate: '04',
+      bg: '#171717',
+      fg: '#F5F2EB',
       title: 'Press & Deliver',
       description: 'Controlled printing, crisp creasing, laser or box assembly, finished cleanly for distribution in Jaipur and beyond.',
     },

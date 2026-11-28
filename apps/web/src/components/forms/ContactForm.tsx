@@ -179,7 +179,7 @@ export default function ContactForm({
 
       <button
         className={`mt-5 w-full pill-btn ${
-          theme === 'dark' ? 'pill-btn--light-solid' : 'pill-btn--cmyk-dark'
+          theme === 'dark' ? 'pill-btn--orange' : 'pill-btn--ink-solid'
         }`}
         type="submit"
         disabled={state === 'sending'}

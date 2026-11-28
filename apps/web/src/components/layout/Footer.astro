@@ -6,45 +6,45 @@ import RegistrationMark from '../ui/RegistrationMark.astro';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-plate text-white border-t border-white/10 pt-16 pb-8">
+<footer class="bg-ink text-ivory border-t border-ivory/15 pt-16 pb-8">
   <div class="container-shell">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-ivory/15">
       <div class="lg:col-span-4 space-y-4">
         <a class="inline-flex items-center gap-2.5" href="/">
-          <span class="text-magentapress">
+          <span class="text-orange">
             <RegistrationMark size={20} />
           </span>
-          <span class="brand-wordmark text-white">
+          <span class="brand-wordmark text-ivory">
             {siteConfig.shortBrand}
-            <small class="text-white/55">{siteConfig.tagline}</small>
+            <small class="text-ivory/60">{siteConfig.tagline}</small>
           </span>
         </a>
-        <p class="text-sm text-white/65 max-w-xs leading-relaxed mb-0">
+        <p class="text-sm text-ivory/75 max-w-xs leading-relaxed mb-0">
           Commercial printing, packaging, custom stationery, graphic design and corporate gifting in Jaipur.
         </p>
       </div>
 
       <div class="lg:col-span-2 space-y-3">
-        <h3 class="font-mono-label text-white/50 m-0">Pages</h3>
-        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium">
-          <li><a href="/" class="hover:text-magentapress transition-colors">Home</a></li>
-          <li><a href="/work/" class="hover:text-magentapress transition-colors">Work</a></li>
-          <li><a href="/services/" class="hover:text-magentapress transition-colors">Services</a></li>
-          <li><a href="/gifting/" class="hover:text-magentapress transition-colors">Gifting</a></li>
-          <li><a href="/studio/" class="hover:text-magentapress transition-colors">Studio</a></li>
-          <li><a href="/contact/" class="hover:text-magentapress transition-colors">Contact</a></li>
+        <h3 class="font-mono-label text-ivory/55 m-0">Pages</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-ivory/90">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li><a href="/work/" class="hover:text-orange transition-colors">Work</a></li>
+          <li><a href="/services/" class="hover:text-orange transition-colors">Services</a></li>
+          <li><a href="/gifting/" class="hover:text-orange transition-colors">Gifting</a></li>
+          <li><a href="/studio/" class="hover:text-orange transition-colors">Studio</a></li>
+          <li><a href="/contact/" class="hover:text-orange transition-colors">Contact</a></li>
         </ul>
       </div>
 
       <div class="lg:col-span-3 space-y-3">
-        <h3 class="font-mono-label text-white/50 m-0">Services</h3>
-        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium">
+        <h3 class="font-mono-label text-ivory/55 m-0">Services</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-ivory/90">
           {
             servicePages.map((service) => (
               <li>
                 <a
                   href={`/services/${service.slug}/`}
-                  class="hover:text-cyanpress transition-colors"
+                  class="hover:text-spink transition-colors"
                 >
                   {service.navTitle}
                 </a>
@@ -55,15 +55,15 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <div class="lg:col-span-3 space-y-3">
-        <h3 class="font-mono-label text-white/50 m-0">Studio</h3>
-        <div class="text-xs text-white/75 space-y-2 leading-relaxed">
-          <div class="font-bold text-white">{siteConfig.brandName}</div>
+        <h3 class="font-mono-label text-ivory/55 m-0">Studio</h3>
+        <div class="text-xs text-ivory/80 space-y-2 leading-relaxed">
+          <div class="font-bold text-ivory">{siteConfig.brandName}</div>
           <div>{siteConfig.location}</div>
-          <div class="text-white/55">
+          <div class="text-ivory/60">
             Direct phone, email & address added once verified.
           </div>
           <div class="pt-2">
-            <a href="/contact/" class="inline-flex items-center gap-2 text-white font-semibold hover:text-yellowpress transition-colors">
+            <a href="/contact/" class="inline-flex items-center gap-2 text-orange font-semibold hover:text-ivory transition-colors">
               Start an enquiry ↗
             </a>
           </div>
@@ -71,13 +71,22 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="pt-6 pr-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-label text-white/50">
+    <!-- Brand Swatch Rule -->
+    <div class="grid grid-cols-5 h-1.5 w-full mt-6 mb-5 overflow-hidden" aria-hidden="true">
+      <span class="bg-ivory" />
+      <span class="bg-orange" />
+      <span class="bg-eblue" />
+      <span class="bg-spink" />
+      <span class="bg-ink-surface" />
+    </div>
+
+    <div class="pr-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-label text-ivory/60">
       <div>© <span data-current-year>{currentYear}</span> Shree Computers & Printers</div>
       <div class="flex flex-wrap items-center gap-6">
-        <a href="/privacy/" class="hover:text-white transition-colors">Privacy</a>
-        <a href="/terms/" class="hover:text-white transition-colors">Terms</a>
+        <a href="/privacy/" class="hover:text-ivory transition-colors">Privacy</a>
+        <a href="/terms/" class="hover:text-ivory transition-colors">Terms</a>
         <span data-jaipur-time>Jaipur · IST</span>
-        <a href="#top" class="text-white hover:text-magentapress transition-colors">Back to top ↑</a>
+        <a href="#top" class="text-ivory hover:text-orange transition-colors">Back to top ↑</a>
       </div>
     </div>
   </div>

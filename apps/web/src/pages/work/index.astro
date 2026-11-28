@@ -10,27 +10,30 @@ import { portfolioProjects } from '../../data/portfolio';
 <BaseLayout
   title="Selected Work | Shree Computers & Printers"
   current="work"
+  headerTheme="dark"
   description="Explore print, packaging and corporate gifting concepts from Shree Computers & Printers in Jaipur."
 >
-  <section class="page-hero container-shell">
-    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Work' }]} />
-    <div class="page-hero-grid">
-      <div>
-        <div class="reg-label">
-          <span class="text-magentapress"><RegistrationMark size={14} /></span>
-          <span>[ A selection of what we make ]</span>
+  <section class="dark-grid-surface page-hero border-b border-ivory/10">
+    <div class="container-shell">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Work' }]} />
+      <div class="page-hero-grid">
+        <div>
+          <div class="reg-label reg-label--ivory">
+            <span class="text-orange"><RegistrationMark size={14} /></span>
+            <span>[ A selection of what we make ]</span>
+          </div>
+          <h1 class="text-ivory">
+            Every job,<br />in <em>register.</em>
+          </h1>
         </div>
-        <h1>
-          Every job,<br />in <em>register.</em>
-        </h1>
+        <p class="page-hero-copy">
+          Print is something people can touch, keep and pass along. Explore the formats, cartons, stationery suites and gifting concepts we bring to life.
+        </p>
       </div>
-      <p class="page-hero-copy">
-        Print is something people can touch, keep and pass along. Explore the formats, cartons, stationery suites and gifting concepts we bring to life.
-      </p>
     </div>
   </section>
 
-  <section class="pb-20 lg:pb-28 container-shell">
+  <section class="py-16 lg:py-24 container-shell">
     <PortfolioGallery items={portfolioProjects} />
   </section>
 

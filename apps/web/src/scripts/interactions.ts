@@ -1,4 +1,5 @@
 import './navigation';
+import { syncHeaderForRoute } from './navigation';
 
 function updateBackToTopVisibility(): void {
   const btn = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
@@ -7,9 +8,11 @@ function updateBackToTopVisibility(): void {
 }
 
 function updateHeaderScrolledState(): void {
-  const header = document.querySelector<HTMLElement>('.site-header--hero');
-  if (!header) return;
-  header.classList.toggle('is-scrolled', window.scrollY > 80);
+  const main = document.querySelector<HTMLElement>('#main');
+  const theme = main?.dataset.headerTheme;
+  if (theme === 'hero') {
+    syncHeaderForRoute();
+  }
 }
 
 function updateJaipurClock(): void {

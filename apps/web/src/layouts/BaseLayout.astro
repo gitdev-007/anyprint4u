@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import BackToTop from '../components/layout/BackToTop.astro';
+import PageCurtain from '../components/ui/PageCurtain.astro';
 import { siteConfig } from '../data/site';
 import { buildCanonicalUrl } from '../lib/seo';
 import '../styles/global.css';
@@ -12,7 +13,7 @@ interface Props {
   description?: string;
   current?: string;
   noFooter?: boolean;
-  darkHeader?: boolean;
+  headerTheme?: 'hero' | 'dark' | 'light';
   ogImage?: string;
 }
 
@@ -21,7 +22,7 @@ const {
   description = siteConfig.defaultDescription,
   current = '',
   noFooter = false,
-  darkHeader = false,
+  headerTheme = 'light',
   ogImage = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85',
 } = Astro.props;
 
@@ -33,7 +34,7 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f2f0ea" />
+    <meta name="theme-color" content="#F5F2EB" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -59,31 +60,122 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script is:inline>
+      try {
+        if (
+          sessionStorage.getItem('shree_intro_seen') === '1' ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('shree-intro-done');
+        }
+      } catch {}
+    </script>
     <ClientRouter fallback="animate" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={current} darkOverHero={darkHeader} />
-    <main id="main" transition:animate="fade">
+    <Header current={current} headerTheme={headerTheme} />
+    <PageCurtain />
+
+    <main id="main" data-header-theme={headerTheme}>
       <slot />
     </main>
+
     {!noFooter && <Footer />}
     <BackToTop />
+
     <script>
       import { cleanupMotion, initMotion } from '../scripts/motion';
-      import { closeMobileMenu, initNavigation } from '../scripts/navigation';
+      import { closeMobileMenu, initNavigation, syncHeaderForRoute } from '../scripts/navigation';
       import { initInteractions } from '../scripts/interactions';
 
-      function bootPage() {
-        initMotion();
-        initNavigation();
-        initInteractions();
+      function routeTitleFromPath(pathname: string): string {
+        const clean = pathname.replace(/\/+$/, '') || '/';
+        if (clean === '/') return 'HOME';
+        if (clean.startsWith('/work')) return 'WORK';
+        if (clean.startsWith('/services/')) {
+          const slug = clean.split('/').pop() || 'SERVICES';
+          return slug.replace(/-/g, ' ').toUpperCase();
+        }
+        if (clean.startsWith('/services')) return 'SERVICES';
+        if (clean.startsWith('/gifting')) return 'GIFTING';
+        if (clean.startsWith('/studio')) return 'STUDIO';
+        if (clean.startsWith('/contact')) return 'CONTACT';
+        if (clean.startsWith('/privacy')) return 'PRIVACY';
+        if (clean.startsWith('/terms')) return 'TERMS';
+        return 'SHREE PRINT';
       }
+
+      document.addEventListener('astro:before-preparation', (rawEvent: Event) => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const curtain = document.getElementById('shree-page-curtain');
+        const label = document.getElementById('curtain-route-title');
+        if (reduceMotion || !curtain) return;
+
+        const ev = rawEvent as Event & {
+          to?: URL;
+          loader?: () => Promise<void>;
+        };
+
+        if (label && ev.to) {
+          label.textContent = routeTitleFromPath(ev.to.pathname);
+        }
+
+        curtain.classList.add('no-anim');
+        curtain.classList.remove('is-leaving', 'is-covering');
+        void curtain.offsetHeight;
+        curtain.classList.remove('no-anim');
+        curtain.classList.add('is-covering');
+
+        if (typeof ev.loader === 'function') {
+          const originalLoader = ev.loader;
+          ev.loader = async () => {
+            await Promise.all([
+              originalLoader(),
+              new Promise((resolve) => window.setTimeout(resolve, 340)),
+            ]);
+          };
+        }
+      });
 
       document.addEventListener('astro:before-swap', () => {
         cleanupMotion();
         closeMobileMenu();
       });
+
+      function dismissStaleSplash() {
+        const splash = document.getElementById('shree-splash');
+        try {
+          if (
+            sessionStorage.getItem('shree_intro_seen') === '1' ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ) {
+            document.documentElement.classList.add('shree-intro-done');
+            splash?.classList.add('is-done');
+          }
+        } catch {}
+      }
+
+      document.addEventListener('astro:after-swap', () => {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        dismissStaleSplash();
+        syncHeaderForRoute();
+      });
+
+      function bootPage() {
+        dismissStaleSplash();
+        initMotion();
+        initNavigation();
+        initInteractions();
+
+        const curtain = document.getElementById('shree-page-curtain');
+        if (curtain && curtain.classList.contains('is-covering')) {
+          window.requestAnimationFrame(() => {
+            curtain.classList.remove('is-covering');
+            curtain.classList.add('is-leaving');
+          });
+        }
+      }
 
       document.addEventListener('astro:page-load', bootPage);
       if (document.readyState === 'loading') {

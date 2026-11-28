@@ -22,60 +22,57 @@ import { siteConfig } from '../../data/site';
     </div>
   </div>
 
-  <!-- CMYK 4-Pass Press Bar -->
+  <!-- 4-Pass Press Bar (SHREE Brand Sequence) -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
     {
-      siteConfig.pressPasses.map((pass, idx) => {
-        const isDarkPlate = pass.plate === 'K';
-        return (
-          <div
-            class="bg-white border border-rule p-6 flex flex-col justify-between hover:border-ink transition-all duration-300 group"
-            data-reveal
-            style={`--reveal-delay:${idx * 75}ms`}
-          >
-            <div>
-              <div class="flex items-center justify-between mb-6 pb-4 border-b border-rule">
-                <span class="font-mono text-xs font-bold text-muted">PASS {pass.num}</span>
-                <span
-                  class="w-8 h-8 grid place-items-center font-mono text-xs font-bold transition-transform duration-300 group-hover:scale-110"
-                  style={`background:${pass.color}; color:${isDarkPlate || pass.plate === 'M' ? '#ffffff' : '#0a0a0b'};`}
-                >
-                  {pass.plate}
-                </span>
-              </div>
-              <h3 class="text-xl font-extrabold tracking-tight text-ink mb-2">{pass.title}</h3>
-              <p class="text-xs sm:text-sm text-[#54524d] leading-relaxed mb-0">
-                {pass.description}
-              </p>
+      siteConfig.pressPasses.map((pass, idx) => (
+        <div
+          class="bg-white border border-rule p-6 flex flex-col justify-between hover:border-ink transition-all duration-300 group"
+          data-reveal
+          style={`--reveal-delay:${idx * 75}ms`}
+        >
+          <div>
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-rule">
+              <span class="font-mono text-xs font-bold text-muted">PASS {pass.num}</span>
+              <span
+                class="w-8 h-8 grid place-items-center font-mono text-xs font-bold transition-transform duration-300 group-hover:scale-110"
+                style={`background:${pass.bg}; color:${pass.fg};`}
+              >
+                {pass.plate}
+              </span>
             </div>
-
-            <div class="pt-5 mt-6 border-t border-rule flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-muted">
-              <span>PLATE 0{idx + 1}</span>
-              <span class="group-hover:text-ink transition-colors">IN REGISTER +</span>
-            </div>
+            <h3 class="text-xl font-extrabold tracking-tight text-ink mb-2">{pass.title}</h3>
+            <p class="text-xs sm:text-sm text-[#54524d] leading-relaxed mb-0">
+              {pass.description}
+            </p>
           </div>
-        );
-      })
+
+          <div class="pt-5 mt-6 border-t border-rule flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-muted">
+            <span>PLATE 0{idx + 1}</span>
+            <span class="group-hover:text-ink transition-colors">IN REGISTER +</span>
+          </div>
+        </div>
+      ))
     }
   </div>
 </section>
 
 <!-- Corporate & Festive Gifting Spotlight + Manifesto Statement -->
 <section class="py-20 lg:py-24 container-shell">
-  <div class="grid grid-cols-1 lg:grid-cols-12 bg-plate text-white overflow-hidden border border-black" data-reveal>
+  <div class="grid grid-cols-1 lg:grid-cols-12 bg-ink text-ivory overflow-hidden border border-ink" data-reveal>
     <div class="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
-      <div class="reg-label reg-label--light mb-5">
-        <span class="text-yellowpress"><RegistrationMark size={14} /></span>
+      <div class="reg-label reg-label--ivory mb-5">
+        <span class="text-spink"><RegistrationMark size={14} /></span>
         <span>[ CORPORATE &amp; FESTIVE GIFTING ]</span>
       </div>
-      <h2 class="reg-heading text-3xl sm:text-5xl text-white mb-5">
-        A thoughtful gift<br />goes a <span class="cmyk-gradient-text">long way.</span>
+      <h2 class="reg-heading text-3xl sm:text-5xl text-ivory mb-5">
+        A thoughtful gift<br />goes a <span class="text-orange">long way.</span>
       </h2>
-      <p class="text-sm text-white/75 leading-relaxed max-w-md mb-8">
+      <p class="text-sm text-ivory/75 leading-relaxed max-w-md mb-8">
         Customized mugs, insulated bottles, executive diaries, notebooks, metal pens and curated gift hampers packed neatly for employee welcomes and festive celebrations.
       </p>
       <div>
-        <a href="/gifting/" class="pill-btn pill-btn--cmyk-dark">
+        <a href="/gifting/" class="pill-btn pill-btn--orange">
           <span class="pill-btn__icon">
             <RegistrationMark size={13} />
           </span>
@@ -99,16 +96,16 @@ import { siteConfig } from '../../data/site';
 </section>
 
 <!-- Manifesto & Studio Contact Sheet -->
-<section class="bg-plate text-white py-16 border-y border-white/10">
+<section class="bg-ink text-ivory py-16 border-y border-ivory/10">
   <div class="container-shell" data-reveal>
-    <div class="reg-label reg-label--light mb-6">
-      <span class="text-cyanpress"><RegistrationMark size={14} /></span>
+    <div class="reg-label reg-label--ivory mb-6">
+      <span class="text-orange"><RegistrationMark size={14} /></span>
       <span>[ MANIFESTO · 01–03 ]</span>
     </div>
     <p class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] m-0">
-      <span class="block text-white">Made to be held.</span>
-      <span class="block text-white/75">Print, packaging, gifting.</span>
-      <span class="block cmyk-gradient-text">All of it in register.</span>
+      <span class="block text-ivory">Made to be held.</span>
+      <span class="block text-ivory/75">Print, packaging, gifting.</span>
+      <span class="block text-orange">All of it in register.</span>
     </p>
   </div>
 </section>
@@ -118,7 +115,7 @@ import { siteConfig } from '../../data/site';
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12" data-reveal>
     <div class="lg:col-span-7">
       <div class="reg-label mb-4">
-        <span class="text-ink"><RegistrationMark size={14} /></span>
+        <span class="text-orange"><RegistrationMark size={14} /></span>
         <span>[ THE STUDIO ]</span>
       </div>
       <h2 class="reg-heading reg-heading--lg text-ink">
@@ -130,7 +127,7 @@ import { siteConfig } from '../../data/site';
       <p class="text-sm text-[#54524d] leading-relaxed mb-0">
         Shree Computers &amp; Printers brings design preparation, commercial print production, custom packaging and corporate gifting together in Jaipur, Rajasthan.
       </p>
-      <a href="/studio/" class="pill-btn pill-btn--paper-outline">
+      <a href="/studio/" class="pill-btn pill-btn--ivory-outline">
         <span class="pill-btn__icon">
           <RegistrationMark size={13} />
         </span>
@@ -154,7 +151,7 @@ import { siteConfig } from '../../data/site';
           style={`--reveal-delay:${idx * 60}ms`}
         >
           <div>
-            <div class="aspect-[4/4.2] overflow-hidden bg-paper-deep mb-3">
+            <div class="aspect-[4/4.2] overflow-hidden bg-ivory-deep mb-3">
               <img
                 src={cap.image}
                 alt={cap.alt}
@@ -169,7 +166,7 @@ import { siteConfig } from '../../data/site';
                 <h3 class="text-sm font-extrabold text-ink m-0">{cap.title}</h3>
                 <p class="text-[11px] text-muted mt-0.5 mb-0">{cap.role}</p>
               </div>
-              <span class="font-mono text-xs font-bold text-magentapress">{cap.code}</span>
+              <span class="font-mono text-xs font-bold text-orange">{cap.code}</span>
             </div>
           </div>
 
@@ -183,21 +180,21 @@ import { siteConfig } from '../../data/site';
 </section>
 
 <!-- Press Notes (Guides) -->
-<section class="bg-plate text-white py-20 lg:py-28">
+<section class="bg-ink text-ivory py-20 lg:py-28">
   <div class="container-shell">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14" data-reveal>
       <div>
-        <div class="reg-label reg-label--light mb-4">
-          <span class="text-white"><RegistrationMark size={14} /></span>
+        <div class="reg-label reg-label--ivory mb-4">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
           <span>[ PRESS NOTES ]</span>
         </div>
-        <h2 class="reg-heading reg-heading--lg text-white">
+        <h2 class="reg-heading reg-heading--lg text-ivory">
           Notes from<br />the press room.
         </h2>
       </div>
 
       <div class="space-y-4 max-w-sm">
-        <p class="text-sm text-white/70 mb-0">
+        <p class="text-sm text-ivory/75 mb-0">
           Practical guides on artwork bleed, paper weights, carton sizing and corporate gifting planning.
         </p>
         <a href="/services/" class="pill-btn pill-btn--glass">
@@ -221,7 +218,7 @@ import { siteConfig } from '../../data/site';
           >
             <div>
               <div class="proof-card__top">
-                <span class="bg-ink text-white px-2 py-0.5">{note.code}</span>
+                <span class="bg-ink text-ivory px-2 py-0.5">{note.code}</span>
                 <span>{note.tag}</span>
               </div>
 
@@ -235,7 +232,7 @@ import { siteConfig } from '../../data/site';
                 </div>
               </div>
 
-              <h3 class="text-lg font-extrabold tracking-tight text-ink mt-4 mb-2 group-hover:text-magentapress transition-colors">
+              <h3 class="text-lg font-extrabold tracking-tight text-ink mt-4 mb-2 group-hover:text-orange transition-colors">
                 {note.title}
               </h3>
               <p class="text-xs text-[#54524d] leading-relaxed mb-4">{note.excerpt}</p>
@@ -243,7 +240,7 @@ import { siteConfig } from '../../data/site';
 
             <div class="pt-3 border-t border-rule flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-muted">
               <span>{note.meta}</span>
-              <span class="text-magentapress font-bold">Read →</span>
+              <span class="text-orange font-bold">Read →</span>
             </div>
           </a>
         ))

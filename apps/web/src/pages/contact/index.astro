@@ -8,34 +8,33 @@ import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 <BaseLayout
   title="Contact & Enquiries | Shree Computers & Printers"
   current="contact"
+  headerTheme="dark"
   description="Request a printing, packaging or corporate gifting quote from Shree Computers & Printers in Jaipur."
 >
-  <section class="dark-grid-surface py-16 lg:py-24 border-b border-white/10">
+  <section class="dark-grid-surface page-hero border-b border-ivory/10">
     <div class="container-shell">
-      <div class="mb-8 text-white/60">
-        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
-      </div>
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div class="lg:col-span-5 space-y-6" data-reveal>
-          <div class="reg-label reg-label--light">
-            <span class="text-magentapress"><RegistrationMark size={14} /></span>
+          <div class="reg-label reg-label--ivory">
+            <span class="text-orange"><RegistrationMark size={14} /></span>
             <span>[ START A CONVERSATION ]</span>
           </div>
 
-          <h1 class="reg-heading reg-heading--lg text-white">
-            Tell us what<br />you have in <span class="cmyk-gradient-text">mind.</span>
+          <h1 class="reg-heading reg-heading--lg text-ivory">
+            Tell us what<br />you have in <span class="text-orange">mind.</span>
           </h1>
 
-          <p class="text-sm text-white/75 leading-relaxed max-w-md mb-0">
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-md mb-0">
             Whether you know exactly what you need or are still figuring out the right paper, carton or gift combination, share your requirement and our Jaipur team will take it from there.
           </p>
 
-          <div class="pt-6 border-t border-white/15 font-mono text-xs text-white/70 space-y-2 leading-relaxed">
-            <strong class="block text-white font-sans text-sm">SHREE COMPUTERS &amp; PRINTERS</strong>
+          <div class="pt-6 border-t border-ivory/15 font-mono text-xs text-ivory/75 space-y-2 leading-relaxed">
+            <strong class="block text-ivory font-sans text-sm">SHREE COMPUTERS &amp; PRINTERS</strong>
             <div>Jaipur, Rajasthan, India</div>
-            <div data-jaipur-time class="text-cyanpress">Jaipur · IST</div>
-            <div class="text-white/50 text-[11px] pt-2">
+            <div data-jaipur-time class="text-spink">Jaipur · IST</div>
+            <div class="text-ivory/50 text-[11px] pt-2">
               Phone, WhatsApp, email and shop address can be added here once confirmed.
             </div>
           </div>

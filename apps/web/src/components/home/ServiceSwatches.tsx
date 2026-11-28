@@ -24,19 +24,20 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
   return (
     <section
       id="services-swatches"
-      className="bg-plate text-white py-20 lg:py-28 border-t border-white/10"
+      className="bg-ink text-ivory py-20 lg:py-28 border-t border-ivory/10"
       aria-label="Six swatches, one studio"
     >
       <div className="container-shell">
-        <div className="reg-label reg-label--light mb-5">
-          <span className="text-white">
+        <div className="reg-label reg-label--ivory mb-5">
+          <span className="text-orange">
             <Crosshair size={14} />
           </span>
           <span>[ SERVICES ]</span>
         </div>
 
-        <h2 className="reg-heading reg-heading--lg text-white mb-16">
-          Six swatches,<br />one studio.
+        <h2 className="reg-heading reg-heading--lg text-ivory mb-16">
+          Six swatches,<br />
+          <span className="text-orange">one studio.</span>
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -55,11 +56,11 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
                     onClick={() => setActiveIndex(idx)}
                     onMouseEnter={() => setActiveIndex(idx)}
                     className={`flex items-center gap-2 font-mono text-xs tracking-wider py-1 transition-all ${
-                      active ? 'text-magentapress font-bold translate-x-1' : 'text-white/40 hover:text-white/80'
+                      active ? 'text-orange font-bold translate-x-1' : 'text-ivory/45 hover:text-ivory/85'
                     }`}
                   >
                     <span>{item.number}</span>
-                    {active && <span className="w-3 h-[1px] bg-magentapress inline-block" />}
+                    {active && <span className="w-3 h-[1px] bg-orange inline-block" />}
                   </button>
                 );
               })}
@@ -67,27 +68,27 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
 
             {/* Active Swatch Specification Readout */}
             <div className="flex-1 min-w-0 space-y-5">
-              <div className="flex items-center gap-3 font-mono text-xs tracking-widest text-white/60">
+              <div className="flex items-center gap-3 font-mono text-xs tracking-widest text-ivory/65">
                 <span>
                   {current.number} / 0{items.length}
                 </span>
                 <span
-                  className="inline-block w-7 h-2.5"
+                  className="inline-block w-7 h-2.5 border border-ivory/25"
                   style={{ backgroundColor: current.color }}
                   aria-hidden="true"
                 />
               </div>
 
-              <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white m-0">
+              <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ivory m-0">
                 {current.name}
               </h3>
 
-              <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-md m-0">
+              <p className="text-sm sm:text-base text-ivory/75 leading-relaxed max-w-md m-0">
                 {current.tagline}
               </p>
 
               <div className="pt-2">
-                <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-white/45 mb-3">
+                <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-ivory/50 mb-3">
                   What is included
                 </div>
 
@@ -95,9 +96,9 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
                   {current.included.map((line) => (
                     <li
                       key={line}
-                      className="flex items-center gap-3 font-mono text-xs text-white/90"
+                      className="flex items-center gap-3 font-mono text-xs text-ivory/90"
                     >
-                      <span className="text-magentapress flex-shrink-0">
+                      <span className="text-orange flex-shrink-0">
                         <Crosshair size={13} />
                       </span>
                       <span>{line}</span>
@@ -106,14 +107,14 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
                 </ul>
               </div>
 
-              <div className="font-mono text-xs text-white/55 pt-2">
+              <div className="font-mono text-xs text-ivory/60 pt-2">
                 {current.turnaround} · {current.moqNote}
               </div>
 
               <div className="pt-3 flex flex-wrap gap-3">
                 <a
                   href={`/services/${current.slug}/`}
-                  className="pill-btn pill-btn--cmyk-dark"
+                  className="pill-btn pill-btn--orange"
                 >
                   <span className="pill-btn__icon">
                     <Crosshair size={13} />
@@ -135,7 +136,7 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
             </div>
           </div>
 
-          {/* Right Fanned 3D Pantone Swatch Card Deck */}
+          {/* Right Fanned 3D Swatch Card Deck */}
           <div className="lg:col-span-6 flex items-center justify-center py-6 lg:py-0">
             <div className="relative w-[290px] sm:w-[340px] h-[390px] sm:h-[430px]">
               {items.map((item, idx) => {
@@ -162,18 +163,22 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
                       opacity: Math.abs(offset) > 3 ? 0 : 1 - Math.abs(offset) * 0.12,
                     }}
                   >
-                    <div className="w-full h-full bg-[#f5f2ec] text-ink border border-black/15 shadow-2xl flex flex-col justify-between overflow-hidden relative">
-                      {/* Colored Swatch Band Top */}
+                    <div className="w-full h-full bg-ivory text-ink border border-ink/15 shadow-2xl flex flex-col justify-between overflow-hidden relative">
+                      {/* Brand Swatch Band Top */}
                       <div
-                        className="h-24 w-full relative flex items-end p-3"
-                        style={{ backgroundColor: item.color }}
+                        className="h-24 w-full relative flex items-end justify-between p-3"
+                        style={{ backgroundColor: item.color, color: item.textColor }}
                       >
                         <div className="flex gap-1">
-                          <span className="w-3 h-1.5 bg-[#00a8e8]" />
-                          <span className="w-3 h-1.5 bg-[#ec1a92]" />
-                          <span className="w-3 h-1.5 bg-[#f5c518]" />
-                          <span className="w-3 h-1.5 bg-[#0a0a0b]" />
+                          <span className="w-3 h-1.5 bg-[#F5F2EB] border border-black/15" />
+                          <span className="w-3 h-1.5 bg-[#171717] border border-white/25" />
+                          <span className="w-3 h-1.5 bg-[#FF5A36]" />
+                          <span className="w-3 h-1.5 bg-[#444DCE]" />
+                          <span className="w-3 h-1.5 bg-[#F2B8D4]" />
                         </div>
+                        <span className="font-mono text-[10px] tracking-widest uppercase opacity-80">
+                          {item.number}
+                        </span>
                       </div>
 
                       {/* Card Sheet Body */}

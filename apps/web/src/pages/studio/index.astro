@@ -9,6 +9,7 @@ import { siteConfig } from '../../data/site';
 <BaseLayout
   title="About the Studio | Shree Computers & Printers Jaipur"
   current="studio"
+  headerTheme="light"
   description="Meet Shree Computers & Printers, a local commercial printing, packaging and corporate gifting studio in Jaipur."
 >
   <section class="page-hero container-shell">
@@ -16,7 +17,7 @@ import { siteConfig } from '../../data/site';
     <div class="page-hero-grid">
       <div>
         <div class="reg-label">
-          <span class="text-magentapress"><RegistrationMark size={14} /></span>
+          <span class="text-orange"><RegistrationMark size={14} /></span>
           <span>[ The studio behind the plates ]</span>
         </div>
         <h1>
@@ -45,10 +46,10 @@ import { siteConfig } from '../../data/site';
     </div>
   </section>
 
-  <section class="bg-plate text-white py-16 border-y border-white/10">
+  <section class="bg-ink text-ivory py-16 border-y border-ivory/10">
     <div class="container-shell" data-reveal>
       <p class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12] max-w-5xl m-0">
-        We believe the things people <span class="cmyk-gradient-text">touch, hold and keep</span> deserve the same thought as the ideas behind them.
+        We believe the things people <span class="text-orange">touch, hold and keep</span> deserve the same thought as the ideas behind them.
       </p>
     </div>
   </section>
@@ -57,7 +58,7 @@ import { siteConfig } from '../../data/site';
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12" data-reveal>
       <div class="lg:col-span-7">
         <div class="reg-label mb-4">
-          <span class="text-ink"><RegistrationMark size={14} /></span>
+          <span class="text-orange"><RegistrationMark size={14} /></span>
           <span>[ HOW WE WORK ]</span>
         </div>
         <h2 class="reg-heading text-4xl sm:text-6xl text-ink">
@@ -71,7 +72,7 @@ import { siteConfig } from '../../data/site';
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
       <article class="bg-white border border-rule p-7" data-reveal>
-        <div class="font-mono text-xs text-magentapress font-bold mb-4">01 / UNDERSTAND</div>
+        <div class="font-mono text-xs text-orange font-bold mb-4">01 / UNDERSTAND</div>
         <h3 class="text-xl font-extrabold text-ink mb-2">Start with the purpose.</h3>
         <p class="text-xs sm:text-sm text-[#54524d] leading-relaxed mb-0">
           We begin with the job the printed piece needs to do — who it is for, where it will be used and what it should communicate.
@@ -79,7 +80,7 @@ import { siteConfig } from '../../data/site';
       </article>
 
       <article class="bg-white border border-rule p-7" data-reveal style="--reveal-delay:100ms">
-        <div class="font-mono text-xs text-cyanpress font-bold mb-4">02 / CONSIDER</div>
+        <div class="font-mono text-xs text-eblue font-bold mb-4">02 / CONSIDER</div>
         <h3 class="text-xl font-extrabold text-ink mb-2">Get the details right.</h3>
         <p class="text-xs sm:text-sm text-[#54524d] leading-relaxed mb-0">
           Format, paper, material, quantity and finish all shape how the final result feels and performs.
@@ -87,7 +88,7 @@ import { siteConfig } from '../../data/site';
       </article>
 
       <article class="bg-white border border-rule p-7" data-reveal style="--reveal-delay:200ms">
-        <div class="font-mono text-xs text-vermilion font-bold mb-4">03 / MAKE</div>
+        <div class="font-mono text-xs text-ink font-bold mb-4">03 / MAKE</div>
         <h3 class="text-xl font-extrabold text-ink mb-2">Bring it into the world.</h3>
         <p class="text-xs sm:text-sm text-[#54524d] leading-relaxed mb-0">
           Thoughtful preparation and clear approvals help turn the brief into a finished piece you can use with confidence.
@@ -108,7 +109,7 @@ import { siteConfig } from '../../data/site';
             style={`--reveal-delay:${idx * 60}ms`}
           >
             <div>
-              <div class="aspect-[4/4.2] overflow-hidden bg-paper-deep mb-3">
+              <div class="aspect-[4/4.2] overflow-hidden bg-ivory-deep mb-3">
                 <img
                   src={cap.image}
                   alt={cap.alt}
@@ -123,7 +124,7 @@ import { siteConfig } from '../../data/site';
                   <h3 class="text-sm font-extrabold text-ink m-0">{cap.title}</h3>
                   <p class="text-[11px] text-muted mt-0.5 mb-0">{cap.role}</p>
                 </div>
-                <span class="font-mono text-xs font-bold text-magentapress">{cap.code}</span>
+                <span class="font-mono text-xs font-bold text-orange">{cap.code}</span>
               </div>
             </div>
             <div class="pt-3 mt-3 border-t border-rule font-mono text-[10px] text-muted uppercase tracking-wider">

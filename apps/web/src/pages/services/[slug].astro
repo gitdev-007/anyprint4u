@@ -29,6 +29,7 @@ const after = hasAccent ? service.title.slice(splitAt + service.accent.length) :
 <BaseLayout
   title={service.seoTitle ?? `${service.navTitle} | Shree Computers & Printers`}
   current="services"
+  headerTheme="light"
   description={service.seoDescription ?? service.intro}
   ogImage={service.image}
 >
@@ -43,7 +44,7 @@ const after = hasAccent ? service.title.slice(splitAt + service.accent.length) :
     <div class="page-hero-grid">
       <div>
         <div class="reg-label">
-          <span class="text-magentapress"><RegistrationMark size={14} /></span>
+          <span class="text-orange"><RegistrationMark size={14} /></span>
           <span>[ {service.category} · Shree Print Studio ]</span>
         </div>
         <h1>

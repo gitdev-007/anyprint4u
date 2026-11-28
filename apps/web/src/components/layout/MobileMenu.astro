@@ -12,7 +12,7 @@ const { links, current = '' } = Astro.props;
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
   {
     links.map((link) => (
-      <a class:list={[{ active: current === link.key }]} href={link.href}>
+      <a class:list={[{ active: current === link.key }]} href={link.href} data-nav-key={link.key}>
         {link.label}
         <span aria-hidden="true">↗</span>
       </a>

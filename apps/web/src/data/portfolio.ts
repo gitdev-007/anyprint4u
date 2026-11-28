@@ -17,7 +17,7 @@ export const portfolioProjects: PortfolioProject[] = [
     label: 'VISITING CARDS · PRINT',
     tags: 'OFFSET & DIGITAL · 300–500 GSM · TACTILE FINISHES',
     highlight: 'Crisp typography & multi-layer boards',
-    color: '#00a8e8',
+    color: '#FF5A36',
     image:
       'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1400&q=85',
     href: '/services/visiting-cards/',
@@ -29,7 +29,7 @@ export const portfolioProjects: PortfolioProject[] = [
     label: 'BROCHURES & FLYERS · PRINT',
     tags: 'SINGLE-FOLD · BI-FOLD · TRI-FOLD · CATALOGUES',
     highlight: 'Scored folds without cracking',
-    color: '#ec1a92',
+    color: '#444DCE',
     image:
       'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1400&q=85',
     href: '/services/flyers-brochures/',
@@ -41,7 +41,7 @@ export const portfolioProjects: PortfolioProject[] = [
     label: 'CORPORATE GIFTING · HAMPERS',
     tags: 'MUGS · BOTTLES · DIARIES · PENS · FESTIVE SETS',
     highlight: 'Coordinated unboxing & custom branding',
-    color: '#f5c518',
+    color: '#F2B8D4',
     image:
       'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1400&q=85',
     href: '/services/corporate-gifting/',
@@ -53,7 +53,7 @@ export const portfolioProjects: PortfolioProject[] = [
     label: 'PACKAGING · CARTONS · LABELS',
     tags: 'PRINTED BOXES · DIE-CUT STICKERS · POUCHES',
     highlight: 'Built to exact shelf dimensions',
-    color: '#ed5b3d',
+    color: '#FF5A36',
     image:
       'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1400&q=85',
     href: '/services/packaging/',
@@ -65,7 +65,7 @@ export const portfolioProjects: PortfolioProject[] = [
     label: 'STATIONERY · OFFICE PRINT',
     tags: 'LETTERHEADS · ENVELOPES · FOLDERS · NOTEPADS',
     highlight: 'Matched paper across daily documents',
-    color: '#4d5cbd',
+    color: '#444DCE',
     image:
       'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1400&q=85',
     href: '/services/business-stationery/',
@@ -77,7 +77,7 @@ export const portfolioProjects: PortfolioProject[] = [
     label: 'POSTERS · BANNERS · DESIGN',
     tags: 'EXHIBITION POSTERS · BANNERS · CUSTOM ARTWORK',
     highlight: 'Design calibrated directly for press',
-    color: '#00a8e8',
+    color: '#F2B8D4',
     image:
       'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1400&q=85',
     href: '/services/posters-banners/',

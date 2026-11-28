@@ -4,18 +4,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: '#f2f0ea',
-        'paper-deep': '#e6e3da',
-        ink: '#0a0a0b',
-        plate: '#07070a',
-        'plate-surface': '#151518',
-        rule: '#d8d5cd',
-        muted: '#7c7a78',
-        vermilion: '#ed5b3d',
-        cyanpress: '#00a8e8',
-        magentapress: '#ec1a92',
-        yellowpress: '#f5c518',
-        cobalt: '#4d5cbd',
+        ivory: '#F5F2EB',
+        'ivory-deep': '#EAE5DA',
+        ink: '#171717',
+        'ink-surface': '#212121',
+        orange: '#FF5A36',
+        'orange-dark': '#E04422',
+        eblue: '#444DCE',
+        spink: '#F2B8D4',
+        rule: '#DAD5CA',
+        muted: '#6E6B65',
       },
       fontFamily: {
         sans: ['Inter', 'Arial', 'sans-serif'],
