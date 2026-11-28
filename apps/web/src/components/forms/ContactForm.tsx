@@ -7,9 +7,13 @@ import { normalizePhoneInput, parseOptionalQuantity } from '../../lib/formatters
 
 interface ContactFormProps {
   initialService?: string;
+  theme?: 'light' | 'dark';
 }
 
-export default function ContactForm({ initialService = '' }: ContactFormProps) {
+export default function ContactForm({
+  initialService = '',
+  theme = 'light',
+}: ContactFormProps) {
   const [selectedService, setSelectedService] = useState(initialService);
   const [status, setStatus] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -67,7 +71,7 @@ export default function ContactForm({ initialService = '' }: ContactFormProps) {
       setState('success');
       setStatus(
         result.message ||
-          'Thank you — your enquiry has been submitted successfully. Our Jaipur team will get back to you shortly.',
+          'Thank you — your enquiry has been received. We will get back to you shortly.',
       );
       form.reset();
       setSelectedService('');
@@ -79,15 +83,19 @@ export default function ContactForm({ initialService = '' }: ContactFormProps) {
         setStatus('Something went wrong while sending your enquiry. Please try again.');
       }
     }
-  }
+  };
 
   return (
-    <form className="form-panel" onSubmit={handleSubmit} noValidate>
+    <form
+      className={`form-panel ${theme === 'dark' ? 'form-panel--dark' : ''}`}
+      onSubmit={handleSubmit}
+      noValidate
+    >
       <div className="form-grid">
         <div className="form-field">
-          <label htmlFor="contact-name">Your name *</label>
+          <label htmlFor={`contact-name-${theme}`}>Your name *</label>
           <input
-            id="contact-name"
+            id={`contact-name-${theme}`}
             name="name"
             autoComplete="name"
             placeholder="Full name"
@@ -97,34 +105,34 @@ export default function ContactForm({ initialService = '' }: ContactFormProps) {
         </div>
 
         <div className="form-field">
-          <label htmlFor="contact-phone">Phone / WhatsApp *</label>
+          <label htmlFor={`contact-phone-${theme}`}>Phone / WhatsApp *</label>
           <input
-            id="contact-phone"
+            id={`contact-phone-${theme}`}
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="e.g. +91 98XXXXXXXX"
+            placeholder="10-digit mobile number"
             maxLength={30}
             required
           />
         </div>
 
         <div className="form-field">
-          <label htmlFor="contact-email">Email (optional)</label>
+          <label htmlFor={`contact-email-${theme}`}>Email (optional)</label>
           <input
-            id="contact-email"
+            id={`contact-email-${theme}`}
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder="you@example.com"
             maxLength={160}
           />
         </div>
 
         <div className="form-field">
-          <label htmlFor="contact-quantity">Approximate quantity (optional)</label>
+          <label htmlFor={`contact-quantity-${theme}`}>Quantity (optional)</label>
           <input
-            id="contact-quantity"
+            id={`contact-quantity-${theme}`}
             name="quantity"
             type="number"
             min={1}
@@ -135,35 +143,34 @@ export default function ContactForm({ initialService = '' }: ContactFormProps) {
         </div>
 
         <div className="form-field form-field--full">
-          <label htmlFor="contact-service">What do you need? *</label>
+          <label htmlFor={`contact-service-${theme}`}>What do you need? *</label>
           <select
-            id="contact-service"
+            id={`contact-service-${theme}`}
             name="service"
             value={selectedService}
             onChange={(e) => setSelectedService(e.target.value)}
             required
           >
             <option value="" disabled>
-              Select a print, packaging or gifting service
+              Select a service
             </option>
             {siteConfig.serviceOptions.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
             ))}
-            {selectedService &&
-              !siteConfig.serviceOptions.includes(selectedService) && (
-                <option value={selectedService}>{selectedService}</option>
-              )}
+            {selectedService && !siteConfig.serviceOptions.includes(selectedService) && (
+              <option value={selectedService}>{selectedService}</option>
+            )}
           </select>
         </div>
 
         <div className="form-field form-field--full">
-          <label htmlFor="contact-message">Tell us about your project *</label>
+          <label htmlFor={`contact-message-${theme}`}>What are we making? *</label>
           <textarea
-            id="contact-message"
+            id={`contact-message-${theme}`}
             name="message"
-            placeholder="Paper weight, dimensions, finishes, packaging details, timeline or anything else we should know…"
+            placeholder="Quantity, size, paper stock, packaging format, deadline or anything else we should know…"
             maxLength={2000}
             required
           ></textarea>
@@ -171,12 +178,14 @@ export default function ContactForm({ initialService = '' }: ContactFormProps) {
       </div>
 
       <button
-        className="button button--accent form-submit"
+        className={`mt-5 w-full pill-btn ${
+          theme === 'dark' ? 'pill-btn--light-solid' : 'pill-btn--cmyk-dark'
+        }`}
         type="submit"
         disabled={state === 'sending'}
       >
-        {state === 'sending' ? 'Sending enquiry…' : 'Send enquiry'}
-        <span aria-hidden="true">↗</span>
+        <span>{state === 'sending' ? 'Sending enquiry…' : 'Send the brief'}</span>
+        <span aria-hidden="true">→</span>
       </button>
 
       <p className={`form-status ${state}`} role="status" aria-live="polite">

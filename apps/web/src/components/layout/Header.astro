@@ -1,22 +1,29 @@
 ---
 import { siteConfig } from '../../data/site';
 import MobileMenu from './MobileMenu.astro';
+import RegistrationMark from '../ui/RegistrationMark.astro';
 
 interface Props {
   current?: string;
+  darkOverHero?: boolean;
 }
 
-const { current = '' } = Astro.props;
+const { current = '', darkOverHero = false } = Astro.props;
 const links = siteConfig.navLinks;
 ---
 
-<header class="site-header" id="top">
+<header
+  class:list={['site-header', darkOverHero && 'site-header--hero']}
+  id="top"
+>
   <div class="header-inner container-shell">
     <a class="brand" href="/" aria-label="Shree Computers and Printers home">
-      <span class="brand-symbol" aria-hidden="true">S</span>
-      <span class="brand-name">
+      <span class="text-magentapress flex items-center justify-center">
+        <RegistrationMark size={20} />
+      </span>
+      <span class="brand-wordmark">
         {siteConfig.shortBrand}
-        <span>{siteConfig.tagline}</span>
+        <small>{siteConfig.tagline}</small>
       </span>
     </a>
 
@@ -30,9 +37,20 @@ const links = siteConfig.navLinks;
       }
     </nav>
 
-    <a class="header-cta" href="/contact/">
-      Start a project <span aria-hidden="true">↗</span>
-    </a>
+    <div class="header-cta-wrap">
+      <a
+        href="/contact/"
+        class:list={[
+          'pill-btn',
+          darkOverHero ? 'pill-btn--glass' : 'pill-btn--paper-outline',
+        ]}
+      >
+        <span class="pill-btn__icon">
+          <RegistrationMark size={13} />
+        </span>
+        <span>Start a project</span>
+      </a>
+    </div>
 
     <button
       class="menu-toggle"

@@ -12,6 +12,7 @@ interface Props {
   description?: string;
   current?: string;
   noFooter?: boolean;
+  darkHeader?: boolean;
   ogImage?: string;
 }
 
@@ -20,6 +21,7 @@ const {
   description = siteConfig.defaultDescription,
   current = '',
   noFooter = false,
+  darkHeader = false,
   ogImage = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=85',
 } = Astro.props;
 
@@ -31,7 +33,7 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f2ec" />
+    <meta name="theme-color" content="#f2f0ea" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -43,7 +45,7 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
 
-    <!-- Twitter / Social Card -->
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -53,7 +55,7 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
@@ -61,7 +63,7 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={current} />
+    <Header current={current} darkOverHero={darkHeader} />
     <main id="main" transition:animate="fade">
       <slot />
     </main>

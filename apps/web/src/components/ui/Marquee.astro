@@ -1,21 +1,36 @@
 ---
-interface Props {
-  items: string[];
-}
+import { siteConfig } from '../../data/site';
+import RegistrationMark from './RegistrationMark.astro';
 
-const { items } = Astro.props;
+const items = siteConfig.cmykTickerItems;
 const doubled = [...items, ...items];
 ---
 
-<div class="marquee-band" aria-label="Services overview ticker">
+<div class="marquee-band" aria-label="Studio services marquee">
   <div class="marquee-track">
+    <span class="inline-flex items-center gap-2.5 pl-6 pr-3 font-mono-label text-white/60 whitespace-nowrap">
+      <span class="text-magentapress"><RegistrationMark size={14} /></span>
+      Printed for
+    </span>
+
     {
-      doubled.map((item) => (
-        <span class="marquee-item">
-          <span>{item}</span>
-          <span class="marquee-dot" aria-hidden="true"></span>
-        </span>
-      ))
+      doubled.map((item) => {
+        const isDark = item.color === '#151518' || item.color === '#4d5cbd';
+        return (
+          <div class="inline-flex items-center gap-5">
+            <span
+              class="cmyk-chip"
+              style={`background:${item.color}; color:${isDark ? '#ffffff' : '#0a0a0b'};`}
+            >
+              <span>{item.label}</span>
+              <span class="opacity-65 font-mono text-[9px]">{item.sub}</span>
+            </span>
+            <span class="text-white/40 flex items-center">
+              <RegistrationMark size={13} />
+            </span>
+          </div>
+        );
+      })
     }
   </div>
 </div>

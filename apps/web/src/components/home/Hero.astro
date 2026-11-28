@@ -1,51 +1,8 @@
 ---
+import HeroInteractive from './HeroInteractive';
 import Marquee from '../ui/Marquee.astro';
 import { siteConfig } from '../../data/site';
 ---
 
-<section class="hero container-shell">
-  <div class="hero-topline" data-reveal>
-    <span class="eyebrow eyebrow--plain">Independent print & creative studio</span>
-    <span class="hero-location">Jaipur · Rajasthan · India</span>
-  </div>
-
-  <div class="hero-grid">
-    <div data-reveal>
-      <div class="kicker">Print / Design / Make</div>
-      <h1>
-        Good ideas<br />deserve <em>great print.</em>
-      </h1>
-      <p class="hero-copy">
-        From business cards and bold brochures to custom packaging and thoughtful gifts — we help bring your ideas into the real world.
-      </p>
-      <div class="hero-actions">
-        <a class="button button--accent" href="/work/">
-          Explore our work <span aria-hidden="true">↗</span>
-        </a>
-        <a class="button button--light" href="/contact/">
-          Request a quote <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="hero-small">A print partner for businesses, creators & celebrations.</div>
-    </div>
-
-    <a
-      class="hero-visual"
-      href="/services/"
-      aria-label="Explore Shree printing and design services"
-      data-reveal="right"
-    >
-      <img
-        src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1600&q=88"
-        alt="Paper stationery and printed notebooks arranged on a desk"
-        width="1600"
-        height="1120"
-        fetchpriority="high"
-      />
-      <span class="hero-visual-index">SHREE / PRINT STUDIO</span>
-      <span class="hero-visual-caption">Designed to be seen. Made to be held.</span>
-    </a>
-  </div>
-</section>
-
-<Marquee items={siteConfig.marqueeItems} />
+<HeroInteractive client:load items={siteConfig.heroProofs} />
+<Marquee />

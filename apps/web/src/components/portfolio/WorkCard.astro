@@ -3,33 +3,46 @@ import type { PortfolioProject } from '../../data/portfolio';
 
 interface Props {
   project: PortfolioProject;
-  subtitle?: string;
   delayMs?: number;
 }
 
-const { project, subtitle, delayMs = 0 } = Astro.props;
+const { project, delayMs = 0 } = Astro.props;
 ---
 
 <a
-  class="work-card"
+  class="proof-card group"
   href={project.href}
   data-reveal
   style={delayMs > 0 ? `--reveal-delay:${delayMs}ms` : undefined}
 >
-  <div class="work-image">
-    <img
-      src={project.image}
-      alt={project.label}
-      width="1400"
-      height="1120"
-      loading="lazy"
-    />
+  <div class="proof-card__top">
+    <span>{project.number}</span>
+    <span>{project.label}</span>
   </div>
-  <div class="work-meta">
-    <div>
-      <strong>{project.title}</strong>
-      <small>{subtitle ?? project.label}</small>
+
+  <div class="crop-frame">
+    <span class="crop-corner crop-corner--tl" aria-hidden="true"></span>
+    <span class="crop-corner crop-corner--tr" aria-hidden="true"></span>
+    <span class="crop-corner crop-corner--bl" aria-hidden="true"></span>
+    <span class="crop-corner crop-corner--br" aria-hidden="true"></span>
+
+    <div class="proof-card__media">
+      <img
+        src={project.image}
+        alt={project.label}
+        width="1400"
+        height="1060"
+        loading="lazy"
+      />
     </div>
-    <span class="work-number">{project.number}</span>
+  </div>
+
+  <div class="proof-card__bottom">
+    <h3 class="proof-card__title">{project.title}</h3>
+    <p class="proof-card__tags">{project.tags}</p>
+    <div class="proof-card__badge">
+      <span class="proof-card__swatch" style={`background:${project.color}`} aria-hidden="true"></span>
+      <span>{project.highlight}</span>
+    </div>
   </div>
 </a>

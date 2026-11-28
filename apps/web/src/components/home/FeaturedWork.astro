@@ -1,29 +1,42 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
+import RegistrationMark from '../ui/RegistrationMark.astro';
 import WorkCard from '../portfolio/WorkCard.astro';
 import { portfolioProjects } from '../../data/portfolio';
-
-const featured = portfolioProjects.slice(0, 3);
 ---
 
-<section class="section container-shell">
-  <SectionHeading
-    eyebrow="01 / Selected work"
-    titlePrefix="Print that makes"
-    titleAccent="an impression."
-    note="A considered look at the print, packaging and gifting possibilities we can help bring to life."
-    linkHref="/work/"
-    linkLabel="View all work"
-  />
+<section class="py-20 lg:py-28 container-shell">
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14" data-reveal>
+    <div>
+      <div class="reg-label mb-4">
+        <span class="text-ink"><RegistrationMark size={14} /></span>
+        <span>[ SELECTED WORK ]</span>
+      </div>
+      <h2 class="reg-heading reg-heading--lg text-ink">
+        Selected work<br />in register.
+      </h2>
+    </div>
 
-  <div class="work-grid">
+    <div class="flex items-center gap-5">
+      <div class="font-mono text-xs tracking-widest uppercase text-muted">
+        <span class="text-lg font-extrabold text-ink">0{portfolioProjects.length}</span> proofs
+      </div>
+
+      <a href="/work/" class="pill-btn pill-btn--paper-outline">
+        <span class="pill-btn__icon">
+          <RegistrationMark size={13} />
+        </span>
+        <span>All work</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
     {
-      featured.map((project, index) => (
-        <WorkCard
-          project={project}
-          subtitle={`${project.label} · Illustrative showcase`}
-          delayMs={index * 100}
-        />
+      portfolioProjects.map((project, index) => (
+        <div class={index % 2 === 1 ? 'md:mt-14' : ''}>
+          <WorkCard project={project} delayMs={(index % 2) * 100} />
+        </div>
       ))
     }
   </div>

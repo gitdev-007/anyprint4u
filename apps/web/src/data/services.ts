@@ -107,7 +107,7 @@ export const servicePages: ServicePageData[] = [
     seoDescription:
       'Thoughtful corporate and festive gifting in Jaipur — branded mugs, bottles, diaries, pens, promotional merchandise and curated hampers.',
     image:
-      'https://images.unsplash.com/photo-1549465220-1a8c9238b2a0?auto=format&fit=crop&w=1800&q=85',
+      'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1800&q=85',
     introHeading: 'A thoughtful gesture, beautifully put together.',
     introText:
       'For teams, clients, celebrations and special moments, explore gifting ideas that can be tailored to your occasion and brand. Share the brief and we can help you shape the package.',
@@ -128,7 +128,7 @@ export const servicePages: ServicePageData[] = [
         title: 'Curated hampers',
         text: 'A considered mix of products, packaging and finishing for a complete gift experience.',
         image:
-          'https://images.unsplash.com/photo-1549465220-1a8c9238b2a0?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85',
       },
     ],
   },
@@ -144,7 +144,7 @@ export const servicePages: ServicePageData[] = [
     seoDescription:
       'Custom product packaging, printed cartons, labels, stickers and pouches in Jaipur.',
     image:
-      'https://images.unsplash.com/photo-1605600659873-d808a13e4d9a?auto=format&fit=crop&w=1800&q=85',
+      'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1800&q=85',
     introHeading: 'Useful protection. Thoughtful presentation.',
     introText:
       'Bring your product dimensions, brand style and practical requirements. We can discuss printed cartons, boxes, labels, stickers, pouches and custom packaging formats that suit how your product is used.',
@@ -153,7 +153,7 @@ export const servicePages: ServicePageData[] = [
         title: 'Product boxes & printed cartons',
         text: 'Printed cartons and custom boxes for product presentation and gifting.',
         image:
-          'https://images.unsplash.com/photo-1605600659873-d808a13e4d9a?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85',
       },
       {
         title: 'Labels & stickers',

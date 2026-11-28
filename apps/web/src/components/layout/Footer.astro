@@ -1,64 +1,83 @@
 ---
 import { siteConfig } from '../../data/site';
 import { servicePages } from '../../data/services';
+import RegistrationMark from '../ui/RegistrationMark.astro';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+<footer class="bg-plate text-white border-t border-white/10 pt-16 pb-8">
   <div class="container-shell">
-    <div class="footer-main">
-      <a class="brand footer-brand" href="/">
-        <span class="brand-symbol" aria-hidden="true">S</span>
-        <span class="brand-name">
-          {siteConfig.shortBrand}
-          <span>{siteConfig.tagline}</span>
-        </span>
-      </a>
-
-      <div class="footer-statement">
-        Good ideas deserve<br />
-        <em>good print.</em>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+      <div class="lg:col-span-4 space-y-4">
+        <a class="inline-flex items-center gap-2.5" href="/">
+          <span class="text-magentapress">
+            <RegistrationMark size={20} />
+          </span>
+          <span class="brand-wordmark text-white">
+            {siteConfig.shortBrand}
+            <small class="text-white/55">{siteConfig.tagline}</small>
+          </span>
+        </a>
+        <p class="text-sm text-white/65 max-w-xs leading-relaxed mb-0">
+          Commercial printing, packaging, custom stationery, graphic design and corporate gifting in Jaipur.
+        </p>
       </div>
 
-      <a class="footer-contact" href="/contact/">
-        Have a project in mind?
-        <strong>Let's talk ↗</strong>
-      </a>
-    </div>
-
-    <div class="footer-links-row">
-      <div>
-        <h4>Navigation</h4>
-        <div class="footer-links-list">
-          <a href="/">Home</a>
-          <a href="/work/">Work</a>
-          <a href="/services/">Services</a>
-          <a href="/gifting/">Gifting</a>
-          <a href="/studio/">Studio</a>
-          <a href="/contact/">Contact</a>
-        </div>
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="font-mono-label text-white/50 m-0">Pages</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium">
+          <li><a href="/" class="hover:text-magentapress transition-colors">Home</a></li>
+          <li><a href="/work/" class="hover:text-magentapress transition-colors">Work</a></li>
+          <li><a href="/services/" class="hover:text-magentapress transition-colors">Services</a></li>
+          <li><a href="/gifting/" class="hover:text-magentapress transition-colors">Gifting</a></li>
+          <li><a href="/studio/" class="hover:text-magentapress transition-colors">Studio</a></li>
+          <li><a href="/contact/" class="hover:text-magentapress transition-colors">Contact</a></li>
+        </ul>
       </div>
 
-      <div>
-        <h4>Services</h4>
-        <div class="footer-links-list">
+      <div class="lg:col-span-3 space-y-3">
+        <h3 class="font-mono-label text-white/50 m-0">Services</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium">
           {
             servicePages.map((service) => (
-              <a href={`/services/${service.slug}/`}>{service.navTitle}</a>
+              <li>
+                <a
+                  href={`/services/${service.slug}/`}
+                  class="hover:text-cyanpress transition-colors"
+                >
+                  {service.navTitle}
+                </a>
+              </li>
             ))
           }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 space-y-3">
+        <h3 class="font-mono-label text-white/50 m-0">Studio</h3>
+        <div class="text-xs text-white/75 space-y-2 leading-relaxed">
+          <div class="font-bold text-white">{siteConfig.brandName}</div>
+          <div>{siteConfig.location}</div>
+          <div class="text-white/55">
+            Direct phone, email & address added once verified.
+          </div>
+          <div class="pt-2">
+            <a href="/contact/" class="inline-flex items-center gap-2 text-white font-semibold hover:text-yellowpress transition-colors">
+              Start an enquiry ↗
+            </a>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="footer-bottom">
-      <span>© <span data-current-year>{currentYear}</span> Shree Computers & Printers</span>
-      <span>Jaipur, Rajasthan</span>
-      <div class="flex items-center gap-4">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-        <a href="#top">Back to top ↑</a>
+    <div class="pt-6 pr-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-label text-white/50">
+      <div>© <span data-current-year>{currentYear}</span> Shree Computers & Printers</div>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="/privacy/" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/terms/" class="hover:text-white transition-colors">Terms</a>
+        <span data-jaipur-time>Jaipur · IST</span>
+        <a href="#top" class="text-white hover:text-magentapress transition-colors">Back to top ↑</a>
       </div>
     </div>
   </div>

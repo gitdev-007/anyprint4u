@@ -11,19 +11,31 @@ const { products } = Astro.props;
 <div class="detail-grid">
   {
     products.map((item, index) => (
-      <article class="detail-card" data-reveal style={`--reveal-delay:${index * 80}ms`}>
-        <div class="detail-card-image">
-          <img
-            src={item.image}
-            alt={item.alt ?? item.title}
-            width="900"
-            height="750"
-            loading="lazy"
-          />
+      <article class="proof-card group" data-reveal style={`--reveal-delay:${index * 80}ms`}>
+        <div class="proof-card__top">
+          <span>FORMAT 0{index + 1}</span>
+          <span>SPEC REFERENCE</span>
         </div>
-        <div class="detail-card-copy">
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
+
+        <div class="crop-frame">
+          <span class="crop-corner crop-corner--tl" aria-hidden="true" />
+          <span class="crop-corner crop-corner--tr" aria-hidden="true" />
+          <span class="crop-corner crop-corner--bl" aria-hidden="true" />
+          <span class="crop-corner crop-corner--br" aria-hidden="true" />
+          <div class="proof-card__media">
+            <img
+              src={item.image}
+              alt={item.alt ?? item.title}
+              width="900"
+              height="750"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="proof-card__bottom">
+          <h3 class="text-lg font-extrabold tracking-tight text-ink mb-2">{item.title}</h3>
+          <p class="text-xs text-[#54524d] leading-relaxed mb-0">{item.text}</p>
         </div>
       </article>
     ))

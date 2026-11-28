@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import ContactForm from '../../components/forms/ContactForm';
+import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 ---
 
 <BaseLayout
@@ -9,44 +10,41 @@ import ContactForm from '../../components/forms/ContactForm';
   current="contact"
   description="Request a printing, packaging or corporate gifting quote from Shree Computers & Printers in Jaipur."
 >
-  <section class="page-hero container-shell">
-    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
-    <div class="page-hero-grid">
-      <div>
-        <div class="eyebrow">Start a conversation</div>
-        <h1>
-          Tell us what<br />
-          you have in <em>mind.</em>
-        </h1>
+  <section class="dark-grid-surface py-16 lg:py-24 border-b border-white/10">
+    <div class="container-shell">
+      <div class="mb-8 text-white/60">
+        <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
       </div>
-      <p class="page-hero-copy">
-        A few details are enough to get the conversation started. Share your requirement and we'll take it from there.
-      </p>
-    </div>
-  </section>
 
-  <section class="section container-shell section--tight">
-    <div class="contact-layout">
-      <div class="contact-sidebar" data-reveal>
-        <div class="eyebrow">We'd love to hear from you</div>
-        <h2>
-          Let's make<br />
-          <em>it happen.</em>
-        </h2>
-        <p>
-          Whether you know exactly what you need or are still figuring out the best format, tell us about the project.
-        </p>
-        <div class="contact-meta">
-          <strong>SHREE COMPUTERS & PRINTERS</strong>
-          <br />
-          Jaipur, Rajasthan, India
-          <br />
-          <br />
-          Phone, WhatsApp, email and shop address can be added here once confirmed.
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-6" data-reveal>
+          <div class="reg-label reg-label--light">
+            <span class="text-magentapress"><RegistrationMark size={14} /></span>
+            <span>[ START A CONVERSATION ]</span>
+          </div>
+
+          <h1 class="reg-heading reg-heading--lg text-white">
+            Tell us what<br />you have in <span class="cmyk-gradient-text">mind.</span>
+          </h1>
+
+          <p class="text-sm text-white/75 leading-relaxed max-w-md mb-0">
+            Whether you know exactly what you need or are still figuring out the right paper, carton or gift combination, share your requirement and our Jaipur team will take it from there.
+          </p>
+
+          <div class="pt-6 border-t border-white/15 font-mono text-xs text-white/70 space-y-2 leading-relaxed">
+            <strong class="block text-white font-sans text-sm">SHREE COMPUTERS &amp; PRINTERS</strong>
+            <div>Jaipur, Rajasthan, India</div>
+            <div data-jaipur-time class="text-cyanpress">Jaipur · IST</div>
+            <div class="text-white/50 text-[11px] pt-2">
+              Phone, WhatsApp, email and shop address can be added here once confirmed.
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal style="--reveal-delay: 80ms">
+          <ContactForm client:load theme="dark" />
         </div>
       </div>
-
-      <ContactForm client:load />
     </div>
   </section>
 </BaseLayout>

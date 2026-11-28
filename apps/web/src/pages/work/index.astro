@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import PortfolioGallery from '../../components/portfolio/PortfolioGallery.astro';
 import CTASection from '../../components/ui/CTASection.astro';
+import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import { portfolioProjects } from '../../data/portfolio';
 ---
 
@@ -15,18 +16,21 @@ import { portfolioProjects } from '../../data/portfolio';
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Work' }]} />
     <div class="page-hero-grid">
       <div>
-        <div class="eyebrow">A selection of what we make</div>
+        <div class="reg-label">
+          <span class="text-magentapress"><RegistrationMark size={14} /></span>
+          <span>[ A selection of what we make ]</span>
+        </div>
         <h1>
-          Made to be <em>remembered.</em>
+          Every job,<br />in <em>register.</em>
         </h1>
       </div>
       <p class="page-hero-copy">
-        Print is something people can touch, keep and pass along. Explore the formats, finishes and details that help a brand show up in the real world.
+        Print is something people can touch, keep and pass along. Explore the formats, cartons, stationery suites and gifting concepts we bring to life.
       </p>
     </div>
   </section>
 
-  <section class="section container-shell section--tight">
+  <section class="pb-20 lg:pb-28 container-shell">
     <PortfolioGallery items={portfolioProjects} />
   </section>
 

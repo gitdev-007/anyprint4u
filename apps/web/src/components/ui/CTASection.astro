@@ -1,4 +1,6 @@
 ---
+import RegistrationMark from './RegistrationMark.astro';
+
 interface Props {
   eyebrow: string;
   headingLine1: string;
@@ -11,20 +13,27 @@ interface Props {
 const { eyebrow, headingLine1, headingAccent, body, buttonHref, buttonLabel } = Astro.props;
 ---
 
-<section class="cta-section">
-  <div class="container-shell cta-layout" data-reveal>
+<section class="dark-grid-surface py-20 lg:py-28 border-t border-white/10">
+  <div class="container-shell flex flex-col lg:flex-row lg:items-end justify-between gap-10" data-reveal>
     <div>
-      <div class="eyebrow">{eyebrow}</div>
-      <h2>
-        {headingLine1}
-        <br />
-        <em>{headingAccent}</em>
+      <div class="reg-label reg-label--light mb-4">
+        <span class="text-cyanpress"><RegistrationMark size={14} /></span>
+        <span>[ {eyebrow} ]</span>
+      </div>
+      <h2 class="reg-heading reg-heading--lg text-white">
+        {headingLine1}<br />
+        <span class="cmyk-gradient-text">{headingAccent}</span>
       </h2>
     </div>
-    <div>
-      <p>{body}</p>
-      <a class="button" href={buttonHref}>
-        {buttonLabel} <span aria-hidden="true">↗</span>
+
+    <div class="max-w-sm space-y-5">
+      <p class="text-sm text-white/75 leading-relaxed mb-0">{body}</p>
+      <a class="pill-btn pill-btn--light-solid" href={buttonHref}>
+        <span class="pill-btn__icon">
+          <RegistrationMark size={13} />
+        </span>
+        <span>{buttonLabel}</span>
+        <span aria-hidden="true">→</span>
       </a>
     </div>
   </div>

@@ -10,29 +10,37 @@ interface Props {
 const { service, index, delayMs = 0 } = Astro.props;
 ---
 
-<article
-  class="service-overview-card"
+<a
+  href={`/services/${service.slug}/`}
+  class="proof-card group flex flex-col justify-between"
   data-reveal
   style={delayMs > 0 ? `--reveal-delay:${delayMs}ms` : undefined}
 >
-  <a href={`/services/${service.slug}/`} class="block group">
-    <div class="detail-card-image">
-      <img
-        src={service.image}
-        alt={`${service.navTitle} visual reference`}
-        width="900"
-        height="750"
-        loading="lazy"
-        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
+  <div>
+    <div class="proof-card__top">
+      <span>0{index + 1} · {service.category}</span>
+      <span class="text-magentapress font-bold">OPEN →</span>
     </div>
-    <div class="p-6">
-      <div class="flex items-center justify-between text-[10px] font-extrabold tracking-[0.12em] uppercase text-muted mb-3">
-        <span>0{index + 1} · {service.category}</span>
-        <span class="text-vermilion">Explore ↗</span>
+
+    <div class="crop-frame">
+      <span class="crop-corner crop-corner--tl" aria-hidden="true" />
+      <span class="crop-corner crop-corner--tr" aria-hidden="true" />
+      <span class="crop-corner crop-corner--bl" aria-hidden="true" />
+      <span class="crop-corner crop-corner--br" aria-hidden="true" />
+      <div class="proof-card__media">
+        <img
+          src={service.image}
+          alt={`${service.navTitle} visual reference`}
+          width="900"
+          height="750"
+          loading="lazy"
+        />
       </div>
-      <h3 class="text-xl font-bold tracking-tight mb-2">{service.navTitle}</h3>
-      <p class="text-xs text-muted leading-relaxed mb-0">{service.intro}</p>
     </div>
-  </a>
-</article>
+  </div>
+
+  <div class="proof-card__bottom">
+    <h3 class="proof-card__title">{service.navTitle}</h3>
+    <p class="text-xs text-[#54524d] leading-relaxed mb-0">{service.intro}</p>
+  </div>
+</a>
