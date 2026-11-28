@@ -61,6 +61,7 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
     />
     <title>{title}</title>
     <script is:inline>
+      document.documentElement.classList.add('has-js');
       try {
         if (
           sessionStorage.getItem('shree_intro_seen') === '1' ||
@@ -132,13 +133,29 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
           ev.loader = async () => {
             await Promise.all([
               originalLoader(),
-              new Promise((resolve) => window.setTimeout(resolve, 340)),
+              new Promise((resolve) => window.setTimeout(resolve, 390)),
             ]);
           };
         }
       });
 
-      document.addEventListener('astro:before-swap', () => {
+      document.addEventListener('astro:before-swap', (rawEvent: Event) => {
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+        const ev = rawEvent as Event & { newDocument?: Document };
+        if (ev.newDocument) {
+          ev.newDocument.documentElement.classList.add('has-js');
+          try {
+            if (
+              document.documentElement.classList.contains('shree-intro-done') ||
+              sessionStorage.getItem('shree_intro_seen') === '1'
+            ) {
+              ev.newDocument.documentElement.classList.add('shree-intro-done');
+              ev.newDocument.getElementById('shree-splash')?.classList.add('is-done');
+            }
+          } catch {}
+        }
         cleanupMotion();
         closeMobileMenu();
       });
@@ -162,7 +179,10 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
         syncHeaderForRoute();
       });
 
+      let pageBootedOnce = false;
+
       function bootPage() {
+        pageBootedOnce = true;
         dismissStaleSplash();
         initMotion();
         initNavigation();
@@ -171,17 +191,29 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
         const curtain = document.getElementById('shree-page-curtain');
         if (curtain && curtain.classList.contains('is-covering')) {
           window.requestAnimationFrame(() => {
-            curtain.classList.remove('is-covering');
-            curtain.classList.add('is-leaving');
+            window.requestAnimationFrame(() => {
+              curtain.classList.remove('is-covering');
+              curtain.classList.add('is-leaving');
+            });
           });
         }
       }
 
       document.addEventListener('astro:page-load', bootPage);
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bootPage, { once: true });
+      if (document.readyState !== 'loading') {
+        window.setTimeout(() => {
+          if (!pageBootedOnce) bootPage();
+        }, 60);
       } else {
-        bootPage();
+        document.addEventListener(
+          'DOMContentLoaded',
+          () => {
+            window.setTimeout(() => {
+              if (!pageBootedOnce) bootPage();
+            }, 60);
+          },
+          { once: true },
+        );
       }
     </script>
   </body>

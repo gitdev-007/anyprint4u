@@ -553,6 +553,7 @@ button {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -857,7 +858,7 @@ button {
   transform: translateY(100%);
   pointer-events: none;
   box-shadow: 0 -24px 60px rgba(23, 23, 23, 0.18);
-  transition: transform 0.38s var(--ease);
+  transition: transform 0.34s var(--ease);
 }
 
 .page-curtain.is-covering {
@@ -947,6 +948,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -974,11 +976,13 @@ button {
   .container-shell {
     width: min(100% - 40px, 820px);
   }
+
   .page-hero-grid,
   .page-intro {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+
   .detail-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -988,13 +992,16 @@ button {
   .container-shell {
     width: calc(100% - 32px);
   }
+
   .header-inner {
     min-height: 68px;
   }
+
   .desktop-nav,
   .header-cta-wrap {
     display: none;
   }
+
   .menu-toggle {
     display: flex;
     width: 42px;
@@ -1009,18 +1016,22 @@ button {
     opacity: 0.88;
     background: transparent;
   }
+
   .menu-toggle span {
     width: 16px;
     height: 1.5px;
     background: currentColor;
     transition: transform 0.2s ease;
   }
+
   .menu-toggle[aria-expanded='true'] span:first-child {
     transform: translateY(3.75px) rotate(45deg);
   }
+
   .menu-toggle[aria-expanded='true'] span:last-child {
     transform: translateY(-3.75px) rotate(-45deg);
   }
+
   .mobile-nav {
     display: flex;
     position: fixed;
@@ -1035,9 +1046,11 @@ button {
     color: var(--ivory);
     overflow-y: auto;
   }
+
   .mobile-nav[hidden] {
     display: none;
   }
+
   .mobile-nav a {
     display: flex;
     justify-content: space-between;
@@ -1048,10 +1061,12 @@ button {
     font-weight: 700;
     letter-spacing: -0.03em;
   }
+
   .mobile-nav a span {
     color: var(--orange);
     font-size: 16px;
   }
+
   .mobile-nav .mobile-nav-cta {
     margin-top: 28px;
     padding: 16px 22px;
@@ -1065,11 +1080,13 @@ button {
     justify-content: center;
     border-bottom: none;
   }
+
   .portfolio-grid,
   .detail-grid,
   .form-grid {
     grid-template-columns: 1fr;
   }
+
   .form-field--full {
     grid-column: auto;
   }
