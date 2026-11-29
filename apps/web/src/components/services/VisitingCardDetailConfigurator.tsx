@@ -19,6 +19,143 @@ const ExpandIcon = () => (
   </svg>
 );
 
+type UploadedArtwork = {
+  name: string;
+  sizeBytes: number;
+  previewUrl: string | null;
+};
+
+const ACCEPTED_ARTWORK_EXTS = ['.pdf', '.cdr', '.ai', '.eps', '.psd', '.png', '.jpg', '.jpeg', '.webp'];
+const MAX_ARTWORK_BYTES = 25 * 1024 * 1024;
+
+const formatFileSize = (bytes: number) => {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+};
+
+const UploadIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="17 8 12 3 7 8" />
+    <line x1="12" y1="3" x2="12" y2="15" />
+  </svg>
+);
+
+function ArtworkDropzone({
+  id,
+  label,
+  hint,
+  file,
+  trimSize,
+  safeArea,
+  onSelectFile,
+  onRemoveFile,
+}: {
+  id: string;
+  label: string;
+  hint: string;
+  file: UploadedArtwork | null;
+  trimSize: string;
+  safeArea: string;
+  onSelectFile: (file: File) => void;
+  onRemoveFile: () => void;
+}) {
+  const [dragging, setDragging] = useState(false);
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.12em] uppercase">
+        <span className="font-bold text-ink">{label}</span>
+        <span className="text-muted">{hint}</span>
+      </div>
+
+      {!file ? (
+        <label
+          htmlFor={id}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            const dropped = e.dataTransfer.files?.[0];
+            if (dropped) onSelectFile(dropped);
+          }}
+          className={`flex flex-col items-center justify-center gap-1.5 border border-dashed p-4 text-center cursor-pointer transition-colors ${
+            dragging ? 'border-orange bg-orange/5' : 'border-ink/35 bg-ivory/60 hover:border-ink hover:bg-ivory'
+          }`}
+        >
+          <span className="text-orange">
+            <UploadIcon />
+          </span>
+          <span className="text-xs font-bold text-ink">
+            Drop print file here or <span className="underline text-orange">browse</span>
+          </span>
+          <span className="font-mono text-[10px] text-muted uppercase tracking-wider">
+            PDF · CDR · AI · PSD · PNG · JPG (Max 25 MB)
+          </span>
+          <input
+            id={id}
+            data-testid={id}
+            type="file"
+            accept=".pdf,.cdr,.ai,.eps,.psd,.png,.jpg,.jpeg,.webp"
+            className="sr-only"
+            onChange={(e) => {
+              const picked = e.target.files?.[0];
+              if (picked) onSelectFile(picked);
+              e.target.value = '';
+            }}
+          />
+        </label>
+      ) : (
+        <div className="border border-ink bg-white p-3 space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-xs font-bold text-ink truncate">{file.name}</div>
+              <div className="font-mono text-[10px] text-muted uppercase tracking-wider">
+                {formatFileSize(file.sizeBytes)} · {file.previewUrl ? 'Image Proof Loaded' : 'Vector / Print File Ready'}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onRemoveFile}
+              className="px-2.5 py-1 border border-rule font-mono text-[10px] uppercase tracking-wider text-ink hover:border-orange hover:text-orange transition-colors flex-shrink-0"
+            >
+              Remove
+            </button>
+          </div>
+
+          {file.previewUrl && (
+            <div className="space-y-1.5">
+              <div className="relative aspect-[90/54] w-full max-w-[300px] bg-ivory border border-ink overflow-hidden">
+                <img
+                  src={file.previewUrl}
+                  alt={`${label} safe area preview`}
+                  className="w-full h-full object-cover"
+                />
+                {/* Trim & Safe Area Guide Overlay */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-[7%] border border-dashed border-orange pointer-events-none"
+                >
+                  <span className="absolute -top-0.5 left-1.5 bg-ink/85 text-ivory font-mono text-[8px] tracking-widest uppercase px-1.5 py-0.5">
+                    Safe Area {safeArea}
+                  </span>
+                </div>
+              </div>
+              <div className="font-mono text-[9px] text-muted uppercase tracking-wider">
+                Keep logos &amp; text inside the dashed orange safe zone · Trim {trimSize}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function VisitingCardDetailConfigurator({
   item,
   methodTitle,
@@ -40,6 +177,46 @@ export default function VisitingCardDetailConfigurator({
   const [cutting, setCutting] = useState(item.cuttingOptions[0] ?? 'Standard Straight Cut');
   const [designMode, setDesignMode] = useState<'upload' | 'designer' | 'preflight'>('upload');
   const [deliveryMode, setDeliveryMode] = useState<'delivery' | 'pickup'>('delivery');
+  const [frontFile, setFrontFile] = useState<UploadedArtwork | null>(null);
+  const [backFile, setBackFile] = useState<UploadedArtwork | null>(null);
+  const [maskFile, setMaskFile] = useState<UploadedArtwork | null>(null);
+  const [shareLater, setShareLater] = useState(false);
+  const [artworkNotes, setArtworkNotes] = useState('');
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  const needsBackSide = !/front only|single side/i.test(printing);
+  const needsFinishMask =
+    !/^(no |none|not applicable)/i.test(spotUv) || !/^(no |none|not applicable)/i.test(foil);
+
+  const parseArtworkFile = (
+    raw: File,
+    setter: React.Dispatch<React.SetStateAction<UploadedArtwork | null>>
+  ) => {
+    setUploadError(null);
+    const lower = raw.name.toLowerCase();
+    const validExt = ACCEPTED_ARTWORK_EXTS.some((ext) => lower.endsWith(ext));
+    if (!validExt) {
+      setUploadError('Unsupported file type. Please upload PDF, CDR, AI, EPS, PSD, PNG, or JPG.');
+      return;
+    }
+    if (raw.size > MAX_ARTWORK_BYTES) {
+      setUploadError(`"${raw.name}" exceeds the 25 MB limit. Please compress or share via WhatsApp/Email.`);
+      return;
+    }
+    const isPreviewableImage = /\.(png|jpe?g|webp)$/i.test(lower);
+    const previewUrl = isPreviewableImage ? URL.createObjectURL(raw) : null;
+    setter((prev) => {
+      if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+      return { name: raw.name, sizeBytes: raw.size, previewUrl };
+    });
+  };
+
+  const clearArtworkFile = (setter: React.Dispatch<React.SetStateAction<UploadedArtwork | null>>) => {
+    setter((prev) => {
+      if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+      return null;
+    });
+  };
 
   const activeVariant = item.variants[variantIdx] ?? item.variants[0];
   const activeGallery =
@@ -107,13 +284,24 @@ export default function VisitingCardDetailConfigurator({
     `Foil: ${foil}`,
     `Cutting: ${cutting}`,
     `Design: ${designMode === 'upload'
-      ? 'Print-ready file upload'
+      ? shareLater
+        ? 'Upload later via WhatsApp / Email'
+        : `Print-ready upload (${[
+            frontFile ? `Front: ${frontFile.name}` : 'Front: pending',
+            needsBackSide ? (backFile ? `Back: ${backFile.name}` : 'Back: pending') : null,
+            needsFinishMask && maskFile ? `Mask: ${maskFile.name}` : null,
+          ]
+            .filter(Boolean)
+            .join(', ')})`
       : designMode === 'designer'
         ? 'Designed by Shree studio'
         : 'Pre-flight bleed & check'
     }`,
+    artworkNotes.trim() ? `Notes: ${artworkNotes.trim()}` : null,
     `Delivery: ${deliveryMode === 'delivery' ? 'Doorstep / Courier Delivery' : 'Self Pickup (Jaipur Studio)'}`,
-  ].join(' | ');
+  ]
+    .filter(Boolean)
+    .join(' | ');
 
   const contactHref = `/contact/?service=${encodeURIComponent('Visiting cards')}&grade=${encodeURIComponent(summarySpec)}`;
 
@@ -482,9 +670,130 @@ export default function VisitingCardDetailConfigurator({
               );
             })}
           </div>
-        </div>
 
-        {/* Delivery Method */}
+          {/* Interactive Design Upload / Studio Brief Panel */}
+          {designMode === 'upload' && (
+            <div data-testid="upload-design-panel" className="border border-rule bg-ivory/40 p-4 sm:p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-orange font-bold">
+                  [ Print-Ready Artwork Upload ]
+                </span>
+                <span className="font-mono text-[10px] text-muted uppercase tracking-wider">
+                  300 DPI · CMYK · Bleed {item.bleedSize}
+                </span>
+              </div>
+
+              {uploadError && (
+                <div role="alert" className="border border-orange bg-orange/10 px-3 py-2 text-xs font-semibold text-ink">
+                  {uploadError}
+                </div>
+              )}
+
+              {!shareLater && (
+                <div className="space-y-4">
+                  <div className={`grid grid-cols-1 ${needsBackSide ? 'sm:grid-cols-2' : ''} gap-4`}>
+                    <ArtworkDropzone
+                      id="vc-upload-front"
+                      label="Front Design *"
+                      hint={`Trim ${item.trimSize}`}
+                      file={frontFile}
+                      trimSize={item.trimSize}
+                      safeArea={item.safeArea}
+                      onSelectFile={(f) => parseArtworkFile(f, setFrontFile)}
+                      onRemoveFile={() => clearArtworkFile(setFrontFile)}
+                    />
+
+                    {needsBackSide && (
+                      <ArtworkDropzone
+                        id="vc-upload-back"
+                        label="Back Design *"
+                        hint={`Trim ${item.trimSize}`}
+                        file={backFile}
+                        trimSize={item.trimSize}
+                        safeArea={item.safeArea}
+                        onSelectFile={(f) => parseArtworkFile(f, setBackFile)}
+                        onRemoveFile={() => clearArtworkFile(setBackFile)}
+                      />
+                    )}
+                  </div>
+
+                  {needsFinishMask && (
+                    <ArtworkDropzone
+                      id="vc-upload-mask"
+                      label="Spot UV / Foil Mask File (Optional)"
+                      hint="Black vector layer"
+                      file={maskFile}
+                      trimSize={item.trimSize}
+                      safeArea={item.safeArea}
+                      onSelectFile={(f) => parseArtworkFile(f, setMaskFile)}
+                      onRemoveFile={() => clearArtworkFile(setMaskFile)}
+                    />
+                  )}
+                </div>
+              )}
+
+              <label className="flex items-center gap-2.5 cursor-pointer select-none pt-1">
+                <input
+                  type="checkbox"
+                  data-testid="share-later-checkbox"
+                  checked={shareLater}
+                  onChange={(e) => setShareLater(e.target.checked)}
+                  className="w-4 h-4 accent-[#FF5A36]"
+                />
+                <span className="text-xs font-semibold text-ink">
+                  I&apos;ll share the print file later via WhatsApp / Email
+                </span>
+              </label>
+
+              <div className="form-field">
+                <label htmlFor="vc-artwork-notes">Artwork &amp; Finishing Notes (Optional)</label>
+                <input
+                  id="vc-artwork-notes"
+                  type="text"
+                  value={artworkNotes}
+                  onChange={(e) => setArtworkNotes(e.target.value)}
+                  placeholder="e.g., Apply gold foil only on logo, keep rounded corners"
+                />
+              </div>
+            </div>
+          )}
+
+          {designMode === 'designer' && (
+            <div data-testid="designer-brief-panel" className="border border-rule bg-ivory/40 p-4 space-y-3">
+              <div className="text-xs text-[#4f4d47] leading-relaxed">
+                Share your logo, name, designation, contact details and brand colors — our Jaipur studio team will prepare a press-ready layout and send a digital proof before printing.
+              </div>
+              <div className="form-field">
+                <label htmlFor="vc-artwork-notes">Design Brief Notes (Optional)</label>
+                <input
+                  id="vc-artwork-notes"
+                  type="text"
+                  value={artworkNotes}
+                  onChange={(e) => setArtworkNotes(e.target.value)}
+                  placeholder="e.g., Minimal black & gold layout with QR code on back"
+                />
+              </div>
+            </div>
+          )}
+
+          {designMode === 'preflight' && (
+            <div data-testid="preflight-brief-panel" className="border border-rule bg-ivory/40 p-4 space-y-3">
+              <div className="text-xs text-[#4f4d47] leading-relaxed">
+                Have an unformatted Canva, Figma or Corel file? We&apos;ll check resolution, convert fonts to curves, add <strong className="text-ink">{item.bleedSize}</strong> bleed and verify safe margins (<strong className="text-ink">{item.safeArea}</strong>).
+              </div>
+              <div className="form-field">
+                <label htmlFor="vc-artwork-notes">Pre-Flight Notes (Optional)</label>
+                <input
+                  id="vc-artwork-notes"
+                  type="text"
+                  value={artworkNotes}
+                  onChange={(e) => setArtworkNotes(e.target.value)}
+                  placeholder="e.g., Check RGB to CMYK color match before press"
+                />
+              </div>
+            </div>
+          )}
+        </div>
         <div className="space-y-3 pt-2 border-t border-rule">
           <div className="font-mono text-[10px] tracking-[0.12em] uppercase text-ink font-bold">
             Delivery Method
@@ -537,39 +846,39 @@ export default function VisitingCardDetailConfigurator({
         </div>
       </div>
 
-              {/* Fullscreen IMAGES Lightbox Modal (portaled to body so it sits above sticky header) */}
-              {lightboxOpen && typeof document !== 'undefined' && createPortal(
-                <div
-                  data-testid="image-lightbox-modal"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label={`${item.title} full image gallery`}
-                  className="fixed inset-0 bg-white flex flex-col"
-                  style={{ zIndex: 2147483647 }}
-                >
-                  <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-rule bg-ivory">
-                    <div className="flex items-center gap-3 sm:gap-4">
-                      <button
-                        type="button"
-                        data-testid="close-lightbox-btn"
-                        aria-label="Close and minimize image viewer"
-                        title="Minimize / Close (Esc)"
-                        onClick={() => setLightboxOpen(false)}
-                        className="w-9 h-9 border border-ink bg-white text-ink hover:bg-orange hover:border-orange hover:text-white flex items-center justify-center text-lg font-bold transition-colors"
-                      >
-                        ×
-                      </button>
-                      <span className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-ink border-b-2 border-ink pb-0.5">
-                        IMAGES
-                      </span>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-muted hidden sm:inline">
-                        {item.weightBadge} · {activeVariant?.label}
-                      </span>
-                    </div>
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-muted">
-                      {galleryIdx + 1} / {activeGallery.length}
-                    </span>
-                  </div>
+      {/* Fullscreen IMAGES Lightbox Modal (portaled to body so it sits above sticky header) */}
+      {lightboxOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          data-testid="image-lightbox-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${item.title} full image gallery`}
+          className="fixed inset-0 bg-white flex flex-col"
+          style={{ zIndex: 2147483647 }}
+        >
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-rule bg-ivory">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <button
+                type="button"
+                data-testid="close-lightbox-btn"
+                aria-label="Close and minimize image viewer"
+                title="Minimize / Close (Esc)"
+                onClick={() => setLightboxOpen(false)}
+                className="w-9 h-9 border border-ink bg-white text-ink hover:bg-orange hover:border-orange hover:text-white flex items-center justify-center text-lg font-bold transition-colors"
+              >
+                ×
+              </button>
+              <span className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-ink border-b-2 border-ink pb-0.5">
+                IMAGES
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted hidden sm:inline">
+                {item.weightBadge} · {activeVariant?.label}
+              </span>
+            </div>
+            <span className="font-mono text-[10px] tracking-widest uppercase text-muted">
+              {galleryIdx + 1} / {activeGallery.length}
+            </span>
+          </div>
 
           <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto">
             <div className="lg:col-span-9 relative flex items-center justify-center p-6 sm:p-10 bg-ivory/40">
