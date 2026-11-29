@@ -16,8 +16,7 @@ const { project, delayMs = 0 } = Astro.props;
   style={delayMs > 0 ? `--reveal-delay:${delayMs}ms` : undefined}
 >
   <div class="proof-card__top">
-    <span>{project.number}</span>
-    <span>{project.label}</span>
+    <span class="ml-auto">{project.label}</span>
   </div>
 
   <div class="crop-frame">

@@ -43,8 +43,7 @@ export default function WorkFilterGrid({ items }: { items: PortfolioProject[] })
         {filtered.map((item) => (
           <a className="proof-card group" href={item.href} key={item.title}>
             <div className="proof-card__top">
-              <span>{item.number}</span>
-              <span>{item.label}</span>
+              <span className="ml-auto">{item.label}</span>
             </div>
 
             <div className="crop-frame">

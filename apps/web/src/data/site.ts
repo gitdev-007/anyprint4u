@@ -78,9 +78,8 @@ export const siteConfig = {
       headlineAccent: 'registers.',
       summary:
         'Shree Computers & Printers brings visiting cards, brochures, custom packaging and corporate gifting together in Jaipur — designed and produced under one roof.',
-      image:
-        'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Editorial stationery and paper cards showcase (visual reference)',
+      image: '/images/visiting-cards.jpg',
+      alt: 'Stacked matte 400 GSM visiting cards showcase',
       href: '/services/visiting-cards/',
       color: '#FF5A36',
     },
@@ -93,9 +92,8 @@ export const siteConfig = {
       headlineAccent: 'stands out.',
       summary:
         'Custom printed cartons, bottle labels, waterproof stickers and pouches tailored cleanly to your dimensions and shelf presence.',
-      image:
-        'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Printed paper labels and tactile packaging stock (visual reference)',
+      image: '/images/packaging-cartons.jpg',
+      alt: 'Custom printed cartons, bottle labels and die-cut stickers',
       href: '/services/packaging/',
       color: '#444DCE',
     },
@@ -108,9 +106,8 @@ export const siteConfig = {
       headlineAccent: 'remember.',
       summary:
         'Thoughtfully assembled welcome kits, festive gift packages, personalized mugs, insulated flasks and executive stationery.',
-      image:
-        'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Curated corporate gifting box and presentation (visual reference)',
+      image: '/images/corporate-gifting.jpg',
+      alt: 'Curated corporate gifting box with mug, steel bottle, notebook and pen',
       href: '/services/corporate-gifting/',
       color: '#F2B8D4',
     },
@@ -123,9 +120,8 @@ export const siteConfig = {
       headlineAccent: 'commands.',
       summary:
         'Crisp promotional flyers, multi-panel brochures and product catalogues scored cleanly for vibrant retail and launch communication.',
-      image:
-        'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Multi-page brochure layout spread (visual reference)',
+      image: '/images/brochures-flyers.jpg',
+      alt: 'Folded tri-fold brochures, printed flyers and open catalogue spread',
       href: '/services/flyers-brochures/',
       color: '#FF5A36',
     },
@@ -138,9 +134,8 @@ export const siteConfig = {
       headlineAccent: 'harmony.',
       summary:
         'Matched office letterheads, branded envelopes, presentation folders and desk notepads aligned to exact corporate color.',
-      image:
-        'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Coordinated business stationery and notebook (visual reference)',
+      image: '/images/office-stationery.jpg',
+      alt: 'Coordinated office letterheads, envelopes, presentation folder and notepad',
       href: '/services/business-stationery/',
       color: '#444DCE',
     },
@@ -153,9 +148,8 @@ export const siteConfig = {
       headlineAccent: 'for press.',
       summary:
         'From storefront posters and event banners to custom graphic layout and dieline preparation ready for accurate print production.',
-      image:
-        'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1800&q=85',
-      alt: 'Large format poster layouts and design collateral (visual reference)',
+      image: '/images/posters-banners.jpg',
+      alt: 'Framed large-format geometric posters and color swatch proofs',
       href: '/services/posters-banners/',
       color: '#F2B8D4',
     },
@@ -326,9 +320,8 @@ export const siteConfig = {
       title: 'Commercial Printing',
       role: 'Cards, Flyers & Brochures',
       focus: 'Print · Offset · Digital',
-      image:
-        'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      alt: 'Commercial paper printing capability reference',
+      image: '/images/visiting-cards.jpg',
+      alt: 'Commercial paper printing and visiting card stack',
       href: '/services/visiting-cards/',
     },
     {
@@ -336,9 +329,8 @@ export const siteConfig = {
       title: 'Packaging Production',
       role: 'Cartons, Labels & Pouches',
       focus: 'Cartons · Stickers',
-      image:
-        'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=900&q=85',
-      alt: 'Packaging production capability reference',
+      image: '/images/packaging-cartons.jpg',
+      alt: 'Packaging production boxes and labels',
       href: '/services/packaging/',
     },
     {
@@ -346,9 +338,8 @@ export const siteConfig = {
       title: 'Corporate Gifting',
       role: 'Hampers, Mugs & Diaries',
       focus: 'Mugs · Bottles · Pens',
-      image:
-        'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85',
-      alt: 'Corporate gifting assembly capability reference',
+      image: '/images/corporate-gifting.jpg',
+      alt: 'Corporate gifting hamper set',
       href: '/gifting/',
     },
     {
@@ -356,9 +347,8 @@ export const siteConfig = {
       title: 'Business Stationery',
       role: 'Letterheads & Folders',
       focus: 'Envelopes · Office Pads',
-      image:
-        'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=85',
-      alt: 'Business stationery suite capability reference',
+      image: '/images/office-stationery.jpg',
+      alt: 'Business stationery suite with letterheads and folders',
       href: '/services/business-stationery/',
     },
     {
@@ -366,10 +356,9 @@ export const siteConfig = {
       title: 'Graphic & Artwork',
       role: 'Branding, Posters & Dielines',
       focus: 'Design · Banners',
-      image:
-        'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85',
-      alt: 'Graphic design and poster prepress reference',
-      href: '/services/custom-printing/',
+      image: '/images/posters-banners.jpg',
+      alt: 'Graphic design and poster prepress showcase',
+      href: '/services/posters-banners/',
     },
   ] satisfies StudioCapabilitySheet[],
   pressNotes: [
@@ -380,10 +369,9 @@ export const siteConfig = {
       excerpt:
         'How extending backgrounds past trim margins prevents white edges on visiting cards, brochures and printed cartons.',
       meta: 'PRINT DISCIPLINE · CHECKLIST',
-      image:
-        'https://images.unsplash.com/photo-1493723843671-1d655e66ac1c?auto=format&fit=crop&w=900&q=85',
-      alt: 'Prepress artwork layout desk reference',
-      href: '/services/custom-printing/',
+      image: '/images/brochures-flyers.jpg',
+      alt: 'Printed brochures and flyers artwork spread',
+      href: '/services/flyers-brochures/',
     },
     {
       code: 'NOTE 02',
@@ -392,9 +380,8 @@ export const siteConfig = {
       excerpt:
         'Comparing matte, uncoated textured board and gloss coatings across daily office stationery, flyers and luxury cards.',
       meta: 'STOCKS · FINISHES',
-      image:
-        'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=900&q=85',
-      alt: 'Paper texture comparison reference',
+      image: '/images/visiting-cards.jpg',
+      alt: 'Thick matte textured visiting cards stack',
       href: '/services/visiting-cards/',
     },
     {
@@ -404,9 +391,8 @@ export const siteConfig = {
       excerpt:
         'Bringing branded mugs, diaries, pens and outer printed boxes together cleanly for onboarding and festive gifting.',
       meta: 'PACKAGING · GIFTING',
-      image:
-        'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85',
-      alt: 'Wrapped gift set packaging reference',
+      image: '/images/corporate-gifting.jpg',
+      alt: 'Curated corporate gifting hamper box',
       href: '/gifting/',
     },
   ],

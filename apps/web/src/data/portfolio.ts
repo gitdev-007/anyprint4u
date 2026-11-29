@@ -7,7 +7,6 @@ export interface PortfolioProject {
   color: string;
   image: string;
   href: string;
-  number: string;
 }
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -18,10 +17,8 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: 'OFFSET & DIGITAL · 300–500 GSM · TACTILE FINISHES',
     highlight: 'Crisp typography & multi-layer boards',
     color: '#FF5A36',
-    image:
-      'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1400&q=85',
+    image: '/images/visiting-cards.jpg',
     href: '/services/visiting-cards/',
-    number: 'SPEC Nº 0101',
   },
   {
     title: 'Information, cleanly arranged',
@@ -30,10 +27,8 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: 'SINGLE-FOLD · BI-FOLD · TRI-FOLD · CATALOGUES',
     highlight: 'Scored folds without cracking',
     color: '#444DCE',
-    image:
-      'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1400&q=85',
+    image: '/images/brochures-flyers.jpg',
     href: '/services/flyers-brochures/',
-    number: 'SPEC Nº 0102',
   },
   {
     title: 'A gift worth remembering',
@@ -42,10 +37,8 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: 'MUGS · BOTTLES · DIARIES · PENS · FESTIVE SETS',
     highlight: 'Coordinated unboxing & custom branding',
     color: '#F2B8D4',
-    image:
-      'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1400&q=85',
+    image: '/images/corporate-gifting.jpg',
     href: '/services/corporate-gifting/',
-    number: 'SPEC Nº 0103',
   },
   {
     title: 'The product, well presented',
@@ -54,10 +47,8 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: 'PRINTED BOXES · DIE-CUT STICKERS · POUCHES',
     highlight: 'Built to exact shelf dimensions',
     color: '#FF5A36',
-    image:
-      'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=1400&q=85',
+    image: '/images/packaging-cartons.jpg',
     href: '/services/packaging/',
-    number: 'SPEC Nº 0104',
   },
   {
     title: 'Everyday brand essentials',
@@ -66,10 +57,8 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: 'LETTERHEADS · ENVELOPES · FOLDERS · NOTEPADS',
     highlight: 'Matched paper across daily documents',
     color: '#444DCE',
-    image:
-      'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1400&q=85',
+    image: '/images/office-stationery.jpg',
     href: '/services/business-stationery/',
-    number: 'SPEC Nº 0105',
   },
   {
     title: 'Display graphics & artwork',
@@ -78,9 +67,7 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: 'EXHIBITION POSTERS · BANNERS · CUSTOM ARTWORK',
     highlight: 'Design calibrated directly for press',
     color: '#F2B8D4',
-    image:
-      'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1400&q=85',
+    image: '/images/posters-banners.jpg',
     href: '/services/posters-banners/',
-    number: 'SPEC Nº 0106',
   },
 ];
