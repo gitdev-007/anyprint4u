@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import CTASection from '../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
+import { corporateGiftingCatalog, getGiftingCategoryByKey } from '../../../data/gifting';
+
+export function getStaticPaths() {
+  return corporateGiftingCatalog.map((group) => ({
+    params: { category: group.key },
+  }));
+}
+
+const { category: categoryKey } = Astro.params;
+const group = getGiftingCategoryByKey(categoryKey ?? '') ?? corporateGiftingCatalog[0];
+const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
+---
+
+<BaseLayout
+  title={`${group.title} — Corporate Gifting | Shree Computers & Printers`}
+  current="gifting"
+  headerTheme="light"
+  description={group.summary}
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Corporate Gifting', href: '/services/corporate-gifting/' },
+        { label: group.title },
+      ]}
+    />
+    <div class="page-hero-grid">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ {group.num} · CORPORATE GIFTING · {group.title.toUpperCase()} ]</span>
+        </div>
+        <h1>
+          {group.title.split(' ')[0]}<br />
+          <em>{group.title.split(' ').slice(1).join(' ') || 'Collection.'}</em>
+        </h1>
+      </div>
+      <div class="space-y-4">
+        <p class="page-hero-copy mb-0">{group.summary}</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/services/corporate-gifting/" class="pill-btn">
+            <span class="pill-btn__icon">
+              <RegistrationMark size={12} />
+            </span>
+            <span>← All Gifting Categories</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 container-shell">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-rule">
+      <div class="font-mono text-[11px] tracking-[0.14em] uppercase font-bold text-ink flex items-center gap-2">
+        <span class="inline-block w-2 h-2 bg-orange" aria-hidden="true" />
+        <span>{group.title} — All Models &amp; Branding Options</span>
+      </div>
+      <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
+        0{group.items.length} Product{group.items.length > 1 ? 's' : ''} · Click any item to configure
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {
+        group.items.map((item, idx) => (
+          <a
+            href={`/services/corporate-gifting/${group.key}/${item.id}/`}
+            class="proof-card group relative overflow-hidden flex flex-col justify-between"
+            data-reveal
+            style={`--reveal-delay:${(idx % 3) * 80}ms`}
+          >
+            <div>
+              <div class="proof-card__top">
+                <span class="font-bold text-ink">{item.weightBadge}</span>
+                <span class="text-orange font-bold">{item.materialTag}</span>
+              </div>
+
+              <div class="crop-frame">
+                <span class="crop-corner crop-corner--tl" aria-hidden="true" />
+                <span class="crop-corner crop-corner--tr" aria-hidden="true" />
+                <span class="crop-corner crop-corner--bl" aria-hidden="true" />
+                <span class="crop-corner crop-corner--br" aria-hidden="true" />
+                <div class="proof-card__media">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width="960"
+                    height="720"
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              </div>
+
+              <div class="proof-card__bottom">
+                <div class="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-muted mb-2">
+                  <span class="inline-block w-2.5 h-2.5" style={`background:${item.accentColor}`} aria-hidden="true" />
+                  <span>{group.title} · {item.trimSize}</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-black tracking-tight text-ink mb-3 group-hover:text-orange transition-colors">
+                  {item.title}
+                </h2>
+                <ul class="space-y-1.5 text-xs text-[#4f4d47] leading-relaxed pl-0 list-none mb-4">
+                  {
+                    item.features.map((feat) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-orange font-bold mt-0.5" aria-hidden="true">✓</span>
+                        <span>{feat}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-rule flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase">
+              <span class="text-muted">{item.variants.length} Finishes</span>
+              <span class="font-bold text-ink group-hover:text-orange transition-colors">
+                Configure &amp; Specs →
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Quick Switch to Other Gifting Categories -->
+    <div class="mt-14 pt-8 border-t border-rule">
+      <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-muted mb-4">
+        Explore Other Corporate Gifting Categories
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        {
+          otherGroups.map((other) => (
+            <a
+              href={`/services/corporate-gifting/${other.key}/`}
+              class="px-3.5 py-2 border border-rule bg-white text-xs font-bold text-ink hover:border-orange hover:text-orange transition-colors"
+            >
+              {other.title} →
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Bulk & Festive Gifting"
+    headingLine1="Planning custom"
+    headingAccent="corporate hampers?"
+    body="Share quantities, logo files, and delivery dates — we'll prepare a custom combo quote and digital proof."
+    buttonHref={`/contact/?service=Corporate%20gifting&grade=${encodeURIComponent(group.title)}`}
+    buttonLabel={`Enquire about ${group.title}`}
+  />
+</BaseLayout>

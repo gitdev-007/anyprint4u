@@ -159,9 +159,21 @@ function ArtworkDropzone({
 export default function VisitingCardDetailConfigurator({
   item,
   methodTitle,
+  serviceName = 'Visiting cards',
+  specLabels,
 }: {
   item: VisitingCardSpecItem;
   methodTitle: string;
+  serviceName?: string;
+  specLabels?: {
+    trim?: string;
+    bleed?: string;
+    safe?: string;
+    printing?: string;
+    spotUv?: string;
+    foil?: string;
+    cutting?: string;
+  };
 }) {
   const [variantIdx, setVariantIdx] = useState(0);
   const [galleryIdx, setGalleryIdx] = useState(0);
@@ -304,7 +316,7 @@ export default function VisitingCardDetailConfigurator({
     .filter(Boolean)
     .join(' | ');
 
-  const contactHref = `/contact/?service=${encodeURIComponent('Visiting cards')}&grade=${encodeURIComponent(summarySpec)}`;
+  const contactHref = `/contact/?service=${encodeURIComponent(serviceName)}&grade=${encodeURIComponent(summarySpec)}`;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -591,7 +603,7 @@ export default function VisitingCardDetailConfigurator({
           </div>
 
           <div className="form-field">
-            <label htmlFor="vc-print">Printing *</label>
+            <label htmlFor="vc-print">{specLabels?.printing ?? 'Printing'} *</label>
             <select id="vc-print" value={printing} onChange={(e) => setPrinting(e.target.value)}>
               {item.printingOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -602,7 +614,7 @@ export default function VisitingCardDetailConfigurator({
           </div>
 
           <div className="form-field">
-            <label htmlFor="vc-uv">Spot UV *</label>
+            <label htmlFor="vc-uv">{specLabels?.spotUv ?? 'Spot UV'} *</label>
             <select id="vc-uv" value={spotUv} onChange={(e) => setSpotUv(e.target.value)}>
               {item.spotUvOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -613,7 +625,7 @@ export default function VisitingCardDetailConfigurator({
           </div>
 
           <div className="form-field">
-            <label htmlFor="vc-foil">Foil *</label>
+            <label htmlFor="vc-foil">{specLabels?.foil ?? 'Foil'} *</label>
             <select id="vc-foil" value={foil} onChange={(e) => setFoil(e.target.value)}>
               {item.foilOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -624,7 +636,7 @@ export default function VisitingCardDetailConfigurator({
           </div>
 
           <div className="form-field sm:col-span-2">
-            <label htmlFor="vc-cutting">Cutting *</label>
+            <label htmlFor="vc-cutting">{specLabels?.cutting ?? 'Cutting'} *</label>
             <select id="vc-cutting" value={cutting} onChange={(e) => setCutting(e.target.value)}>
               {item.cuttingOptions.map((opt) => (
                 <option key={opt} value={opt}>

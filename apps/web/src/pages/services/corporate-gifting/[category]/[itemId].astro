@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
+import CTASection from '../../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../../components/ui/RegistrationMark.astro';
+import VisitingCardDetailConfigurator from '../../../../components/services/VisitingCardDetailConfigurator';
+import { corporateGiftingCatalog, getGiftingProductById } from '../../../../data/gifting';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { category: string; itemId: string } }> = [];
+  for (const group of corporateGiftingCatalog) {
+    for (const item of group.items) {
+      paths.push({ params: { category: group.key, itemId: item.id } });
+    }
+  }
+  return paths;
+}
+
+const { category: categoryKey, itemId } = Astro.params;
+const found =
+  getGiftingProductById(categoryKey ?? '', itemId ?? '') ?? {
+    category: corporateGiftingCatalog[0],
+    item: corporateGiftingCatalog[0].items[0],
+  };
+
+const { category, item } = found;
+---
+
+<BaseLayout
+  title={`${item.title} — ${category.title} | Shree Computers & Printers`}
+  current="gifting"
+  headerTheme="light"
+  description={item.descriptionBullets[0] ?? item.features.join(' ')}
+>
+  <section class="page-hero container-shell pb-8">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Corporate Gifting', href: '/services/corporate-gifting/' },
+        { label: category.title, href: `/services/corporate-gifting/${category.key}/` },
+        { label: item.title },
+      ]}
+    />
+    <div class="page-hero-grid items-end">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ {category.title.toUpperCase()} · {item.weightBadge} ]</span>
+        </div>
+        <h1>
+          {item.title.split('–')[0].split('-')[0].trim()}<br />
+          <em>{item.materialTag}</em>
+        </h1>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href={`/services/corporate-gifting/${category.key}/`} class="pill-btn">
+          <span class="pill-btn__icon">
+            <RegistrationMark size={12} />
+          </span>
+          <span>← Back to {category.title}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 container-shell">
+    <VisitingCardDetailConfigurator
+      client:load
+      item={item}
+      methodTitle={category.title}
+      serviceName="Corporate gifting"
+      specLabels={{
+        trim: 'Imprint Area',
+        bleed: 'Artwork Format',
+        safe: 'Safe Zone',
+        printing: 'Branding Method',
+        spotUv: 'Personalization',
+        foil: 'Model / Finish',
+        cutting: 'Gift Packaging',
+      }}
+    />
+  </section>
+
+  <CTASection
+    eyebrow="Bulk & Custom Branding"
+    headingLine1="Need a custom"
+    headingAccent="combo hamper?"
+    body="Tell us your quantity, target delivery date, and branding details — we handle engraving, printing, and gift-box packing."
+    buttonHref={`/contact/?service=Corporate%20gifting&grade=${encodeURIComponent(item.title)}`}
+    buttonLabel="Plan a gifting enquiry"
+  />
+</BaseLayout>

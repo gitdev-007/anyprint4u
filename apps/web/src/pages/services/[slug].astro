@@ -5,6 +5,7 @@ import ProductDetailGrid from '../../components/services/ProductDetailGrid.astro
 import CTASection from '../../components/ui/CTASection.astro';
 import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import { servicePages, visitingCardCatalog } from '../../data/services';
+import { corporateGiftingCatalog } from '../../data/gifting';
 import type { ServicePageData } from '../../data/services';
 
 export function getStaticPaths() {
@@ -159,6 +160,72 @@ const after = hasAccent ? service.title.slice(splitAt + service.accent.length) :
                     </span>
                     <span>Explore {group.title}</span>
                     <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      ) : service.slug === 'corporate-gifting' ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {
+            corporateGiftingCatalog.map((group, idx) => (
+              <a
+                href={
+                  group.items.length === 1
+                    ? `/services/corporate-gifting/${group.key}/${group.items[0].id}/`
+                    : `/services/corporate-gifting/${group.key}/`
+                }
+                class="proof-card group relative overflow-hidden flex flex-col justify-between"
+                data-reveal
+                style={`--reveal-delay:${(idx % 3) * 80}ms`}
+              >
+                <div>
+                  <div class="proof-card__top">
+                    <span class="inline-flex items-center gap-2 font-bold text-ink">
+                      <span class="text-orange">
+                        <RegistrationMark size={13} />
+                      </span>
+                      <span>[ {group.num} · GIFTING ]</span>
+                    </span>
+                    <span class="bg-ink text-ivory px-2.5 py-0.5 font-bold">
+                      {group.items[0]?.weightBadge?.split('·')[0]?.trim() ?? 'CUSTOM'}
+                    </span>
+                  </div>
+
+                  <div class="crop-frame">
+                    <span class="crop-corner crop-corner--tl" aria-hidden="true" />
+                    <span class="crop-corner crop-corner--tr" aria-hidden="true" />
+                    <span class="crop-corner crop-corner--bl" aria-hidden="true" />
+                    <span class="crop-corner crop-corner--br" aria-hidden="true" />
+                    <div class="proof-card__media">
+                      <img
+                        src={group.categoryImage}
+                        alt={`${group.title} corporate gifting collection`}
+                        width="960"
+                        height="720"
+                        loading={idx < 3 ? 'eager' : 'lazy'}
+                      />
+                    </div>
+                  </div>
+
+                  <div class="proof-card__bottom">
+                    <h3 class="text-xl sm:text-2xl font-black tracking-tight text-ink mb-2 group-hover:text-orange transition-colors">
+                      {group.title}
+                    </h3>
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-orange font-semibold mb-2">
+                      {group.subtitle}
+                    </p>
+                    <p class="text-xs text-[#4f4d47] leading-relaxed mb-4">
+                      {group.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-rule flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase">
+                  <span class="text-muted">0{group.items.length} Model{group.items.length > 1 ? 's' : ''}</span>
+                  <span class="font-bold text-ink group-hover:text-orange transition-colors">
+                    Explore &amp; Configure →
                   </span>
                 </div>
               </a>
