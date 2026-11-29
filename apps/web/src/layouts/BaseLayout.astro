@@ -96,6 +96,8 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
         if (clean.startsWith('/work')) return 'WORK';
         if (clean === '/services/visiting-cards/offset') return 'OFFSET PRINTING';
         if (clean === '/services/visiting-cards/digital') return 'DIGITAL PRINTING';
+        if (clean.startsWith('/services/visiting-cards/offset/')) return 'OFFSET CARD SPEC';
+        if (clean.startsWith('/services/visiting-cards/digital/')) return 'DIGITAL CARD SPEC';
         if (clean.startsWith('/services/')) {
           const slug = clean.split('/').pop() || 'SERVICES';
           return slug.replace(/-/g, ' ').toUpperCase();

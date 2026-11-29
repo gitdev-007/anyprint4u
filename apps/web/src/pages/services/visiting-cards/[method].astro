@@ -92,14 +92,15 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
         </span>
       </div>
       <span class="font-mono text-xs tracking-widest uppercase text-muted">
-        0{group.items.length} Card Specifications
+        0{group.items.length} Card Specifications · Click any card for full specs
       </span>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {
         group.items.map((item, idx) => (
-          <article
+          <a
+            href={`/services/visiting-cards/${group.key}/${item.id}/`}
             class="proof-card vc-card-enter group flex flex-col justify-between"
             style={`--vc-delay:${Math.min(idx, 8) * 60}ms`}
           >
@@ -133,11 +134,11 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
                     aria-hidden="true"
                   />
                   <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted">
-                    {group.title}
+                    {group.title} · {item.trimSize}
                   </span>
                 </div>
 
-                <h2 class="text-lg font-extrabold tracking-tight text-ink mb-3 leading-snug">
+                <h2 class="text-lg font-extrabold tracking-tight text-ink mb-3 leading-snug group-hover:text-orange transition-colors">
                   {item.title}
                 </h2>
 
@@ -158,17 +159,14 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
 
             <div class="pt-3 border-t border-rule flex items-center justify-between">
               <span class="font-mono text-[10px] tracking-widest uppercase text-muted">
-                Shree Jaipur
+                {item.variants.length} {item.variants.length === 1 ? 'Finish' : 'Finishes'}
               </span>
-              <a
-                href={`/contact/?service=${encodeURIComponent('Visiting cards')}&grade=${encodeURIComponent(`${group.title} — ${item.title} (${item.weightBadge})`)}`}
-                class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] uppercase font-bold text-ink hover:text-orange transition-colors"
-              >
-                <span>Request Quote</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] uppercase font-bold text-ink group-hover:text-orange transition-colors">
+                <span>Configure &amp; Specs</span>
                 <span aria-hidden="true">→</span>
-              </a>
+              </span>
             </div>
-          </article>
+          </a>
         ))
       }
     </div>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
+import VisitingCardDetailConfigurator from '../../../../components/services/VisitingCardDetailConfigurator';
+import CTASection from '../../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../../components/ui/RegistrationMark.astro';
+import { visitingCardCatalog } from '../../../../data/services';
+import type { VisitingCardMethodGroup, VisitingCardSpecItem } from '../../../../data/services';
+
+export function getStaticPaths() {
+  return visitingCardCatalog.flatMap((group) =>
+    group.items.map((item) => ({
+      params: { method: group.key, cardId: item.id },
+      props: { group, item },
+    })),
+  );
+}
+
+interface Props {
+  group: VisitingCardMethodGroup;
+  item: VisitingCardSpecItem;
+}
+
+const { group, item } = Astro.props;
+---
+
+<BaseLayout
+  title={`${item.title} (${item.weightBadge}) | Shree Computers & Printers`}
+  current="services"
+  headerTheme="light"
+  description={item.descriptionBullets[0] ?? `${item.title} by Shree Computers & Printers in Jaipur.`}
+  ogImage={item.image}
+>
+  <section class="page-hero container-shell pb-10">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services/' },
+        { label: 'Visiting Cards', href: '/services/visiting-cards/' },
+        { label: group.title, href: `/services/visiting-cards/${group.key}/` },
+        { label: item.title },
+      ]}
+    />
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <div class="reg-label mb-3">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ {group.title} · {item.weightBadge} ]</span>
+        </div>
+        <h1>
+          {item.title.split('-')[0].trim()}
+          <br />
+          <em>{item.title.includes('-') ? item.title.split('-').slice(1).join('-').trim() : item.materialTag}</em>
+        </h1>
+      </div>
+
+      <a
+        href={`/services/visiting-cards/${group.key}/`}
+        class="pill-btn pill-btn--ivory-outline self-start lg:self-end"
+      >
+        <span class="pill-btn__icon">
+          <RegistrationMark size={12} />
+        </span>
+        <span>← Back to {group.title}</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="pb-20 lg:pb-28 container-shell">
+    <VisitingCardDetailConfigurator
+      client:load
+      item={item}
+      methodTitle={group.title}
+    />
+  </section>
+
+  <CTASection
+    eyebrow="Need custom bulk pricing?"
+    headingLine1="Talk with"
+    headingAccent="our Jaipur studio."
+    body="Have multiple employee names, custom die shapes or urgent dispatch timelines? Send your artwork brief directly."
+    buttonHref={`/contact/?service=${encodeURIComponent('Visiting cards')}&grade=${encodeURIComponent(`${group.title} — ${item.title} (${item.weightBadge})`)}`}
+    buttonLabel="Start Visiting Card Enquiry"
+  />
+</BaseLayout>
