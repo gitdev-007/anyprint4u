@@ -9,6 +9,8 @@ export interface VisitingCardVariantOption {
   label: string;
   swatchColor: string;
   subtitle: string;
+  image?: string;
+  gallery?: string[];
 }
 
 export interface VisitingCardSpecItem {
@@ -76,7 +78,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Foil, Spot UV & Die-Cut',
         ],
         accentColor: '#FF5A36',
-        image: '/images/cards/offset-500-ultra.jpg',
+        image: '/images/cards/offset-500-ultra.png',
         alt: '500 GSM Ultra Thick paper visiting cards with 0.50 mm edge dimension',
         trimSize: '90 × 54 mm',
         bleedSize: '93 × 57 mm',
@@ -87,8 +89,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['No Foil', 'Gold Foil', 'Silver Foil', 'Copper Foil'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Velvet', swatchColor: '#5B1948', subtitle: 'Soft suede-touch velvet lamination' },
-          { label: 'Matt', swatchColor: '#1E3A5F', subtitle: 'Classic smooth non-glare matte board' },
+          {
+            label: 'Velvet',
+            swatchColor: '#5B1948',
+            subtitle: 'Soft suede-touch velvet lamination',
+            image: '/images/cards/offset-500-ultra.png',
+            gallery: ['/images/cards/offset-500-ultra.png', '/images/cards/variants/offset-500-mgi-1.jpg'],
+          },
+          {
+            label: 'Matt',
+            swatchColor: '#1E3A5F',
+            subtitle: 'Classic smooth non-glare matte board',
+            image: '/images/cards/variants/offset-400-thick-1.jpg',
+            gallery: ['/images/cards/variants/offset-400-thick-1.jpg', '/images/cards/variants/offset-400-thick-2.jpg'],
+          },
         ],
         descriptionBullets: [
           'Ultra-heavy 500 GSM rigid duplex board (~0.50 mm thick) built for maximum authority.',
@@ -124,8 +138,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['No Foil', 'MGI Raised Gold Foil', 'MGI Raised Silver Foil', 'MGI Rose Gold Foil'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Velvet + MGI', swatchColor: '#5B1948', subtitle: 'Velvet finish with tactile raised MGI' },
-          { label: 'Matt + MGI', swatchColor: '#1E3A5F', subtitle: 'Matte board with dimensional MGI' },
+          {
+            label: 'Velvet + MGI',
+            swatchColor: '#5B1948',
+            subtitle: 'Embossed UV + metallic foil over velvet',
+            image: '/images/cards/variants/offset-500-mgi-1.jpg',
+            gallery: ['/images/cards/variants/offset-500-mgi-1.jpg', '/images/cards/offset-500-mgi.jpg'],
+          },
+          {
+            label: 'Matt + MGI',
+            swatchColor: '#1E3A5F',
+            subtitle: 'Matte surface with raised MGI 3D varnish',
+            image: '/images/cards/offset-500-mgi.jpg',
+            gallery: ['/images/cards/offset-500-mgi.jpg', '/images/cards/variants/offset-500-mgi-1.jpg'],
+          },
         ],
         descriptionBullets: [
           '500 GSM Premium Board combined with dimensional MGI digital foil and raised Spot UV.',
@@ -150,7 +176,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Spot UV',
         ],
         accentColor: '#F2B8D4',
-        image: '/images/cards/offset-400-thick.jpg',
+        image: '/images/cards/offset-400-thick.png',
         alt: '400 GSM Thick matte paper visiting cards with 0.40 mm thickness loupe',
         trimSize: '90 × 54 mm',
         bleedSize: '93 × 57 mm',
@@ -161,8 +187,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['Not Applicable (Spot UV Series)'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners'],
         variants: [
-          { label: 'Matt + Spot UV', swatchColor: '#171717', subtitle: 'Velvet-smooth matte with Spot UV contrast' },
-          { label: 'Pure Matt', swatchColor: '#2B3A2E', subtitle: 'Uncoated-feel substantial 400 GSM matte' },
+          {
+            label: 'Matt + Spot UV',
+            swatchColor: '#1E3A5F',
+            subtitle: '400 GSM matte card with glossy Spot UV',
+            image: '/images/cards/variants/offset-400-thick-1.jpg',
+            gallery: ['/images/cards/variants/offset-400-thick-1.jpg', '/images/cards/variants/offset-400-thick-2.jpg'],
+          },
+          {
+            label: 'Matt Spec Sheet',
+            swatchColor: '#374151',
+            subtitle: '90 × 53 mm safe area & board view',
+            image: '/images/cards/variants/offset-400-thick-2.jpg',
+            gallery: ['/images/cards/variants/offset-400-thick-2.jpg', '/images/cards/offset-400-thick.png'],
+          },
         ],
         descriptionBullets: [
           'Balanced 400 GSM rigid stock (~0.40 mm thick) bridging executive weight and value.',
@@ -186,7 +224,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Matt Lamination',
         ],
         accentColor: '#171717',
-        image: '/images/cards/offset-350-pro.jpg',
+        image: '/images/cards/offset-350-pro.png',
         alt: '350 GSM Professional matt laminated visiting cards (0.35 mm)',
         trimSize: '90 × 54 mm',
         bleedSize: '93 × 57 mm',
@@ -197,7 +235,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['Standard (Matt Lamination Series)'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners'],
         variants: [
-          { label: 'Matt Laminated', swatchColor: '#1E4D3B', subtitle: 'Silky anti-glare protective film' },
+          {
+            label: 'Matt',
+            swatchColor: '#1E3A5F',
+            subtitle: 'Standard 350 GSM smooth matte',
+            image: '/images/cards/variants/offset-350-pro-1.jpg',
+            gallery: ['/images/cards/variants/offset-350-pro-1.jpg', '/images/cards/variants/offset-350-pro-2.jpg'],
+          },
+          {
+            label: 'Matt + Texture',
+            swatchColor: '#B45309',
+            subtitle: 'Tactile linen-style textured card finish',
+            image: '/images/cards/variants/offset-350-pro-2.jpg',
+            gallery: ['/images/cards/variants/offset-350-pro-2.jpg', '/images/cards/offset-350-pro.png'],
+          },
         ],
         descriptionBullets: [
           '350 GSM coated art card stock (~0.35 mm thick) finished in smooth Matte lamination.',
@@ -221,7 +272,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Gloss lamination and Gloss UV coating',
         ],
         accentColor: '#FF5A36',
-        image: '/images/cards/offset-300-std.jpg',
+        image: '/images/cards/offset-300-std.png',
         alt: '300 GSM Standard gloss laminated business cards (0.30 mm)',
         trimSize: '90 × 54 mm',
         bleedSize: '93 × 57 mm',
@@ -232,8 +283,27 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['Not Applicable (Gloss Series)'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners'],
         variants: [
-          { label: 'Gloss Lamination', swatchColor: '#1E3A5F', subtitle: 'Reflective full-sheet gloss film' },
-          { label: 'Gloss UV Coating', swatchColor: '#444DCE', subtitle: 'High-shine vibrant UV coat' },
+          {
+            label: 'Gloss Lamination',
+            swatchColor: '#DC2626',
+            subtitle: 'Protective glossy film coat',
+            image: '/images/cards/variants/offset-300-std-1.jpg',
+            gallery: ['/images/cards/variants/offset-300-std-1.jpg', '/images/cards/variants/offset-300-std-2.jpg'],
+          },
+          {
+            label: 'Gloss + UV',
+            swatchColor: '#2563EB',
+            subtitle: 'High-shine UV flood coat',
+            image: '/images/cards/variants/offset-300-std-2.jpg',
+            gallery: ['/images/cards/variants/offset-300-std-2.jpg', '/images/cards/offset-300-std.png'],
+          },
+          {
+            label: 'Matt Lamination',
+            swatchColor: '#1E3A5F',
+            subtitle: 'Clean satin-matte non-glare coat',
+            image: '/images/cards/offset-300-std.png',
+            gallery: ['/images/cards/offset-300-std.png', '/images/cards/variants/offset-300-std-1.jpg'],
+          },
         ],
         descriptionBullets: [
           '300 GSM dependable art board (~0.30 mm thick) built for high-volume everyday networking.',
@@ -257,7 +327,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Gloss UV Coating',
         ],
         accentColor: '#444DCE',
-        image: '/images/cards/offset-250-econ.jpg',
+        image: '/images/cards/offset-250-econ.png',
         alt: '250 GSM Economy compact 85x50 mm visiting cards (0.25 mm)',
         trimSize: '85 × 50 mm',
         bleedSize: '88 × 53 mm',
@@ -268,8 +338,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['Not Applicable (Economy Series)'],
         cuttingOptions: ['Compact Trim (85 × 50 mm)'],
         variants: [
-          { label: 'Gloss UV', swatchColor: '#5B3A29', subtitle: 'Economical gloss UV shield' },
-          { label: 'Standard Uncoated', swatchColor: '#6E6B65', subtitle: 'Clean writable matte card' },
+          {
+            label: 'Gloss UV',
+            swatchColor: '#2563EB',
+            subtitle: 'Bright glossy UV coated finish',
+            image: '/images/cards/variants/offset-250-econ-1.jpg',
+            gallery: ['/images/cards/variants/offset-250-econ-1.jpg', '/images/cards/variants/offset-250-econ-2.jpg'],
+          },
+          {
+            label: 'Standard Sheet',
+            swatchColor: '#16A34A',
+            subtitle: 'Compact economy dimensions view',
+            image: '/images/cards/variants/offset-250-econ-2.jpg',
+            gallery: ['/images/cards/variants/offset-250-econ-2.jpg', '/images/cards/offset-250-econ.png'],
+          },
         ],
         descriptionBullets: [
           'Compact 85 × 50 mm card trimmed cleanly on 250 GSM art board (~0.25 mm).',
@@ -293,7 +375,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Foil, Spot UV & Die-Cut',
         ],
         accentColor: '#171717',
-        image: '/images/cards/offset-800-nt.jpg',
+        image: '/images/cards/offset-800-nt.png',
         alt: '800 Micron Ultra Thick rigid waterproof NT PVC cards (0.80 mm)',
         trimSize: '86 × 54 mm',
         bleedSize: '89 × 57 mm',
@@ -304,8 +386,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['No Foil', 'Gold Foil', 'Silver Foil'],
         cuttingOptions: ['Rounded Corners (CR80)', 'Straight Cut', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Matt Rigid PVC', swatchColor: '#102542', subtitle: '0.80 mm matte solid synthetic card' },
-          { label: 'Gloss Rigid PVC', swatchColor: '#444DCE', subtitle: '0.80 mm fused high-gloss card' },
+          {
+            label: 'Velvet NT',
+            swatchColor: '#5B1948',
+            subtitle: '800 Micron rigid PVC with velvet touch',
+            image: '/images/cards/variants/offset-800-nt-1.jpg',
+            gallery: ['/images/cards/variants/offset-800-nt-1.jpg', '/images/cards/offset-800-nt.png'],
+          },
+          {
+            label: 'Matt NT',
+            swatchColor: '#1E3A5F',
+            subtitle: '800 Micron crisp matte PVC',
+            image: '/images/cards/offset-800-nt.png',
+            gallery: ['/images/cards/offset-800-nt.png', '/images/cards/variants/offset-800-nt-1.jpg'],
+          },
         ],
         descriptionBullets: [
           'Heavy-duty 800 Micron (~0.80 mm credit-card rigidity) synthetic NT / PVC stock.',
@@ -328,7 +422,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Best-Selling in NT Series Card',
         ],
         accentColor: '#F2B8D4',
-        image: '/images/cards/offset-180-nt.jpg',
+        image: '/images/cards/offset-180-nt.png',
         alt: '180 Micron flexible tear-proof synthetic NT PVC cards (0.18 mm)',
         trimSize: '88 × 52 mm',
         bleedSize: '91 × 55 mm',
@@ -339,8 +433,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['Not Applicable'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners'],
         variants: [
-          { label: 'Matt Flexible NT', swatchColor: '#9E331A', subtitle: 'Non-tearable velvet-matte synthetic' },
-          { label: 'Satin White NT', swatchColor: '#FF5A36', subtitle: 'Crisp waterproof tear-proof sheet' },
+          {
+            label: 'Matt NT',
+            swatchColor: '#1E3A5F',
+            subtitle: 'Waterproof tear-resistant matte polymer',
+            image: '/images/cards/variants/offset-180-nt-1.jpg',
+            gallery: ['/images/cards/variants/offset-180-nt-1.jpg', '/images/cards/variants/offset-180-nt-2.jpg'],
+          },
+          {
+            label: 'Waterproof Spec',
+            swatchColor: '#0EA5E9',
+            subtitle: 'Flexible 180 Micron NT/PVC sheet',
+            image: '/images/cards/variants/offset-180-nt-2.jpg',
+            gallery: ['/images/cards/variants/offset-180-nt-2.jpg', '/images/cards/offset-180-nt.png'],
+          },
         ],
         descriptionBullets: [
           'Best-selling 180 Micron flexible non-tearable (NT) synthetic card.',
@@ -363,7 +469,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Premium Stainless Steel Visiting Cards, available in 8 color options',
         ],
         accentColor: '#FF5A36',
-        image: '/images/cards/offset-500-metal.jpg',
+        image: '/images/cards/offset-500-metal.png',
         alt: '500 Micron stainless steel metal visiting cards in 8 color options',
         trimSize: '85 × 54 mm',
         bleedSize: '85 × 54 mm (Exact Vector Etch)',
@@ -374,10 +480,27 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['Anodized Metallic Options (8 Colors)'],
         cuttingOptions: ['Precision Rounded CR80 Corners', 'Custom Stencil Cut-Out'],
         variants: [
-          { label: 'Matte Black', swatchColor: '#171717', subtitle: 'Anodized black stainless steel' },
-          { label: 'Brushed Gold', swatchColor: '#C9A55C', subtitle: 'Satin gold-plated stainless metal' },
-          { label: 'Brushed Silver', swatchColor: '#94A3B8', subtitle: 'Classic raw brushed steel' },
-          { label: 'Rose / Copper', swatchColor: '#B45309', subtitle: 'Warm metallic brushed finish' },
+          {
+            label: 'Brushed Gold',
+            swatchColor: '#C9A55C',
+            subtitle: 'Satin gold-plated stainless metal',
+            image: '/images/cards/variants/offset-500-metal-1.jpg',
+            gallery: ['/images/cards/variants/offset-500-metal-1.jpg', '/images/cards/variants/offset-500-metal-2.png', '/images/cards/offset-500-metal.png'],
+          },
+          {
+            label: '8 Color Series',
+            swatchColor: '#171717',
+            subtitle: 'Full 8 anodized & plated metal finishes',
+            image: '/images/cards/variants/offset-500-metal-2.png',
+            gallery: ['/images/cards/variants/offset-500-metal-2.png', '/images/cards/variants/offset-500-metal-1.jpg', '/images/cards/offset-500-metal.png'],
+          },
+          {
+            label: 'Gold Crest',
+            swatchColor: '#B45309',
+            subtitle: 'Precision etched metallic medallion finish',
+            image: '/images/cards/offset-500-metal.png',
+            gallery: ['/images/cards/offset-500-metal.png', '/images/cards/variants/offset-500-metal-1.jpg', '/images/cards/variants/offset-500-metal-2.png'],
+          },
         ],
         descriptionBullets: [
           'Precision 500 Micron (0.50 mm) luxury Stainless Steel visiting card.',
@@ -415,7 +538,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Foil, Spot UV & Die-Cut',
         ],
         accentColor: '#FF5A36',
-        image: '/images/cards/digital-400-thick.jpg',
+        image: '/images/cards/digital-400-thick.png',
         alt: '400 GSM Digital Thick paper card with 0.40 mm thickness callout',
         trimSize: '90 × 54 mm',
         bleedSize: '93 × 57 mm',
@@ -426,9 +549,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['No Foil', 'Gold Foil', 'Silver Foil'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Velvet', swatchColor: '#5B1948', subtitle: '400 GSM soft velvet finish' },
-          { label: 'Matt', swatchColor: '#1E3A5F', subtitle: '400 GSM smooth matte board' },
-          { label: 'Gloss', swatchColor: '#444DCE', subtitle: '400 GSM crisp gloss finish' },
+          {
+            label: 'Velvet',
+            swatchColor: '#5B1948',
+            subtitle: '400 GSM digital soft-touch velvet',
+            image: '/images/cards/variants/digital-400-thick-1.jpg',
+            gallery: ['/images/cards/variants/digital-400-thick-1.jpg', '/images/cards/digital-400-thick.png'],
+          },
+          {
+            label: 'Matt',
+            swatchColor: '#1E3A5F',
+            subtitle: '400 GSM clean digital matte',
+            image: '/images/cards/digital-400-thick.png',
+            gallery: ['/images/cards/digital-400-thick.png', '/images/cards/variants/digital-400-thick-1.jpg'],
+          },
         ],
         descriptionBullets: [
           'Thick 400 GSM (~0.40 mm) premium short-run cards starting at just 100 Cards.',
@@ -452,7 +586,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Foil, Spot UV & Die-Cut',
         ],
         accentColor: '#444DCE',
-        image: '/images/cards/digital-350-pro.jpg',
+        image: '/images/cards/digital-350-pro.png',
         alt: '350 GSM Digital Professional paper card with 0.35 mm thickness callout',
         trimSize: '90 × 54 mm',
         bleedSize: '93 × 57 mm',
@@ -463,9 +597,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['No Foil', 'Gold Foil', 'Silver Foil'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Matt', swatchColor: '#1E3A5F', subtitle: 'Refined glare-free 350 GSM matte' },
-          { label: 'Velvet', swatchColor: '#5B1948', subtitle: 'Soft velvet touch lamination' },
-          { label: 'Gloss', swatchColor: '#444DCE', subtitle: 'High-clarity gloss shield' },
+          {
+            label: 'Velvet',
+            swatchColor: '#5B1948',
+            subtitle: '350 GSM digital velvet finish',
+            image: '/images/cards/variants/digital-350-pro-1.jpg',
+            gallery: ['/images/cards/variants/digital-350-pro-1.jpg', '/images/cards/digital-350-pro.png'],
+          },
+          {
+            label: 'Matt',
+            swatchColor: '#1E3A5F',
+            subtitle: '350 GSM digital matte finish',
+            image: '/images/cards/digital-350-pro.png',
+            gallery: ['/images/cards/digital-350-pro.png', '/images/cards/variants/digital-350-pro-1.jpg'],
+          },
         ],
         descriptionBullets: [
           'Professional 350 GSM (~0.35 mm) digital visiting card starting at 100 Cards.',
@@ -489,7 +634,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Foil, Spot UV & Die-Cut',
         ],
         accentColor: '#171717',
-        image: '/images/cards/digital-300-std.jpg',
+        image: '/images/cards/digital-300-std.png',
         alt: '300 GSM Digital Standard paper card with 0.30 mm thickness callout',
         trimSize: '90 × 54 mm',
         bleedSize: '93 × 57 mm',
@@ -500,8 +645,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['No Foil', 'Gold Foil', 'Silver Foil'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Matt', swatchColor: '#171717', subtitle: 'Clean everyday matte finish' },
-          { label: 'Gloss', swatchColor: '#FF5A36', subtitle: 'Crisp high-contrast gloss coat' },
+          {
+            label: 'Velvet',
+            swatchColor: '#5B1948',
+            subtitle: '300 GSM digital velvet finish',
+            image: '/images/cards/variants/digital-300-std-1.jpg',
+            gallery: ['/images/cards/variants/digital-300-std-1.jpg', '/images/cards/digital-300-std.png'],
+          },
+          {
+            label: 'Matt',
+            swatchColor: '#1E3A5F',
+            subtitle: '300 GSM crisp digital matte',
+            image: '/images/cards/digital-300-std.png',
+            gallery: ['/images/cards/digital-300-std.png', '/images/cards/variants/digital-300-std-1.jpg'],
+          },
         ],
         descriptionBullets: [
           'Standard 300 GSM (~0.30 mm) short-run business card starting at 100 Cards.',
@@ -525,7 +682,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Die-Cut',
         ],
         accentColor: '#F2B8D4',
-        image: '/images/cards/digital-250-translucent.jpg',
+        image: '/images/cards/digital-250-translucent.png',
         alt: '250 Micron Translucent frosted synthetic NT PVC card (0.25 mm)',
         trimSize: '86 × 54 mm',
         bleedSize: '89 × 57 mm',
@@ -536,7 +693,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['Direct UV White + Color Pass'],
         cuttingOptions: ['Rounded Corners', 'Standard Straight Cut', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Frosted Clear', swatchColor: '#9CA3AF', subtitle: 'Semi-transparent diffused frost sheet' },
+          {
+            label: 'Frosted Translucent',
+            swatchColor: '#94A3B8',
+            subtitle: 'Semi-clear frosted matte polymer',
+            image: '/images/cards/digital-250-translucent.png',
+            gallery: ['/images/cards/digital-250-translucent.png', '/images/cards/variants/offset-800-nt-1.jpg'],
+          },
+          {
+            label: 'PVC Spec View',
+            swatchColor: '#1E3A5F',
+            subtitle: 'Heavy polymer thickness comparison',
+            image: '/images/cards/variants/offset-800-nt-1.jpg',
+            gallery: ['/images/cards/variants/offset-800-nt-1.jpg', '/images/cards/digital-250-translucent.png'],
+          },
         ],
         descriptionBullets: [
           'Distinctive 250 Micron frosted translucent NT/PVC synthetic card (MOQ: 100 Cards).',
@@ -560,7 +730,7 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
           'Available with Foil, Spot UV & Die-Cut',
         ],
         accentColor: '#444DCE',
-        image: '/images/cards/digital-200-nt.jpg',
+        image: '/images/cards/digital-200-nt.png',
         alt: '200 Micron Standard waterproof digital NT PVC card (0.20 mm)',
         trimSize: '88 × 52 mm',
         bleedSize: '91 × 55 mm',
@@ -571,8 +741,20 @@ export const visitingCardCatalog: VisitingCardMethodGroup[] = [
         foilOptions: ['No Foil', 'Gold Foil', 'Silver Foil'],
         cuttingOptions: ['Standard Straight Cut', 'Rounded Corners', 'Custom Die-Cut Shape'],
         variants: [
-          { label: 'Matte Synthetic', swatchColor: '#444DCE', subtitle: '200 Micron non-tear matte PVC' },
-          { label: 'Silky White NT', swatchColor: '#171717', subtitle: 'Waterproof crisp solid stock' },
+          {
+            label: 'Matt NT',
+            swatchColor: '#1E3A5F',
+            subtitle: '200 Micron tear-resistant matte PVC',
+            image: '/images/cards/digital-200-nt.png',
+            gallery: ['/images/cards/digital-200-nt.png', '/images/cards/variants/offset-180-nt-1.jpg'],
+          },
+          {
+            label: 'NT Spec Sheet',
+            swatchColor: '#0EA5E9',
+            subtitle: 'Waterproof non-tearable sheet view',
+            image: '/images/cards/variants/offset-180-nt-1.jpg',
+            gallery: ['/images/cards/variants/offset-180-nt-1.jpg', '/images/cards/digital-200-nt.png'],
+          },
         ],
         descriptionBullets: [
           '200 Micron non-tearable waterproof NT/PVC visiting card starting from just 100 Cards.',
