@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import CTASection from '../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
+import { visitingCardCatalog } from '../../../data/services';
+import type { VisitingCardMethodGroup } from '../../../data/services';
+
+export function getStaticPaths() {
+  return visitingCardCatalog.map((group) => ({
+    params: { method: group.key },
+    props: { group },
+  }));
+}
+
+interface Props {
+  group: VisitingCardMethodGroup;
+}
+
+const { group } = Astro.props;
+const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
+---
+
+<BaseLayout
+  title={`${group.title} Visiting Cards | Shree Computers & Printers`}
+  current="services"
+  headerTheme="light"
+  description={group.summary}
+  ogImage={group.items[0]?.image}
+>
+  <section class="page-hero container-shell">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services/' },
+        { label: 'Visiting Cards', href: '/services/visiting-cards/' },
+        { label: group.title },
+      ]}
+    />
+
+    <div class="page-hero-grid">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ {group.num} · Visiting Cards · {group.title} ]</span>
+        </div>
+        <h1>
+          {group.key === 'offset' ? (
+            <>
+              Offset<br /><em>Printing.</em>
+            </>
+          ) : (
+            <>
+              Digital<br /><em>Printing.</em>
+            </>
+          )}
+        </h1>
+      </div>
+
+      <div class="space-y-5">
+        <p class="page-hero-copy mb-0">{group.summary}</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/services/visiting-cards/" class="pill-btn pill-btn--ivory-outline">
+            <span class="pill-btn__icon">
+              <RegistrationMark size={12} />
+            </span>
+            <span>← All Processes</span>
+          </a>
+
+          {otherGroup && (
+            <a
+              href={`/services/visiting-cards/${otherGroup.key}/`}
+              class="pill-btn pill-btn--ink-solid"
+            >
+              <span class="pill-btn__icon">
+                <RegistrationMark size={12} />
+              </span>
+              <span>Switch to {otherGroup.title} →</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 lg:pb-28 container-shell">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 mb-10 border-y border-rule" data-reveal>
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 bg-orange inline-block" aria-hidden="true" />
+        <span class="font-mono text-xs tracking-[0.12em] uppercase font-bold text-ink">
+          {group.title} — All Card Stocks &amp; Finishes
+        </span>
+      </div>
+      <span class="font-mono text-xs tracking-widest uppercase text-muted">
+        0{group.items.length} Card Specifications
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        group.items.map((item, idx) => (
+          <article
+            class="proof-card vc-card-enter group flex flex-col justify-between"
+            style={`--vc-delay:${Math.min(idx, 8) * 60}ms`}
+          >
+            <div>
+              <div class="proof-card__top">
+                <span class="font-bold text-ink">{item.weightBadge}</span>
+                <span class="text-orange font-bold">{item.materialTag}</span>
+              </div>
+
+              <div class="crop-frame">
+                <span class="crop-corner crop-corner--tl" aria-hidden="true" />
+                <span class="crop-corner crop-corner--tr" aria-hidden="true" />
+                <span class="crop-corner crop-corner--bl" aria-hidden="true" />
+                <span class="crop-corner crop-corner--br" aria-hidden="true" />
+                <div class="proof-card__media">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width="960"
+                    height="720"
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              </div>
+
+              <div class="proof-card__bottom">
+                <div class="flex items-center gap-2 mb-2.5">
+                  <span
+                    class="w-2.5 h-2.5 inline-block flex-shrink-0"
+                    style={`background-color:${item.accentColor}`}
+                    aria-hidden="true"
+                  />
+                  <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted">
+                    {group.title}
+                  </span>
+                </div>
+
+                <h2 class="text-lg font-extrabold tracking-tight text-ink mb-3 leading-snug">
+                  {item.title}
+                </h2>
+
+                <ul class="list-none p-0 m-0 space-y-2 mb-5">
+                  {
+                    item.features.map((feat) => (
+                      <li class="flex items-start gap-2 text-xs text-[#4f4d47] leading-relaxed">
+                        <span class="text-orange mt-0.5 flex-shrink-0" aria-hidden="true">
+                          ✓
+                        </span>
+                        <span>{feat}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-rule flex items-center justify-between">
+              <span class="font-mono text-[10px] tracking-widest uppercase text-muted">
+                Shree Jaipur
+              </span>
+              <a
+                href={`/contact/?service=${encodeURIComponent('Visiting cards')}&grade=${encodeURIComponent(`${group.title} — ${item.title} (${item.weightBadge})`)}`}
+                class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] uppercase font-bold text-ink hover:text-orange transition-colors"
+              >
+                <span>Request Quote</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Ready to print your cards?"
+    headingLine1="Let's put your"
+    headingAccent="cards in register."
+    body="Share your chosen stock weight, finish (Foil, Spot UV, Matt or Gloss) and quantity."
+    buttonHref={`/contact/?service=${encodeURIComponent('Visiting cards')}&grade=${encodeURIComponent(`${group.title} Visiting Cards`)}`}
+    buttonLabel={`Enquire about ${group.title}`}
+  />
+</BaseLayout>
