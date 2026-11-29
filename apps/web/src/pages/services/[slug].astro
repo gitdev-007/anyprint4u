@@ -127,8 +127,8 @@ const after = hasAccent ? service.title.slice(splitAt + service.accent.length) :
                     <span class="crop-corner crop-corner--br" aria-hidden="true" />
                     <div class="proof-card__media">
                       <img
-                        src={group.items[0]?.image}
-                        alt={`${group.title} visiting cards preview`}
+                        src={group.key === 'offset' ? '/images/cards/process-offset.png' : '/images/cards/process-digital.png'}
+                        alt={`${group.title} printing press and visiting cards preview`}
                         width="960"
                         height="720"
                         loading="eager"
