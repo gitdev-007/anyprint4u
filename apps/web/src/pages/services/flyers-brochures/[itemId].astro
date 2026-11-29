@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import CTASection from '../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
+import VisitingCardDetailConfigurator from '../../../components/services/VisitingCardDetailConfigurator';
+import { brochuresCatalog, getBrochureById } from '../../../data/brochures';
+
+export function getStaticPaths() {
+  return brochuresCatalog.map((item) => ({
+    params: { itemId: item.id },
+  }));
+}
+
+const { itemId } = Astro.params;
+const item = getBrochureById(itemId ?? '') ?? brochuresCatalog[0];
+---
+
+<BaseLayout
+  title={`${item.title} — Brochures & Flyers | Shree Computers & Printers`}
+  current="services"
+  headerTheme="light"
+  description={item.descriptionBullets[0] ?? item.features.join(' ')}
+>
+  <section class="page-hero container-shell pb-8">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services/' },
+        { label: 'Flyers & Brochures', href: '/services/flyers-brochures/' },
+        { label: item.title },
+      ]}
+    />
+    <div class="page-hero-grid items-end">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ FLYERS &amp; BROCHURES · {item.weightBadge} ]</span>
+        </div>
+        <h1>
+          {item.title.split('–')[0].split('-')[0].trim()}<br />
+          <em>{item.materialTag}</em>
+        </h1>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="/services/flyers-brochures/" class="pill-btn">
+          <span class="pill-btn__icon">
+            <RegistrationMark size={12} />
+          </span>
+          <span>← All Flyers &amp; Brochures</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 container-shell">
+    <VisitingCardDetailConfigurator
+      client:load
+      item={item}
+      methodTitle="Flyers & Brochures"
+      serviceName="Flyers & brochures"
+      specLabels={{
+        trim: 'Sheet / Trim Size',
+        bleed: 'With Bleed',
+        safe: 'Safe Area',
+        printing: 'Printing Sides',
+        spotUv: 'Paper Finish',
+        foil: 'Folding / Stock',
+        cutting: 'Final Cut Size',
+      }}
+    />
+  </section>
+
+  <CTASection
+    eyebrow="Bulk Offset & Digital Runs"
+    headingLine1="Ready to print"
+    headingAccent="your campaign?"
+    body="Share your quantity, fold type, and artwork — we'll handle pre-press check, crisp printing, and timely Jaipur or outstation delivery."
+    buttonHref={`/contact/?service=Flyers%20%26%20brochures&grade=${encodeURIComponent(item.title)}`}
+    buttonLabel="Request brochure quote"
+  />
+</BaseLayout>
