@@ -15,17 +15,22 @@ export default function ContactForm({
   theme = 'light',
 }: ContactFormProps) {
   const [selectedService, setSelectedService] = useState(initialService);
+  const [initialNotes, setInitialNotes] = useState('');
   const [status, setStatus] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get('service')?.trim();
+    const gradeParam = params.get('grade')?.trim();
     if (serviceParam) {
       const matched = siteConfig.serviceOptions.find(
         (opt) => opt.toLowerCase() === serviceParam.toLowerCase(),
       );
       setSelectedService(matched ?? serviceParam);
+    }
+    if (gradeParam) {
+      setInitialNotes(`Interested specification: ${gradeParam}\nQuantity: `);
     }
   }, []);
 
@@ -170,6 +175,7 @@ export default function ContactForm({
           <textarea
             id={`contact-message-${theme}`}
             name="message"
+            defaultValue={initialNotes}
             placeholder="Quantity, size, paper stock, packaging format, deadline or anything else we should know…"
             maxLength={2000}
             required

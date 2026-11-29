@@ -2,9 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import ProductDetailGrid from '../../components/services/ProductDetailGrid.astro';
+import VisitingCardCatalog from '../../components/services/VisitingCardCatalog';
 import CTASection from '../../components/ui/CTASection.astro';
 import RegistrationMark from '../../components/ui/RegistrationMark.astro';
-import { servicePages } from '../../data/services';
+import { servicePages, visitingCardCatalog } from '../../data/services';
 import type { ServicePageData } from '../../data/services';
 
 export function getStaticPaths() {
@@ -96,7 +97,13 @@ const after = hasAccent ? service.title.slice(splitAt + service.accent.length) :
       </p>
     </div>
 
-    <ProductDetailGrid products={service.products} />
+    {
+      service.slug === 'visiting-cards' ? (
+        <VisitingCardCatalog client:load groups={visitingCardCatalog} />
+      ) : (
+        <ProductDetailGrid products={service.products} />
+      )
+    }
   </section>
 
   <CTASection

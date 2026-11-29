@@ -947,6 +947,22 @@ button {
   clip-path: inset(0 0 0 0);
 }
 
+@keyframes vcCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vc-card-enter {
+  animation: vcCardEnter 0.45s var(--ease) both;
+  animation-delay: var(--vc-delay, 0ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,

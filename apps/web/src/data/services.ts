@@ -5,6 +5,229 @@ export interface ServiceProductItem {
   alt?: string;
 }
 
+export interface VisitingCardSpecItem {
+  id: string;
+  weightBadge: string;
+  materialTag: string;
+  title: string;
+  features: string[];
+  accentColor: string;
+  image: string;
+  alt: string;
+}
+
+export interface VisitingCardMethodGroup {
+  key: 'offset' | 'digital';
+  num: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  items: VisitingCardSpecItem[];
+}
+
+export const visitingCardCatalog: VisitingCardMethodGroup[] = [
+  {
+    key: 'offset',
+    num: '01',
+    title: 'Offset Printing',
+    subtitle: 'Signature Paper Stocks, NT/PVC & Stainless Metal',
+    summary:
+      'High-volume commercial press production spanning 250–500 GSM boards, MGI dimensional finishes, rigid 800 micron NT/PVC, and stainless steel cards.',
+    items: [
+      {
+        id: 'offset-500-ultra',
+        weightBadge: '500 GSM · PAPER CARD',
+        materialTag: 'ULTRA THICK',
+        title: 'Ultra Thick - Paper Card',
+        features: [
+          'Most Luxurious in Paper Series',
+          'Available with Foil, Spot UV & Die-Cut',
+        ],
+        accentColor: '#FF5A36',
+        image: '/images/visiting-cards.jpg',
+        alt: '500 GSM Ultra Thick paper visiting cards stacked cleanly',
+      },
+      {
+        id: 'offset-500-mgi',
+        weightBadge: '500 GSM · PAPER CARD',
+        materialTag: 'DIGITAL PRINTING + MGI',
+        title: 'Ultra Thick - Paper Cards (Digital Printing + MGI)',
+        features: [
+          'Most Luxurious in Paper Series',
+          'Available with Foil, Spot UV & Die-Cut',
+        ],
+        accentColor: '#444DCE',
+        image: '/images/visiting-cards.jpg',
+        alt: '500 GSM Ultra Thick Digital Printing + MGI visiting cards',
+      },
+      {
+        id: 'offset-400-thick',
+        weightBadge: '400 GSM · PAPER CARD',
+        materialTag: 'THICK SERIES',
+        title: 'Thick - Paper Card',
+        features: [
+          'Perfect Thickness & Elegance',
+          'Available with Spot UV',
+        ],
+        accentColor: '#F2B8D4',
+        image: '/images/visiting-cards.jpg',
+        alt: '400 GSM Thick matte paper visiting cards',
+      },
+      {
+        id: 'offset-350-pro',
+        weightBadge: '350 GSM · PAPER CARD',
+        materialTag: 'PROFESSIONAL',
+        title: 'Professional - Paper Card',
+        features: [
+          'Premium Quality & Elegance',
+          'Available with Matt Lamination',
+        ],
+        accentColor: '#171717',
+        image: '/images/visiting-cards.jpg',
+        alt: '350 GSM Professional matt laminated visiting cards',
+      },
+      {
+        id: 'offset-300-std',
+        weightBadge: '300 GSM · PAPER CARD',
+        materialTag: 'STANDARD',
+        title: 'Standard - Paper Card',
+        features: [
+          'Perfect for Everyday Business Use',
+          'Available with Gloss lamination and Gloss UV coating',
+        ],
+        accentColor: '#FF5A36',
+        image: '/images/visiting-cards.jpg',
+        alt: '300 GSM Standard gloss laminated business cards',
+      },
+      {
+        id: 'offset-250-econ',
+        weightBadge: '250 GSM · PAPER CARD',
+        materialTag: '0.25 MM THICK',
+        title: 'Economy - Paper Card (Small Size)',
+        features: [
+          'Smart Business Branding',
+          'Available with Gloss UV Coating',
+        ],
+        accentColor: '#444DCE',
+        image: '/images/visiting-cards.jpg',
+        alt: '250 GSM Economy compact visiting cards',
+      },
+      {
+        id: 'offset-800-nt',
+        weightBadge: '800 MICRON · NT / PVC CARD',
+        materialTag: 'ULTRA THICK',
+        title: 'Ultra Thick - NT/PVC Cards',
+        features: [
+          'Most Premium in NT Series',
+          'Available with Foil, Spot UV & Die-Cut',
+        ],
+        accentColor: '#171717',
+        image: '/images/pvc-visiting-cards.jpg',
+        alt: '800 Micron Ultra Thick synthetic NT PVC cards',
+      },
+      {
+        id: 'offset-180-nt',
+        weightBadge: '180 MICRON · NT / PVC CARD',
+        materialTag: 'NT SERIES',
+        title: 'Standard - NT / PVC Card',
+        features: [
+          'Best-Selling in NT Series Card',
+        ],
+        accentColor: '#F2B8D4',
+        image: '/images/pvc-visiting-cards.jpg',
+        alt: '180 Micron flexible tear-resistant NT PVC card',
+      },
+      {
+        id: 'offset-500-metal',
+        weightBadge: '500 MICRON · METAL CARD',
+        materialTag: '8 COLOR OPTIONS',
+        title: 'Metal Card Collection',
+        features: [
+          'Premium Stainless Steel Visiting Cards, available in 8 color options',
+        ],
+        accentColor: '#FF5A36',
+        image: '/images/metal-visiting-cards.jpg',
+        alt: '500 Micron precision engraved stainless steel metal visiting cards',
+      },
+    ],
+  },
+  {
+    key: 'digital',
+    num: '02',
+    title: 'Digital Printing',
+    subtitle: 'Fast Short Runs Starting from 100 Cards',
+    summary:
+      'Low-minimum digital runs printed across 300–400 GSM thick paper stocks plus translucent and standard synthetic NT/PVC cards.',
+    items: [
+      {
+        id: 'digital-400-thick',
+        weightBadge: '400 GSM · PAPER CARD',
+        materialTag: '0.40 MM THICK',
+        title: 'Thick - Paper Card',
+        features: [
+          'Minimum Order Qty. : 100 Cards',
+          'Available with Foil, Spot UV & Die-Cut',
+        ],
+        accentColor: '#FF5A36',
+        image: '/images/visiting-cards.jpg',
+        alt: '400 GSM Digital Thick paper card (0.40 mm)',
+      },
+      {
+        id: 'digital-350-pro',
+        weightBadge: '350 GSM · PAPER CARD',
+        materialTag: '0.35 MM THICK',
+        title: 'Professional - Paper Card',
+        features: [
+          'Minimum Order Qty. : 100 Cards',
+          'Available with Foil, Spot UV & Die-Cut',
+        ],
+        accentColor: '#444DCE',
+        image: '/images/visiting-cards.jpg',
+        alt: '350 GSM Digital Professional paper card (0.35 mm)',
+      },
+      {
+        id: 'digital-300-std',
+        weightBadge: '300 GSM · PAPER CARD',
+        materialTag: '0.30 MM THICK',
+        title: 'Standard - Paper Card',
+        features: [
+          'Minimum Order Qty. : 100 Cards',
+          'Available with Foil, Spot UV & Die-Cut',
+        ],
+        accentColor: '#171717',
+        image: '/images/visiting-cards.jpg',
+        alt: '300 GSM Digital Standard paper card (0.30 mm)',
+      },
+      {
+        id: 'digital-250-translucent',
+        weightBadge: '250 MICRON · NT / PVC CARD',
+        materialTag: 'TRANSLUCENT',
+        title: 'Translucent - NT / PVC Card',
+        features: [
+          'Minimum Order Qty. : 100 Cards',
+          'Available with Die-Cut',
+        ],
+        accentColor: '#F2B8D4',
+        image: '/images/pvc-visiting-cards.jpg',
+        alt: '250 Micron Translucent frosted NT PVC visiting card',
+      },
+      {
+        id: 'digital-200-nt',
+        weightBadge: '200 MICRON · NT / PVC CARD',
+        materialTag: 'NT / PVC SERIES',
+        title: 'Standard - NT / PVC Card',
+        features: [
+          'Minimum Order Qty. : 100 Cards',
+          'Available with Foil, Spot UV & Die-Cut',
+        ],
+        accentColor: '#444DCE',
+        image: '/images/pvc-visiting-cards.jpg',
+        alt: '200 Micron Standard synthetic NT PVC visiting card',
+      },
+    ],
+  },
+];
+
 export interface ServicePageData {
   slug: string;
   navTitle: string;
