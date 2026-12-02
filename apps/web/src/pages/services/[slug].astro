@@ -7,7 +7,10 @@ import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import { servicePages, visitingCardCatalog } from '../../data/services';
 import { corporateGiftingCatalog } from '../../data/gifting';
 import { brochuresCatalog } from '../../data/brochures';
-import type { ServicePageData } from '../../data/services';
+import { packagingCatalog } from '../../data/packaging';
+import { stationeryCatalog } from '../../data/stationery';
+import { postersCatalog } from '../../data/posters';
+import type { ServicePageData, VisitingCardSpecItem } from '../../data/services';
 
 export function getStaticPaths() {
   return servicePages.map((service) => ({
@@ -23,6 +26,14 @@ interface Props {
 const { service } = Astro.props;
 const splitAt = service.title.toLowerCase().indexOf(service.accent.toLowerCase());
 const hasAccent = splitAt >= 0;
+
+const catalogBySlug: Record<string, VisitingCardSpecItem[]> = {
+  'flyers-brochures': brochuresCatalog,
+  packaging: packagingCatalog,
+  'business-stationery': stationeryCatalog,
+  'posters-banners': postersCatalog,
+};
+const activeCatalog = catalogBySlug[service.slug];
 const before = hasAccent ? service.title.slice(0, splitAt) : service.title;
 const accent = hasAccent ? service.title.slice(splitAt, splitAt + service.accent.length) : '';
 const after = hasAccent ? service.title.slice(splitAt + service.accent.length) : '';
@@ -233,12 +244,12 @@ const after = hasAccent ? service.title.slice(splitAt + service.accent.length) :
             ))
           }
         </div>
-      ) : service.slug === 'flyers-brochures' ? (
+      ) : activeCatalog ? (
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {
-            brochuresCatalog.map((item, idx) => (
+            activeCatalog.map((item, idx) => (
               <a
-                href={`/services/flyers-brochures/${item.id}/`}
+                href={`/services/${service.slug}/${item.id}/`}
                 class="proof-card group relative overflow-hidden flex flex-col justify-between"
                 data-reveal
                 style={`--reveal-delay:${(idx % 3) * 80}ms`}

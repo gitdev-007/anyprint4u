@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import CTASection from '../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
+import VisitingCardDetailConfigurator from '../../../components/services/VisitingCardDetailConfigurator';
+import { postersCatalog, getPosterById } from '../../../data/posters';
+
+export function getStaticPaths() {
+  return postersCatalog.map((item) => ({
+    params: { itemId: item.id },
+  }));
+}
+
+const { itemId } = Astro.params;
+const item = getPosterById(itemId ?? '') ?? postersCatalog[0];
+---
+
+<BaseLayout
+  title={`${item.title} — Posters & Banners | Shree Computers & Printers`}
+  current="services"
+  headerTheme="light"
+  description={item.descriptionBullets[0] ?? item.features.join(' ')}
+>
+  <section class="page-hero container-shell pb-8">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services/' },
+        { label: 'Posters & Banners', href: '/services/posters-banners/' },
+        { label: item.title },
+      ]}
+    />
+    <div class="page-hero-grid items-end">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ POSTERS &amp; BANNERS · {item.weightBadge} ]</span>
+        </div>
+        <h1>
+          {item.title.split('–')[0].split('-')[0].trim()}<br />
+          <em>{item.materialTag}</em>
+        </h1>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="/services/posters-banners/" class="pill-btn">
+          <span class="pill-btn__icon">
+            <RegistrationMark size={12} />
+          </span>
+          <span>← All Posters &amp; Banners</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 container-shell">
+    <VisitingCardDetailConfigurator
+      client:load
+      item={item}
+      methodTitle="Posters & Banners"
+      serviceName="Posters & banners"
+      specLabels={{
+        trim: 'Display Dimensions',
+        bleed: 'Wrap / Bleed',
+        safe: 'Safe Zone',
+        printing: 'Print Quality',
+        spotUv: 'Media / Size',
+        foil: 'Hardware / Finish',
+        cutting: 'Mounting / Trim',
+      }}
+    />
+  </section>
+
+  <CTASection
+    eyebrow="Large-Format Signage & Displays"
+    headingLine1="Need custom standees"
+    headingAccent="or storefront vinyl?"
+    body="Share your wall measurements, event dates and artwork files — we handle 1440 DPI eco-solvent output, lamination and hardware."
+    buttonHref={`/contact/?service=Posters%20%26%20banners&grade=${encodeURIComponent(item.title)}`}
+    buttonLabel="Request Signage Quote"
+  />
+</BaseLayout>

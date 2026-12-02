@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import CTASection from '../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
+import VisitingCardDetailConfigurator from '../../../components/services/VisitingCardDetailConfigurator';
+import { packagingCatalog, getPackagingById } from '../../../data/packaging';
+
+export function getStaticPaths() {
+  return packagingCatalog.map((item) => ({
+    params: { itemId: item.id },
+  }));
+}
+
+const { itemId } = Astro.params;
+const item = getPackagingById(itemId ?? '') ?? packagingCatalog[0];
+---
+
+<BaseLayout
+  title={`${item.title} — Packaging & Labels | Shree Computers & Printers`}
+  current="services"
+  headerTheme="light"
+  description={item.descriptionBullets[0] ?? item.features.join(' ')}
+>
+  <section class="page-hero container-shell pb-8">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services/' },
+        { label: 'Packaging & Labels', href: '/services/packaging/' },
+        { label: item.title },
+      ]}
+    />
+    <div class="page-hero-grid items-end">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ PACKAGING &amp; LABELS · {item.weightBadge} ]</span>
+        </div>
+        <h1>
+          {item.title.split('–')[0].split('-')[0].trim()}<br />
+          <em>{item.materialTag}</em>
+        </h1>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="/services/packaging/" class="pill-btn">
+          <span class="pill-btn__icon">
+            <RegistrationMark size={12} />
+          </span>
+          <span>← All Packaging &amp; Labels</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 container-shell">
+    <VisitingCardDetailConfigurator
+      client:load
+      item={item}
+      methodTitle="Packaging & Labels"
+      serviceName="Packaging & labels"
+      specLabels={{
+        trim: 'Trim / Die Size',
+        bleed: 'With Bleed',
+        safe: 'Safe Area',
+        printing: 'Print Coverage',
+        spotUv: 'Stock / Finish',
+        foil: 'Fastener / Format',
+        cutting: 'Die-Cut & Punch',
+      }}
+    />
+  </section>
+
+  <CTASection
+    eyebrow="Custom Packaging & Bulk Labels"
+    headingLine1="Need custom box sizes,"
+    headingAccent="foil tags or labels?"
+    body="Share your product dimensions, quantity and finishing details — we prepare print proofs, die-lines and bulk quotes quickly."
+    buttonHref={`/contact/?service=Packaging%20%26%20labels&grade=${encodeURIComponent(item.title)}`}
+    buttonLabel="Request Custom Quote"
+  />
+</BaseLayout>

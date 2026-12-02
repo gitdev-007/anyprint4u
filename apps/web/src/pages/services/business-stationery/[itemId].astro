@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import CTASection from '../../../components/ui/CTASection.astro';
+import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
+import VisitingCardDetailConfigurator from '../../../components/services/VisitingCardDetailConfigurator';
+import { stationeryCatalog, getStationeryById } from '../../../data/stationery';
+
+export function getStaticPaths() {
+  return stationeryCatalog.map((item) => ({
+    params: { itemId: item.id },
+  }));
+}
+
+const { itemId } = Astro.params;
+const item = getStationeryById(itemId ?? '') ?? stationeryCatalog[0];
+---
+
+<BaseLayout
+  title={`${item.title} — Business Stationery | Shree Computers & Printers`}
+  current="services"
+  headerTheme="light"
+  description={item.descriptionBullets[0] ?? item.features.join(' ')}
+>
+  <section class="page-hero container-shell pb-8">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Services', href: '/services/' },
+        { label: 'Business Stationery', href: '/services/business-stationery/' },
+        { label: item.title },
+      ]}
+    />
+    <div class="page-hero-grid items-end">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ BUSINESS STATIONERY · {item.weightBadge} ]</span>
+        </div>
+        <h1>
+          {item.title.split('–')[0].split('-')[0].trim()}<br />
+          <em>{item.materialTag}</em>
+        </h1>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="/services/business-stationery/" class="pill-btn">
+          <span class="pill-btn__icon">
+            <RegistrationMark size={12} />
+          </span>
+          <span>← All Business Stationery</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 lg:pb-24 container-shell">
+    <VisitingCardDetailConfigurator
+      client:load
+      item={item}
+      methodTitle="Business Stationery"
+      serviceName="Business stationery"
+      specLabels={{
+        trim: 'Sheet / Folder Size',
+        bleed: 'With Bleed',
+        safe: 'Safe Margin',
+        printing: 'Color & Sides',
+        spotUv: 'Paper / Material',
+        foil: 'Print Method / Option',
+        cutting: 'Binding / Finishing',
+      }}
+    />
+  </section>
+
+  <CTASection
+    eyebrow="Office & Clinic Stationery"
+    headingLine1="Want a coordinated"
+    headingAccent="corporate stationery pack?"
+    body="Combine matching letterheads, envelopes, NCR bill books and medical/office files in one consistent brand run."
+    buttonHref={`/contact/?service=Business%20stationery&grade=${encodeURIComponent(item.title)}`}
+    buttonLabel="Request Stationery Quote"
+  />
+</BaseLayout>
