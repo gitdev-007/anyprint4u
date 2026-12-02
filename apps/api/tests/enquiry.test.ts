@@ -168,6 +168,8 @@ test('Rate limiter blocks excessive enquiry submissions with 429', async () => {
     name: 'Test User',
     phone: '9829012345',
     service: 'Flyers & Brochures',
+    email: 'test@example.com',
+    quantity: 500,
     message: 'Need flyers for upcoming Jaipur showcase.',
   });
 
@@ -213,6 +215,8 @@ test('Database failures do not leak internal error details to client', async () 
       body: JSON.stringify({
         name: 'Test User',
         phone: '9829012345',
+        email: 'test@example.com',
+        quantity: 250,
         service: 'Corporate Gifting',
         message: 'Testing opaque database error handling.',
       }),

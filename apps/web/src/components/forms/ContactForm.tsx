@@ -46,9 +46,15 @@ export default function ContactForm({
     const quantity = parseOptionalQuantity(data.get('quantity'));
     const message = String(data.get('message') ?? '').trim();
 
-    if (!name || !phone || !service || !message) {
+    if (!name || !phone || !email || !quantity || !service || !message) {
       setState('error');
-      setStatus('Please fill in your name, phone number, service, and project details.');
+      setStatus('Please fill in your name, phone number, email, quantity, service, and project details.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setState('error');
+      setStatus('Please provide a valid email address.');
       return;
     }
 
@@ -66,7 +72,7 @@ export default function ContactForm({
       const result = await submitEnquiry({
         name,
         phone,
-        email: email || undefined,
+        email,
         service,
         quantity,
         message,
@@ -123,7 +129,7 @@ export default function ContactForm({
         </div>
 
         <div className="form-field">
-          <label htmlFor={`contact-email-${theme}`}>Email (optional)</label>
+          <label htmlFor={`contact-email-${theme}`}>Email *</label>
           <input
             id={`contact-email-${theme}`}
             name="email"
@@ -131,11 +137,12 @@ export default function ContactForm({
             autoComplete="email"
             placeholder="you@example.com"
             maxLength={160}
+            required
           />
         </div>
 
         <div className="form-field">
-          <label htmlFor={`contact-quantity-${theme}`}>Quantity (optional)</label>
+          <label htmlFor={`contact-quantity-${theme}`}>Quantity *</label>
           <input
             id={`contact-quantity-${theme}`}
             name="quantity"
@@ -144,6 +151,7 @@ export default function ContactForm({
             max={10000000}
             step={1}
             placeholder="e.g. 500"
+            required
           />
         </div>
 

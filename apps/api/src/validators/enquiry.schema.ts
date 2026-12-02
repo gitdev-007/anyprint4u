@@ -37,7 +37,7 @@ export const createEnquirySchema = z.object({
       return trimmed.length === 0 ? undefined : trimmed;
     })
     .refine(
-      (val) => val === undefined || z.string().email().max(160).safeParse(val).success,
+      (val) => val !== undefined && z.string().email().max(160).safeParse(val).success,
       { message: 'Please provide a valid email address.' },
     ),
   service: cleanRequiredText('Service', 2, 120),
@@ -49,8 +49,11 @@ export const createEnquirySchema = z.object({
     })
     .refine(
       (val) =>
-        val === undefined ||
-        (typeof val === 'number' && Number.isInteger(val) && val >= 1 && val <= 10_000_000),
+        val !== undefined &&
+        typeof val === 'number' &&
+        Number.isInteger(val) &&
+        val >= 1 &&
+        val <= 10_000_000,
       { message: 'Quantity must be a positive whole number.' },
     ),
   message: cleanRequiredText('Message', 5, 2000),
