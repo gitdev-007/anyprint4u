@@ -14,6 +14,7 @@ import {
   fetchMyEnquiries,
   fetchMyOrders,
   fetchMyProfile,
+  updateMyProfile,
   verifyOrderPayment,
   type MyEnquiryItem,
   type MyProfile,
@@ -42,6 +43,10 @@ export default function AccountDashboard() {
   const [orders, setOrders] = useState<StoredOrder[]>([]);
   const [confirmingOrderId, setConfirmingOrderId] = useState<string | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [profileNameInput, setProfileNameInput] = useState('');
+  const [profilePhoneInput, setProfilePhoneInput] = useState('');
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileNotice, setProfileNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -213,6 +218,88 @@ export default function AccountDashboard() {
       {apiError && (
         <div className="border border-amber-400/50 bg-amber-50 p-4 text-xs text-amber-900 font-mono">
           Backend note: {apiError}
+        </div>
+      )}
+
+      {profile && (!profile.name || profile.name === profile.email) && (
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (!profileNameInput.trim()) return;
+            setSavingProfile(true);
+            setApiError(null);
+            try {
+              const token = await getAccessToken();
+              if (!token) return;
+              const updated = await updateMyProfile(token, {
+                name: profileNameInput.trim(),
+                ...(profilePhoneInput.trim() ? { phone: profilePhoneInput.trim() } : {}),
+              });
+              setProfile(updated);
+              setProfileNotice('Thank you — your studio profile has been updated.');
+            } catch (err) {
+              setApiError(err instanceof Error ? err.message : 'Unable to save profile.');
+            } finally {
+              setSavingProfile(false);
+            }
+          }}
+          className="border border-orange/40 bg-ivory/60 p-6 sm:p-8 space-y-4"
+        >
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange font-bold mb-1">
+              [ COMPLETE YOUR STUDIO PROFILE ]
+            </p>
+            <h3 className="text-xl font-black text-ink">
+              May we have your full name for invoices and print proofs?
+            </h3>
+            <p className="text-xs text-[#4f4d47] mt-1">
+              Please provide your full name (and optional contact number) so our Jaipur print desk
+              can address quotes, GST invoices, and dispatch updates properly.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
+                Full Name *
+              </label>
+              <input
+                type="text"
+                required
+                minLength={2}
+                maxLength={120}
+                placeholder="e.g. Aarav Sharma"
+                value={profileNameInput}
+                onChange={(e) => setProfileNameInput(e.target.value)}
+                className="w-full border border-rule bg-white px-3 py-2 text-sm text-ink"
+              />
+            </div>
+            <div>
+              <label className="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
+                Phone / WhatsApp (Optional)
+              </label>
+              <input
+                type="tel"
+                maxLength={30}
+                placeholder="10-digit mobile number"
+                value={profilePhoneInput}
+                onChange={(e) => setProfilePhoneInput(e.target.value)}
+                className="w-full border border-rule bg-white px-3 py-2 text-sm text-ink"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={savingProfile}
+              className="pill-btn pill-btn--orange cursor-pointer justify-center"
+            >
+              <span>{savingProfile ? 'Saving…' : 'Save Profile Details →'}</span>
+            </button>
+          </div>
+        </form>
+      )}
+
+      {profileNotice && (
+        <div className="border border-emerald-600/40 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900">
+          ✓ {profileNotice}
         </div>
       )}
 

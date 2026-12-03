@@ -28,6 +28,10 @@ export interface UserRepository {
     email?: string;
     name?: string;
   }): Promise<AppUser>;
+  updateProfile?(
+    userId: string,
+    input: { name: string; phone?: string | null },
+  ): Promise<AppUser | null>;
   listEnquiriesByUserId(userId: string): Promise<UserEnquirySummary[]>;
 }
 
@@ -75,6 +79,26 @@ export const pgUserRepository: UserRepository = {
       throw new Error('Failed to sync authenticated user.');
     }
     return mapUserRow(row);
+  },
+
+  async updateProfile(
+    userId: string,
+    input: { name: string; phone?: string | null },
+  ): Promise<AppUser | null> {
+    const result = await query<UserRow>(
+      `
+      UPDATE users
+      SET
+        name = $2,
+        phone = COALESCE(NULLIF($3, ''), phone),
+        updated_at = NOW()
+      WHERE id = $1
+      RETURNING id, auth0_sub, email, name, phone, role, created_at
+      `,
+      [userId, input.name, input.phone ?? null],
+    );
+    const row = result.rows[0];
+    return row ? mapUserRow(row) : null;
   },
 
   async listEnquiriesByUserId(userId: string): Promise<UserEnquirySummary[]> {

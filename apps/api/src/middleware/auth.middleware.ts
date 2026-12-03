@@ -67,6 +67,16 @@ export function createAttachAppUser(
         return;
       }
 
+      const emailVerifiedClaim =
+        payload?.['https://shreeprinters.com/email_verified'] ?? payload?.email_verified;
+      if (emailVerifiedClaim === false) {
+        res.status(403).json({
+          success: false,
+          message: 'Please verify your email address before accessing your account.',
+        });
+        return;
+      }
+
       const email =
         typeof payload?.email === 'string'
           ? payload.email
@@ -95,12 +105,22 @@ export function createAttachAppUser(
 export function createAttachOptionalAppUser(
   userRepository: UserRepository = pgUserRepository,
 ): RequestHandler {
-  return async (req: Request, _res: Response, next: NextFunction) => {
+  return async (req: Request, res: Response, next: NextFunction) => {
     try {
       const payload = (req as Request & { auth?: { payload?: AuthPayload } }).auth?.payload;
       const auth0Sub = typeof payload?.sub === 'string' ? payload.sub : '';
       if (!auth0Sub) {
         next();
+        return;
+      }
+
+      const emailVerifiedClaim =
+        payload?.['https://shreeprinters.com/email_verified'] ?? payload?.email_verified;
+      if (emailVerifiedClaim === false) {
+        res.status(403).json({
+          success: false,
+          message: 'Please verify your email address before accessing your account.',
+        });
         return;
       }
 

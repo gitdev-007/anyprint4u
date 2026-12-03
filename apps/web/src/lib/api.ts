@@ -146,6 +146,18 @@ export async function fetchMyProfile(token: string): Promise<MyProfile> {
   return res.data.user;
 }
 
+export async function updateMyProfile(
+  token: string,
+  payload: { name: string; phone?: string },
+): Promise<MyProfile> {
+  const res = await requestJson<ApiSuccessResponse<{ user: MyProfile }>>('/api/me', {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+  return res.data.user;
+}
+
 export async function fetchMyEnquiries(token: string): Promise<MyEnquiryItem[]> {
   const res = await requestJson<ApiSuccessResponse<{ enquiries: MyEnquiryItem[] }>>(
     '/api/my/enquiries',
