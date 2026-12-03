@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { VisitingCardSpecItem } from '../../data/services';
-import { getAccessToken, loginWithRedirect } from '../../lib/auth';
+import { getAccessToken, getAuthState, loginWithRedirect } from '../../lib/auth';
 import { uploadArtworkFile } from '../../lib/api';
+import {
+  addToCart,
+  estimateConfiguredPriceInr,
+  parseQuantityNumber,
+} from '../../lib/cart';
 
 const Crosshair = ({ size = 14 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -199,8 +204,29 @@ export default function VisitingCardDetailConfigurator({
   const [artworkNotes, setArtworkNotes] = useState('');
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploadedArtworkId, setUploadedArtworkId] = useState<string | null>(null);
+  const [uploadedArtworkFilename, setUploadedArtworkFilename] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [addedToCart, setAddedToCart] = useState(false);
   const [cloudStatus, setCloudStatus] = useState<'idle' | 'uploading' | 'saved' | 'guest' | 'error'>('idle');
   const [cloudMessage, setCloudMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const syncAuth = () => {
+      getAuthState().then((state) => {
+        if (!active) return;
+        setIsAuthenticated(state.isAuthenticated);
+        setAuthChecked(true);
+      });
+    };
+    syncAuth();
+    document.addEventListener('astro:page-load', syncAuth);
+    return () => {
+      active = false;
+      document.removeEventListener('astro:page-load', syncAuth);
+    };
+  }, []);
 
   const needsBackSide = !/front only|single side/i.test(printing);
   const needsFinishMask =
@@ -211,6 +237,11 @@ export default function VisitingCardDetailConfigurator({
     setter: React.Dispatch<React.SetStateAction<UploadedArtwork | null>>
   ) => {
     setUploadError(null);
+    if (!isAuthenticated) {
+      setCloudStatus('guest');
+      setUploadError('Please sign in to upload custom print documents.');
+      return;
+    }
     const lower = raw.name.toLowerCase();
     const validExt = ACCEPTED_ARTWORK_EXTS.some((ext) => lower.endsWith(ext));
     if (!validExt) {
@@ -250,6 +281,7 @@ export default function VisitingCardDetailConfigurator({
           },
         });
         setUploadedArtworkId(stored.id);
+        setUploadedArtworkFilename(stored.originalFilename);
         setCloudStatus('saved');
         setCloudMessage(`Saved "${stored.originalFilename}" to your Account`);
       } catch (err) {
@@ -786,46 +818,70 @@ export default function VisitingCardDetailConfigurator({
               )}
 
               {!shareLater && (
-                <div className="space-y-4">
-                  <div className={`grid grid-cols-1 ${needsBackSide ? 'sm:grid-cols-2' : ''} gap-4`}>
-                    <ArtworkDropzone
-                      id="vc-upload-front"
-                      label="Front Design *"
-                      hint={`Trim ${item.trimSize}`}
-                      file={frontFile}
-                      trimSize={item.trimSize}
-                      safeArea={item.safeArea}
-                      onSelectFile={(f) => parseArtworkFile(f, setFrontFile)}
-                      onRemoveFile={() => clearArtworkFile(setFrontFile)}
-                    />
-
-                    {needsBackSide && (
+                isAuthenticated ? (
+                  <div className="space-y-4">
+                    <div className={`grid grid-cols-1 ${needsBackSide ? 'sm:grid-cols-2' : ''} gap-4`}>
                       <ArtworkDropzone
-                        id="vc-upload-back"
-                        label="Back Design *"
+                        id="vc-upload-front"
+                        label="Front Design *"
                         hint={`Trim ${item.trimSize}`}
-                        file={backFile}
+                        file={frontFile}
                         trimSize={item.trimSize}
                         safeArea={item.safeArea}
-                        onSelectFile={(f) => parseArtworkFile(f, setBackFile)}
-                        onRemoveFile={() => clearArtworkFile(setBackFile)}
+                        onSelectFile={(f) => parseArtworkFile(f, setFrontFile)}
+                        onRemoveFile={() => clearArtworkFile(setFrontFile)}
+                      />
+
+                      {needsBackSide && (
+                        <ArtworkDropzone
+                          id="vc-upload-back"
+                          label="Back Design *"
+                          hint={`Trim ${item.trimSize}`}
+                          file={backFile}
+                          trimSize={item.trimSize}
+                          safeArea={item.safeArea}
+                          onSelectFile={(f) => parseArtworkFile(f, setBackFile)}
+                          onRemoveFile={() => clearArtworkFile(setBackFile)}
+                        />
+                      )}
+                    </div>
+
+                    {needsFinishMask && (
+                      <ArtworkDropzone
+                        id="vc-upload-mask"
+                        label="Spot UV / Foil Mask File (Optional)"
+                        hint="Black vector layer"
+                        file={maskFile}
+                        trimSize={item.trimSize}
+                        safeArea={item.safeArea}
+                        onSelectFile={(f) => parseArtworkFile(f, setMaskFile)}
+                        onRemoveFile={() => clearArtworkFile(setMaskFile)}
                       />
                     )}
                   </div>
-
-                  {needsFinishMask && (
-                    <ArtworkDropzone
-                      id="vc-upload-mask"
-                      label="Spot UV / Foil Mask File (Optional)"
-                      hint="Black vector layer"
-                      file={maskFile}
-                      trimSize={item.trimSize}
-                      safeArea={item.safeArea}
-                      onSelectFile={(f) => parseArtworkFile(f, setMaskFile)}
-                      onRemoveFile={() => clearArtworkFile(setMaskFile)}
-                    />
-                  )}
-                </div>
+                ) : (
+                  <div
+                    data-testid="upload-signin-gate"
+                    className="border border-orange/40 bg-white p-4 sm:p-5 space-y-3"
+                  >
+                    <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-orange font-bold">
+                      [ SIGN IN REQUIRED TO UPLOAD DOCUMENT ]
+                    </div>
+                    <p className="text-xs text-[#4f4d47] leading-relaxed m-0">
+                      {authChecked
+                        ? 'Document uploads are linked to your verified Shree studio account. Sign in to upload your print-ready PDF, CDR, AI, or image file — or tick "Share later" below to add to cart and place your order as a guest.'
+                        : 'Checking sign-in status…'}
+                    </p>
+                    <button
+                      type="button"
+                      data-testid="upload-signin-btn"
+                      onClick={() => loginWithRedirect({ returnTo: window.location.pathname })}
+                      className="pill-btn pill-btn--dark cursor-pointer"
+                    >
+                      <span>Sign In to Upload Document →</span>
+                    </button>
+                  </div>
+                )
               )}
 
               <label className="flex items-center gap-2.5 cursor-pointer select-none pt-1">
@@ -859,16 +915,31 @@ export default function VisitingCardDetailConfigurator({
               <div className="text-xs text-[#4f4d47] leading-relaxed">
                 Share your logo, name, designation, contact details and brand colors — our Jaipur studio team will prepare a press-ready layout and send a digital proof before printing.
               </div>
-              <ArtworkDropzone
-                id="vc-upload-logo"
-                label="Brand Logo / Reference Image (Optional)"
-                hint="PNG · SVG · PDF · AI"
-                file={logoFile}
-                trimSize={item.trimSize}
-                safeArea={item.safeArea}
-                onSelectFile={(f) => parseArtworkFile(f, setLogoFile)}
-                onRemoveFile={() => clearArtworkFile(setLogoFile)}
-              />
+              {isAuthenticated ? (
+                <ArtworkDropzone
+                  id="vc-upload-logo"
+                  label="Brand Logo / Reference Image (Optional)"
+                  hint="PNG · SVG · PDF · AI"
+                  file={logoFile}
+                  trimSize={item.trimSize}
+                  safeArea={item.safeArea}
+                  onSelectFile={(f) => parseArtworkFile(f, setLogoFile)}
+                  onRemoveFile={() => clearArtworkFile(setLogoFile)}
+                />
+              ) : (
+                <div className="border border-rule bg-white p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs text-[#4f4d47]">
+                    Sign in to attach a brand logo or reference file now, or share it after placing your order.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => loginWithRedirect({ returnTo: window.location.pathname })}
+                    className="font-mono text-[10px] uppercase tracking-wider font-bold text-orange hover:underline cursor-pointer bg-transparent border-0 p-0"
+                  >
+                    Sign In →
+                  </button>
+                </div>
+              )}
               <div className="form-field">
                 <label htmlFor="vc-artwork-notes">Design Brief Notes (Optional)</label>
                 <input
@@ -918,19 +989,179 @@ export default function VisitingCardDetailConfigurator({
           </div>
         </div>
 
-        {/* Selected Configuration Strip + Request Quote CTA */}
+        {/* Selected Configuration Strip + Pricing + Add to Cart & Place Order */}
         <div className="pt-4 border-t border-rule space-y-4">
-          <div className="bg-ivory border border-rule p-3.5 font-mono text-[11px] text-[#4f4d47] leading-relaxed">
-            <span className="text-ink font-bold">YOUR BRIEF:</span> {summarySpec}
-          </div>
+          {(() => {
+            const estimatedSubtotal = estimateConfiguredPriceInr({
+              serviceName,
+              weightBadge: item.weightBadge,
+              quantityLabel: quantity,
+              printing,
+              spotUv,
+              foil,
+              cutting,
+              designMode,
+            });
+            const estimatedGst = Math.round(estimatedSubtotal * 0.18);
+            const estimatedTotal = estimatedSubtotal + estimatedGst;
 
-          <a href={contactHref} className="w-full pill-btn pill-btn--orange">
-            <span className="pill-btn__icon">
-              <Crosshair size={13} />
-            </span>
-            <span>Place Order / Request Quote with this Spec</span>
-            <span aria-hidden="true">→</span>
-          </a>
+            const pushConfiguredItemToCart = () => {
+              addToCart({
+                productId: item.id,
+                title: item.title,
+                serviceName,
+                weightBadge: item.weightBadge,
+                image: activeImageSrc,
+                finish: activeVariant?.label ?? 'Standard',
+                quantityLabel: quantity,
+                quantityNumber: parseQuantityNumber(quantity),
+                printing,
+                spotUv,
+                foil,
+                cutting,
+                designMode,
+                deliveryMode,
+                artworkFileId: isAuthenticated ? uploadedArtworkId : null,
+                artworkFilename: isAuthenticated ? uploadedArtworkFilename : null,
+                artworkNotes: artworkNotes.trim(),
+                shareLater,
+                estimatedSubtotalInr: estimatedSubtotal,
+              });
+            };
+
+            return (
+              <>
+                <div className="border border-ink bg-ivory p-4 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-orange font-bold">
+                      [ ESTIMATED PRINT TOTAL ]
+                    </div>
+                    <div className="text-2xl font-black text-ink tracking-tight mt-0.5">
+                      ₹{estimatedTotal.toLocaleString('en-IN')}
+                      <span className="text-xs font-mono font-normal text-muted ml-2">
+                        (₹{estimatedSubtotal.toLocaleString('en-IN')} + ₹{estimatedGst.toLocaleString('en-IN')} GST)
+                      </span>
+                    </div>
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-muted text-right">
+                    <div>{quantity}</div>
+                    <div>{activeVariant?.label ?? 'Standard'}</div>
+                  </div>
+                </div>
+
+                <div
+                  data-testid="brief-spec-grid"
+                  className="bg-ivory/70 border border-rule p-3.5 sm:p-4 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-orange font-bold">
+                      [ YOUR PRINT BRIEF ]
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                      {item.weightBadge}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {[
+                      ['Finish', activeVariant?.label ?? 'Standard'],
+                      ['Quantity', quantity],
+                      ['Printing', printing],
+                      ['Spot UV', spotUv],
+                      ['Foil', foil],
+                      ['Cutting', cutting],
+                      [
+                        'Design',
+                        designMode === 'designer'
+                          ? 'Hire Shree Designer'
+                          : shareLater
+                            ? 'Share Later'
+                            : uploadedArtworkFilename ?? 'Print-Ready Upload',
+                      ],
+                      [
+                        'Delivery',
+                        deliveryMode === 'delivery' ? 'Doorstep Delivery' : 'Self Pickup',
+                      ],
+                    ].map(([label, val]) => (
+                      <div key={label} className="bg-white border border-rule px-2.5 py-2">
+                        <div className="font-mono text-[9px] uppercase tracking-wider text-muted">
+                          {label}
+                        </div>
+                        <div className="text-[11px] font-bold text-ink truncate" title={val}>
+                          {val}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {artworkNotes.trim() && (
+                    <div className="bg-white border border-rule px-2.5 py-2">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-muted mr-1.5">
+                        Notes:
+                      </span>
+                      <span className="text-[11px] font-semibold text-ink">
+                        {artworkNotes.trim()}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {addedToCart && (
+                  <div
+                    data-testid="added-to-cart-banner"
+                    className="border border-emerald-600/40 bg-emerald-50 p-3.5 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <span className="text-xs font-semibold text-emerald-900">
+                      ✓ Added "{item.title}" to your cart!
+                    </span>
+                    <a
+                      href="/cart/"
+                      className="font-mono text-[11px] uppercase tracking-wider font-bold text-orange hover:underline"
+                    >
+                      View Cart &amp; Checkout →
+                    </a>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    data-testid="add-to-cart-btn"
+                    onClick={() => {
+                      pushConfiguredItemToCart();
+                      setAddedToCart(true);
+                    }}
+                    className="w-full pill-btn pill-btn--dark cursor-pointer justify-center"
+                  >
+                    <span>+ Add to Cart</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-testid="place-order-now-btn"
+                    onClick={() => {
+                      pushConfiguredItemToCart();
+                      window.location.href = '/cart/';
+                    }}
+                    className="w-full pill-btn pill-btn--orange cursor-pointer justify-center"
+                  >
+                    <span className="pill-btn__icon">
+                      <Crosshair size={13} />
+                    </span>
+                    <span>Place Order Now</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div className="text-center">
+                  <a
+                    href={contactHref}
+                    className="font-mono text-[10px] uppercase tracking-widest text-muted hover:text-orange transition-colors"
+                  >
+                    Or request a custom bulk studio quote →
+                  </a>
+                </div>
+              </>
+            );
+          })()}
         </div>
       </div>
 

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LoginView from '../../components/auth/LoginView';
+---
+
+<BaseLayout
+  title="Sign In | SHREE91 — Shree Computers & Printers"
+  description="Sign in to your SHREE91 account using your mobile number and password."
+  noHeader={true}
+  noFooter={true}
+>
+  <LoginView client:only="react" />
+</BaseLayout>

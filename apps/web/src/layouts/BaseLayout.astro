@@ -12,6 +12,7 @@ interface Props {
   title?: string;
   description?: string;
   current?: string;
+  noHeader?: boolean;
   noFooter?: boolean;
   headerTheme?: 'hero' | 'dark' | 'light';
   ogImage?: string;
@@ -21,6 +22,7 @@ const {
   title = siteConfig.defaultTitle,
   description = siteConfig.defaultDescription,
   current = '',
+  noHeader = false,
   noFooter = false,
   headerTheme = 'light',
   ogImage = '/images/visiting-cards.jpg',
@@ -60,6 +62,22 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: siteConfig.brandName,
+        email: siteConfig.contactEmail,
+        url: Astro.site ? Astro.site.toString() : canonicalUrl,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Jaipur',
+          addressRegion: 'Rajasthan',
+          addressCountry: 'IN',
+        },
+      })}
+    />
     <script is:inline>
       document.documentElement.classList.add('has-js');
       try {
@@ -75,7 +93,7 @@ const canonicalUrl = buildCanonicalUrl(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={current} headerTheme={headerTheme} />
+    {!noHeader && <Header current={current} headerTheme={headerTheme} />}
     <PageCurtain />
 
     <main id="main" data-header-theme={headerTheme}>

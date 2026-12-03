@@ -26,7 +26,7 @@ export function createCorsOptions(allowedOrigins: string[] = env.allowedOrigins)
 
       callback(new CorsOriginError(origin));
     },
-    methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Accept', 'Authorization'],
     credentials: false,
     maxAge: 86400,

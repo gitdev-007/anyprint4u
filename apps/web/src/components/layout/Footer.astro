@@ -9,7 +9,7 @@ const currentYear = new Date().getFullYear();
 <footer class="bg-ink text-ivory border-t border-ivory/15 pt-16 pb-8">
   <div class="container-shell">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-ivory/15">
-      <div class="lg:col-span-4 space-y-4">
+      <div class="lg:col-span-3 space-y-4">
         <a class="inline-flex items-center gap-2.5" href="/">
           <span class="text-orange">
             <RegistrationMark size={20} />
@@ -36,7 +36,7 @@ const currentYear = new Date().getFullYear();
         </ul>
       </div>
 
-      <div class="lg:col-span-3 space-y-3">
+      <div class="lg:col-span-2 space-y-3">
         <h3 class="font-mono-label text-ivory/55 m-0">Services</h3>
         <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-ivory/90">
           {
@@ -54,13 +54,30 @@ const currentYear = new Date().getFullYear();
         </ul>
       </div>
 
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="font-mono-label text-ivory/55 m-0">Policies</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-ivory/90">
+          <li><a href="/policy/?tab=terms" class="hover:text-orange transition-colors">Terms &amp; Conditions</a></li>
+          <li><a href="/policy/?tab=privacy" class="hover:text-orange transition-colors">Privacy Policy</a></li>
+          <li><a href="/policy/?tab=refund" class="hover:text-orange transition-colors">Refund &amp; Reprint</a></li>
+          <li><a href="/policy/?tab=cancellation" class="hover:text-orange transition-colors">Cancellation Policy</a></li>
+          <li><a href="/policy/?tab=shipping" class="hover:text-orange transition-colors">Shipping &amp; Delivery</a></li>
+          <li><a href="/policy/?tab=artwork" class="hover:text-orange transition-colors">Artwork Guidelines</a></li>
+        </ul>
+      </div>
+
       <div class="lg:col-span-3 space-y-3">
         <h3 class="font-mono-label text-ivory/55 m-0">Studio</h3>
         <div class="text-xs text-ivory/80 space-y-2 leading-relaxed">
           <div class="font-bold text-ivory">{siteConfig.brandName}</div>
           <div>{siteConfig.location}</div>
-          <div class="text-ivory/60">
-            Direct phone, email & address added once verified.
+          <div>
+            <a
+              href={`mailto:${siteConfig.contactEmail}`}
+              class="text-ivory/85 hover:text-orange transition-colors underline underline-offset-4"
+            >
+              {siteConfig.contactEmail}
+            </a>
           </div>
           <div class="pt-2">
             <a href="/contact/" class="inline-flex items-center gap-2 text-orange font-semibold hover:text-ivory transition-colors">
@@ -83,8 +100,9 @@ const currentYear = new Date().getFullYear();
     <div class="pr-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-label text-ivory/60">
       <div>© <span data-current-year>{currentYear}</span> Shree Computers & Printers</div>
       <div class="flex flex-wrap items-center gap-6">
-        <a href="/privacy/" class="hover:text-ivory transition-colors">Privacy</a>
-        <a href="/terms/" class="hover:text-ivory transition-colors">Terms</a>
+        <a href="/policy/?tab=privacy" class="hover:text-ivory transition-colors">Privacy</a>
+        <a href="/policy/?tab=terms" class="hover:text-ivory transition-colors">Terms</a>
+        <a href="/policy/" class="hover:text-ivory transition-colors">Legal Policies</a>
         <span data-jaipur-time>Jaipur · IST</span>
         <a href="#top" class="text-ivory hover:text-orange transition-colors">Back to top ↑</a>
       </div>

@@ -857,6 +857,7 @@ button {
   justify-content: space-between;
   padding: clamp(20px, 3vw, 40px);
   transform: translateY(100%);
+  visibility: hidden;
   pointer-events: none;
   box-shadow: 0 -24px 60px rgba(23, 23, 23, 0.18);
   transition: transform 0.34s var(--ease);
@@ -864,11 +865,13 @@ button {
 
 .page-curtain.is-covering {
   transform: translateY(0%);
+  visibility: visible;
   pointer-events: auto;
 }
 
 .page-curtain.is-leaving {
   transform: translateY(-100%);
+  visibility: visible;
   pointer-events: none;
 }
 

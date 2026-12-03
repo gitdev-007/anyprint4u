@@ -50,8 +50,29 @@ export interface CreateOrderFromEnquiryInput {
   adminNotes?: string | null;
 }
 
+export interface CreateCheckoutOrderInput {
+  enquiryId: string;
+  orderId: string;
+  orderNumber: string;
+  userId: string | null;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  service: string;
+  title: string;
+  quantity: number | null;
+  quoteAmountInr: number;
+  gstAmountInr: number;
+  turnaroundDays: number | null;
+  artworkFileId: string | null;
+  enquiryMessage: string;
+  adminNotes: string | null;
+}
+
 export interface OrderRepository {
   createFromEnquiry(input: CreateOrderFromEnquiryInput): Promise<StoredOrder>;
+  createCheckoutOrder?(input: CreateCheckoutOrderInput): Promise<StoredOrder>;
+  claimGuestOrder?(id: string, userId: string): Promise<StoredOrder | null>;
   listAllOrders(): Promise<StoredOrder[]>;
   listAllEnquiries(): Promise<AdminEnquiryItem[]>;
   listOrdersByUserId(userId: string): Promise<StoredOrder[]>;
@@ -151,6 +172,89 @@ export const pgOrderRepository: OrderRepository = {
     const row = result.rows[0];
     if (!row) {
       throw new Error('Failed to create order quote.');
+    }
+    return mapOrderRow(row);
+  },
+
+  async createCheckoutOrder(input): Promise<StoredOrder> {
+    await query(
+      `
+      INSERT INTO enquiries (id, name, phone, email, service, quantity, message, source, user_id, status)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, 'cart_checkout', $8, 'quoted')
+      `,
+      [
+        input.enquiryId,
+        input.customerName,
+        input.customerPhone,
+        input.customerEmail,
+        input.service,
+        input.quantity,
+        input.enquiryMessage,
+        input.userId,
+      ],
+    );
+
+    if (input.artworkFileId && input.userId) {
+      await query(
+        `
+        UPDATE artwork_files
+        SET enquiry_id = $1
+        WHERE id = $2 AND user_id = $3 AND enquiry_id IS NULL
+        `,
+        [input.enquiryId, input.artworkFileId, input.userId],
+      );
+    }
+
+    const result = await query<OrderRow>(
+      `
+      INSERT INTO orders (
+        id, order_number, user_id, enquiry_id, artwork_file_id,
+        title, quantity, quote_amount_inr, gst_amount_inr, turnaround_days, admin_notes, status
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'confirmed')
+      RETURNING *
+      `,
+      [
+        input.orderId,
+        input.orderNumber,
+        input.userId,
+        input.enquiryId,
+        input.artworkFileId,
+        input.title,
+        input.quantity,
+        input.quoteAmountInr,
+        input.gstAmountInr,
+        input.turnaroundDays,
+        input.adminNotes,
+      ],
+    );
+
+    const row = result.rows[0];
+    if (!row) {
+      throw new Error('Failed to place checkout order.');
+    }
+    return mapOrderRow(row);
+  },
+
+  async claimGuestOrder(id: string, userId: string): Promise<StoredOrder | null> {
+    const result = await query<OrderRow>(
+      `
+      UPDATE orders
+      SET user_id = $2, updated_at = NOW()
+      WHERE id = $1 AND user_id IS NULL
+      RETURNING *
+      `,
+      [id, userId],
+    );
+    const row = result.rows[0];
+    if (!row) {
+      return this.findOrderByIdAndUser(id, userId);
+    }
+    if (row.enquiry_id) {
+      await query(
+        `UPDATE enquiries SET user_id = $2 WHERE id = $1 AND user_id IS NULL`,
+        [row.enquiry_id, userId],
+      );
     }
     return mapOrderRow(row);
   },

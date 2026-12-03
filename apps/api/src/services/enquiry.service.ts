@@ -34,7 +34,17 @@ export function createEnquiryService(
         service: input.service,
         quantity: input.quantity,
         message: input.message,
+        source: input.source,
       });
+      if (input.email) {
+        void emailService.sendEnquiryConfirmation({
+          to: input.email,
+          enquiryId: stored.id,
+          name: input.name,
+          service: input.service,
+          quantity: input.quantity,
+        });
+      }
       return stored;
     },
   };

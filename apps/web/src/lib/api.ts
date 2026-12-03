@@ -286,6 +286,68 @@ export async function fetchMyOrders(token: string): Promise<StoredOrder[]> {
   return res.data.orders;
 }
 
+export interface CheckoutOrderItemPayload {
+  productId: string;
+  title: string;
+  serviceName: string;
+  finish: string;
+  quantityLabel: string;
+  quantityNumber: number;
+  printing: string;
+  spotUv: string;
+  foil: string;
+  cutting: string;
+  designMode: 'upload' | 'designer' | 'preflight';
+  deliveryMode: 'delivery' | 'pickup';
+  estimatedSubtotalInr: number;
+  artworkFileId?: string | null;
+  artworkFilename?: string | null;
+  artworkNotes?: string;
+}
+
+export interface CheckoutOrderPayload {
+  name: string;
+  phone: string;
+  email: string;
+  deliveryAddress?: string;
+  notes?: string;
+  items: CheckoutOrderItemPayload[];
+}
+
+export interface CheckoutOrderResult {
+  order: StoredOrder;
+  claimToken: string;
+  requiresAuthForPayment: boolean;
+}
+
+export async function checkoutOrder(
+  payload: CheckoutOrderPayload,
+): Promise<CheckoutOrderResult> {
+  const token = await getAccessToken();
+  const res = await requestJson<ApiSuccessResponse<CheckoutOrderResult>>('/api/orders/checkout', {
+    method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    body: JSON.stringify(payload),
+  });
+  return res.data;
+}
+
+export async function claimMyOrder(
+  token: string,
+  orderId: string,
+  claimToken: string,
+): Promise<StoredOrder> {
+  const res = await requestJson<ApiSuccessResponse<{ order: StoredOrder }>>(
+    `/api/my/orders/${encodeURIComponent(orderId)}/claim`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ claimToken }),
+    },
+  );
+  return res.data.order;
+}
+
 export async function confirmMyOrder(token: string, orderId: string): Promise<StoredOrder> {
   const res = await requestJson<ApiSuccessResponse<{ order: StoredOrder }>>(
     `/api/my/orders/${encodeURIComponent(orderId)}/confirm`,

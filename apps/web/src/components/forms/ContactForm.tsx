@@ -15,7 +15,7 @@ export default function ContactForm({
   theme = 'light',
 }: ContactFormProps) {
   const [selectedService, setSelectedService] = useState(initialService);
-  const [initialNotes, setInitialNotes] = useState('');
+  const [message, setMessage] = useState('');
   const [artworkFileId, setArtworkFileId] = useState<string | undefined>(undefined);
   const [status, setStatus] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -32,7 +32,7 @@ export default function ContactForm({
       setSelectedService(matched ?? serviceParam);
     }
     if (gradeParam) {
-      setInitialNotes(`Interested specification: ${gradeParam}\nQuantity: `);
+      setMessage(`Interested specification: ${gradeParam}\nQuantity: `);
     }
     if (artworkParam) {
       setArtworkFileId(artworkParam);
@@ -92,6 +92,8 @@ export default function ContactForm({
       );
       form.reset();
       setSelectedService('');
+      setMessage('');
+      setArtworkFileId(undefined);
     } catch (error) {
       setState('error');
       if (error instanceof ApiClientError) {
@@ -189,7 +191,8 @@ export default function ContactForm({
           <textarea
             id={`contact-message-${theme}`}
             name="message"
-            defaultValue={initialNotes}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
             placeholder="Quantity, size, paper stock, packaging format, deadline or anything else we should know…"
             maxLength={2000}
             required

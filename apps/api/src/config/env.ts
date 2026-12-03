@@ -21,6 +21,10 @@ const envSchema = z.object({
   RESEND_API_KEY: z.string().trim().optional().default(''),
   MAIL_FROM: z.string().trim().optional().default('Shree Printers <onboarding@resend.dev>'),
   STUDIO_ALERT_EMAIL: z.string().trim().optional().default(''),
+  ADMIN_USERNAME: z.string().trim().optional().default(''),
+  ADMIN_PASSWORD: z.string().optional().default(''),
+  ADMIN_SESSION_SECRET: z.string().trim().optional().default(''),
+  ADMIN_SESSION_TTL_HOURS: z.coerce.number().int().min(1).max(72).default(8),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -52,5 +56,9 @@ export const env = {
   resendApiKey: parsed.data.RESEND_API_KEY,
   mailFrom: parsed.data.MAIL_FROM,
   studioAlertEmail: parsed.data.STUDIO_ALERT_EMAIL,
+  adminUsername: parsed.data.ADMIN_USERNAME,
+  adminPassword: parsed.data.ADMIN_PASSWORD,
+  adminSessionSecret: parsed.data.ADMIN_SESSION_SECRET,
+  adminSessionTtlHours: parsed.data.ADMIN_SESSION_TTL_HOURS,
   isProduction: parsed.data.NODE_ENV === 'production',
 };

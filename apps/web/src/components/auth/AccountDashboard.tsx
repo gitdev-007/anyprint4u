@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { User } from '@auth0/auth0-spa-js';
+import { siteConfig } from '../../data/site';
 import {
   getAccessToken,
   getAuthState,
@@ -197,13 +198,11 @@ export default function AccountDashboard() {
         </div>
 
         <div className="flex flex-wrap gap-3">
-          {profile?.role === 'admin' && (
-            <a href="/admin/" className="pill-btn pill-btn--orange">
-              <span>Print-Desk Admin →</span>
-            </a>
-          )}
           <a href="/contact/" className="pill-btn pill-btn--dark">
             <span>+ New Print Brief</span>
+          </a>
+          <a href={`mailto:${siteConfig.contactEmail}`} className="pill-btn">
+            <span>Email Studio</span>
           </a>
           <button
             type="button"

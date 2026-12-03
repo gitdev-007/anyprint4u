@@ -2,38 +2,32 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import RegistrationMark from '../../components/ui/RegistrationMark.astro';
-import AdminDashboard from '../../components/admin/AdminDashboard';
+import CartCheckoutPage from '../../components/cart/CartCheckoutPage';
 ---
 
 <BaseLayout
-  title="Print-Desk Admin | Shree Computers & Printers"
-  current="account"
+  title="Cart & Checkout | Shree Computers & Printers"
+  current="cart"
   headerTheme="light"
-  description="Jaipur print-desk console for managing enquiries, artwork review, quotes, and dispatch."
+  description="Review your configured print items, place your order, and complete payment."
 >
   <section class="page-hero container-shell pb-8">
-    <Breadcrumb
-      items={[
-        { label: 'Home', href: '/' },
-        { label: 'Account', href: '/account/' },
-        { label: 'Print-Desk Admin' },
-      ]}
-    />
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Cart & Checkout' }]} />
     <div class="page-hero-grid items-end">
       <div>
         <div class="reg-label">
           <span class="text-orange"><RegistrationMark size={14} /></span>
-          <span>[ STUDIO OPERATIONS · ADMIN ]</span>
+          <span>[ PRINT CART · ORDER &amp; PAYMENT ]</span>
         </div>
         <h1>
-          Print-Desk<br />
-          <em>Control.</em>
+          Your Print Cart<br />
+          <em>&amp; Checkout.</em>
         </h1>
       </div>
     </div>
   </section>
 
   <section class="pb-20 container-shell">
-    <AdminDashboard client:only="react" />
+    <CartCheckoutPage client:only="react" />
   </section>
 </BaseLayout>

@@ -42,11 +42,16 @@ export interface StudioCapabilitySheet {
   href: string;
 }
 
+const envContactEmail = (
+  import.meta as ImportMeta & { env?: { PUBLIC_CONTACT_EMAIL?: string } }
+).env?.PUBLIC_CONTACT_EMAIL?.trim();
+
 export const siteConfig = {
   brandName: 'SHREE COMPUTERS & PRINTERS',
   shortBrand: 'SHREE',
   tagline: 'PRINT STUDIO · JAIPUR',
   location: 'Jaipur, Rajasthan, India',
+  contactEmail: envContactEmail || 'hello@shreeprinters.com',
   sourceLabel: 'Shree Computers & Printers Website',
   defaultTitle: 'Shree Computers & Printers | Print, Packaging & Corporate Gifting in Jaipur',
   defaultDescription:

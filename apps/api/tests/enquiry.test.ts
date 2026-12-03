@@ -3,6 +3,7 @@ import type { AddressInfo } from 'node:net';
 import test from 'node:test';
 import { createApp } from '../src/app.js';
 import type { EnquiryRepository } from '../src/repositories/enquiry.repository.js';
+import type { EmailService } from '../src/services/email.service.js';
 import type { CreateEnquiryInput } from '../src/validators/enquiry.schema.js';
 
 async function withServer(
@@ -227,5 +228,64 @@ test('Database failures do not leak internal error details to client', async () 
     assert.equal(body.success, false);
     assert.ok(!body.message.includes('neondb_owner'));
     assert.ok(!body.message.includes('FATAL'));
+  });
+});
+
+test('POST /api/enquiries triggers studio alert and customer confirmation emails', async () => {
+  const { repo } = createMemoryRepo();
+  const studioAlerts: Array<{ enquiryId: string; email?: string; service: string }> = [];
+  const confirmations: Array<{ to: string; enquiryId: string; service: string }> = [];
+
+  const mockEmailService: EmailService = {
+    async sendNewEnquiryAlert(input) {
+      studioAlerts.push({
+        enquiryId: input.enquiryId,
+        email: input.email,
+        service: input.service,
+      });
+    },
+    async sendEnquiryConfirmation(input) {
+      confirmations.push({
+        to: input.to,
+        enquiryId: input.enquiryId,
+        service: input.service,
+      });
+    },
+    async sendOrderStatusEmail() {},
+  };
+
+  const app = createApp({
+    allowedOrigins: ['http://localhost:4321'],
+    enquiryRepository: repo,
+    emailService: mockEmailService,
+  });
+
+  await withServer(app, async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/enquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Meera Joshi',
+        phone: '+91 98290 55555',
+        email: 'meera@example.com',
+        service: 'Packaging & labels',
+        quantity: 1000,
+        message: 'Custom printed mono cartons for skincare line.',
+      }),
+    });
+
+    assert.equal(res.status, 201);
+    const body = (await res.json()) as { success: boolean; data: { id: string } };
+    assert.equal(body.success, true);
+
+    assert.equal(studioAlerts.length, 1);
+    assert.equal(studioAlerts[0].enquiryId, body.data.id);
+    assert.equal(studioAlerts[0].email, 'meera@example.com');
+    assert.equal(studioAlerts[0].service, 'Packaging & labels');
+
+    assert.equal(confirmations.length, 1);
+    assert.equal(confirmations[0].to, 'meera@example.com');
+    assert.equal(confirmations[0].enquiryId, body.data.id);
+    assert.equal(confirmations[0].service, 'Packaging & labels');
   });
 });

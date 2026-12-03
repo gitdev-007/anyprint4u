@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SignupView from '../../components/auth/SignupView';
+---
+
+<BaseLayout
+  title="Create Account | SHREE91 — Shree Computers & Printers"
+  description="Join SHREE91 as a Print Partner, Corporate User, or Customer."
+  noHeader={true}
+  noFooter={true}
+>
+  <SignupView client:only="react" />
+</BaseLayout>

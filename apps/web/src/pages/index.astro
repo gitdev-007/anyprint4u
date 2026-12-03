@@ -1,72 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import FeaturedWork from '../components/home/FeaturedWork.astro';
-import FeaturedServices from '../components/home/FeaturedServices.astro';
-import Process from '../components/home/Process.astro';
-import HomeCTA from '../components/home/HomeCTA.astro';
-import RegistrationMark from '../components/ui/RegistrationMark.astro';
+import SuperHomeView from '../components/home/SuperHomeView';
 ---
 
 <BaseLayout
-  title="Shree Computers & Printers | Print, Packaging & Corporate Gifting in Jaipur"
+  title="SHREE91 — Shree Computers & Printers | Printing, Packaging & Corporate Gifting"
   current="home"
-  headerTheme="hero"
-  description="Commercial printing, graphic design, packaging and corporate gifting in Jaipur. Shree Computers & Printers brings your ideas into crisp register."
+  description="Jaipur's affordable printing & gifting solution. Visiting cards, color printouts, personalised gifts, packaging, and corporate gifting with express pan-India delivery."
 >
-  <!-- Brief Registration Splash on initial session load (SHREE Ink Black + Brand Palette) -->
-  <div id="shree-splash" class="shree-splash" aria-hidden="true">
-    <span class="crop-corner crop-corner--tl top-6 left-6 border-ivory/30" />
-    <span class="crop-corner crop-corner--tr top-6 right-6 border-ivory/30" />
-    <span class="crop-corner crop-corner--bl bottom-6 left-6 border-ivory/30" />
-    <span class="crop-corner crop-corner--br bottom-6 right-6 border-ivory/30" />
-
-    <div class="text-center space-y-6">
-      <div class="text-orange flex justify-center">
-        <RegistrationMark size={24} />
-      </div>
-
-      <div class="font-sans text-4xl sm:text-6xl font-black tracking-[-0.04em] uppercase leading-none text-ivory">
-        SHREE <span class="text-orange">PRINT</span>
-      </div>
-
-      <div class="flex items-center justify-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase text-ivory/65">
-        <span>Registering Plates</span>
-        <span class="inline-flex gap-1.5">
-          <span class="w-2.5 h-2.5 bg-ivory" />
-          <span class="w-2.5 h-2.5 bg-orange" />
-          <span class="w-2.5 h-2.5 bg-eblue" />
-          <span class="w-2.5 h-2.5 bg-spink" />
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <script is:inline data-astro-rerun>
-    (function () {
-      const splash = document.getElementById('shree-splash');
-      if (!splash) return;
-      try {
-        if (
-          sessionStorage.getItem('shree_intro_seen') === '1' ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
-          document.documentElement.classList.add('shree-intro-done');
-          splash.classList.add('is-done');
-          return;
-        }
-        sessionStorage.setItem('shree_intro_seen', '1');
-      } catch {}
-      window.setTimeout(() => {
-        document.documentElement.classList.add('shree-intro-done');
-        splash.classList.add('is-done');
-      }, 620);
-    })();
-  </script>
-
-  <Hero />
-  <FeaturedWork />
-  <FeaturedServices />
-  <Process />
-  <HomeCTA />
+  <SuperHomeView client:load />
 </BaseLayout>

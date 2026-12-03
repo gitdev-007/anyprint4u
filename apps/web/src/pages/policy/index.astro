@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PolicyHub from '../../components/policy/PolicyHub';
+import { siteConfig } from '../../data/site';
+---
+
+<BaseLayout
+  title="Legal Policies | Shree Computers & Printers"
+  headerTheme="light"
+  description="Terms & Conditions, Refund & Reprint Policy, Cancellation Policy, Privacy Policy, Shipping & Delivery, Artwork Guidelines, and Cookie Policy for Shree Computers & Printers, Jaipur."
+>
+  <PolicyHub
+    client:load
+    initialTab="terms"
+    contactEmail={siteConfig.contactEmail}
+    brandName={siteConfig.brandName}
+  />
+</BaseLayout>

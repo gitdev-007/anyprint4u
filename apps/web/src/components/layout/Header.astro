@@ -1,86 +1,14 @@
 ---
-import { siteConfig } from '../../data/site';
-import MobileMenu from './MobileMenu.astro';
-import RegistrationMark from '../ui/RegistrationMark.astro';
-import AuthNavButton from '../auth/AuthNavButton';
+import SuperHeader from './SuperHeader';
 
 interface Props {
   current?: string;
   headerTheme?: 'dark' | 'light' | 'hero';
 }
 
-const { current = '', headerTheme = 'light' } = Astro.props;
-const links = siteConfig.navLinks;
-const initialDark = headerTheme === 'dark';
-const initialHero = headerTheme === 'hero';
+const _props = Astro.props;
 ---
 
-<header
-  class:list={[
-    'site-header',
-    initialDark && 'is-dark-surface',
-    initialHero && 'is-transparent-hero',
-  ]}
-  id="top"
-  transition:persist="site-header"
->
-  <div class="header-inner container-shell">
-    <a class="brand" href="/" aria-label="Shree Computers and Printers home">
-      <span class="text-orange flex items-center justify-center">
-        <RegistrationMark size={20} />
-      </span>
-      <span class="brand-wordmark">
-        {siteConfig.shortBrand}
-        <small>{siteConfig.tagline}</small>
-      </span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Main navigation">
-      {
-        links.map((link) => (
-          <a
-            class:list={[{ active: current === link.key }, 'nav-link']}
-            href={link.href}
-            data-nav-key={link.key}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </nav>
-
-    <div class="header-cta-wrap flex items-center gap-2.5">
-      <AuthNavButton client:only="react" />
-      <a
-        href="/contact/"
-        data-header-cta
-        class:list={[
-          'pill-btn',
-          initialHero || initialDark ? 'pill-btn--glass' : 'pill-btn--ivory-outline',
-        ]}
-      >
-        <span class="pill-btn__icon">
-          <RegistrationMark size={13} />
-        </span>
-        <span>Start a project</span>
-      </a>
-    </div>
-
-    <div class="mobile-auth-wrap">
-      <AuthNavButton client:only="react" />
-    </div>
-
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-    >
-      <span></span>
-      <span></span>
-    </button>
-  </div>
-
-  <MobileMenu links={links} current={current} />
-</header>
+<div id="top" transition:persist="site-header">
+  <SuperHeader client:load />
+</div>

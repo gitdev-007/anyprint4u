@@ -12,6 +12,7 @@ export const GET: APIRoute = ({ site }) => {
     '/gifting/',
     '/studio/',
     '/contact/',
+    '/policy/',
     '/privacy/',
     '/terms/',
   ];

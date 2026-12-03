@@ -24,6 +24,14 @@ import { siteConfig } from '../../data/site';
         <div class="pt-4 font-mono text-[11px] text-ivory/60 tracking-wider uppercase space-y-2">
           <div>{siteConfig.brandName} · {siteConfig.location}</div>
           <div data-jaipur-time>Jaipur · IST</div>
+          <div>
+            <a
+              href={`mailto:${siteConfig.contactEmail}`}
+              class="normal-case tracking-normal text-xs text-ivory/85 hover:text-orange transition-colors underline underline-offset-4"
+            >
+              {siteConfig.contactEmail}
+            </a>
+          </div>
         </div>
       </div>
 

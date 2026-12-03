@@ -8,11 +8,15 @@ import { errorHandler } from './middleware/error-handler.js';
 import { createApiRouter } from './routes/index.js';
 import { createWebhookRouter } from './routes/payment.routes.js';
 import type { HealthCheckFn } from './routes/health.routes.js';
+import type { AnalyticsRepository } from './repositories/analytics.repository.js';
 import type { ArtworkRepository } from './repositories/artwork.repository.js';
 import type { EnquiryRepository } from './repositories/enquiry.repository.js';
+import type { MarketRepository } from './repositories/market.repository.js';
+import type { OpsRepository } from './repositories/ops.repository.js';
 import type { OrderRepository } from './repositories/order.repository.js';
 import type { PaymentRepository } from './repositories/payment.repository.js';
 import type { UserRepository } from './repositories/user.repository.js';
+import type { AdminCredentialsConfig } from './services/admin-auth.service.js';
 import type { EmailService } from './services/email.service.js';
 import type { PaymentGatewayService } from './services/razorpay.service.js';
 import type { StorageService } from './services/storage.service.js';
@@ -25,6 +29,9 @@ export interface AppOptions {
   userRepository?: UserRepository;
   artworkRepository?: ArtworkRepository;
   orderRepository?: OrderRepository;
+  analyticsRepository?: AnalyticsRepository;
+  marketRepository?: MarketRepository;
+  opsRepository?: OpsRepository;
   paymentRepository?: PaymentRepository;
   storageService?: StorageService;
   paymentGateway?: PaymentGatewayService;
@@ -32,6 +39,8 @@ export interface AppOptions {
   jwtVerifier?: RequestHandler;
   apiRateLimitMax?: number;
   enquiryRateLimitMax?: number;
+  adminCredentialsConfig?: AdminCredentialsConfig;
+  adminLoginRateLimitMax?: number;
 }
 
 export function createApp(options: AppOptions = {}) {
@@ -65,12 +74,17 @@ export function createApp(options: AppOptions = {}) {
       userRepository: options.userRepository,
       artworkRepository: options.artworkRepository,
       orderRepository: options.orderRepository,
+      analyticsRepository: options.analyticsRepository,
+      marketRepository: options.marketRepository,
+      opsRepository: options.opsRepository,
       paymentRepository: options.paymentRepository,
       storageService: options.storageService,
       paymentGateway: options.paymentGateway,
       emailService: options.emailService,
       jwtVerifier: options.jwtVerifier,
       enquiryRateLimitMax: options.enquiryRateLimitMax,
+      adminCredentialsConfig: options.adminCredentialsConfig,
+      adminLoginRateLimitMax: options.adminLoginRateLimitMax,
     }),
   );
 
