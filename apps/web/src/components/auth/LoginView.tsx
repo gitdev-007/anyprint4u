@@ -5,7 +5,6 @@ import {
   Eye,
   EyeOff,
   Lock,
-  Mail,
   Phone,
   ShieldCheck,
   Sparkles,
@@ -13,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { setLocalSession } from '../../lib/auth';
-import { loginWithMobile, resetPasswordWithOtp, sendAuthOtp } from '../../lib/authApi';
+import { loginWithMobile } from '../../lib/authApi';
 
 export default function LoginView() {
   const [mobile, setMobile] = useState('');
@@ -23,17 +22,8 @@ export default function LoginView() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Forgot password modal state (3-step flow matching Super91)
+  // Forgot password modal state
   const [forgotOpen, setForgotOpen] = useState(false);
-  const [resetStep, setResetStep] = useState<1 | 2 | 3>(1);
-  const [resetEmail, setResetEmail] = useState('');
-  const [resetOtp, setResetOtp] = useState('');
-  const [devOtpHint, setDevOtpHint] = useState<string | null>(null);
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmNewPassword, setConfirmNewPassword] = useState('');
-  const [resetLoading, setResetLoading] = useState(false);
-  const [resetError, setResetError] = useState<string | null>(null);
-  const [resetSuccess, setResetSuccess] = useState<string | null>(null);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -65,79 +55,6 @@ export default function LoginView() {
       setError(err instanceof Error ? err.message : 'Unable to sign in right now.');
     } finally {
       setSubmitting(false);
-    }
-  }
-
-  async function handleSendResetOtp(e: React.FormEvent) {
-    e.preventDefault();
-    setResetError(null);
-    setResetSuccess(null);
-    setDevOtpHint(null);
-
-    if (!resetEmail.trim()) {
-      setResetError('Please enter your registered email address.');
-      return;
-    }
-
-    setResetLoading(true);
-    try {
-      const res = await sendAuthOtp({
-        channel: 'email',
-        target: resetEmail.trim(),
-        purpose: 'reset_password',
-      });
-      if (res.devOtp) setDevOtpHint(res.devOtp);
-      setResetStep(2);
-    } catch (err) {
-      setResetError(err instanceof Error ? err.message : 'Could not send OTP.');
-    } finally {
-      setResetLoading(false);
-    }
-  }
-
-  function handleVerifyResetOtpStep(e: React.FormEvent) {
-    e.preventDefault();
-    setResetError(null);
-    if (!/^\d{6}$/.test(resetOtp.trim())) {
-      setResetError('Please enter the 6-digit OTP.');
-      return;
-    }
-    setResetStep(3);
-  }
-
-  async function handleResetPassword(e: React.FormEvent) {
-    e.preventDefault();
-    setResetError(null);
-
-    if (newPassword.length < 8 || !/\d/.test(newPassword) || !/[^A-Za-z0-9]/.test(newPassword)) {
-      setResetError('Password must be 8+ chars with at least one number and one special character.');
-      return;
-    }
-    if (newPassword !== confirmNewPassword) {
-      setResetError('Passwords do not match.');
-      return;
-    }
-
-    setResetLoading(true);
-    try {
-      const msg = await resetPasswordWithOtp({
-        email: resetEmail.trim(),
-        otpCode: resetOtp.trim(),
-        newPassword,
-      });
-      setResetSuccess(msg);
-      setTimeout(() => {
-        setForgotOpen(false);
-        setResetStep(1);
-        setResetOtp('');
-        setNewPassword('');
-        setConfirmNewPassword('');
-        setResetSuccess(null);
-      }, 1500);
-    } catch (err) {
-      setResetError(err instanceof Error ? err.message : 'Failed to reset password.');
-    } finally {
-      setResetLoading(false);
     }
   }
 
@@ -304,12 +221,7 @@ export default function LoginView() {
 
                   <button
                     type="button"
-                    onClick={() => {
-                      setForgotOpen(true);
-                      setResetStep(1);
-                      setResetError(null);
-                      setResetSuccess(null);
-                    }}
+                    onClick={() => setForgotOpen(true)}
                     className="text-sm font-semibold text-blue-600 hover:text-blue-700"
                   >
                     Forgot password?
@@ -349,10 +261,10 @@ export default function LoginView() {
         </div>
       </main>
 
-      {/* 3-Step Reset Password Modal */}
+      {/* Forgot Password Support Modal */}
       {forgotOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-7 relative space-y-5">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-7 relative space-y-4">
             <button
               type="button"
               onClick={() => setForgotOpen(false)}
@@ -363,127 +275,29 @@ export default function LoginView() {
             </button>
 
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                Step {resetStep} of 3
-              </div>
-              <h3 className="text-xl font-extrabold text-slate-900 mt-1">Reset Password</h3>
-              <p className="text-xs text-slate-500 mt-1">
-                {resetStep === 1 && 'Enter your registered email address to receive a 6-digit OTP.'}
-                {resetStep === 2 && `Enter the 6-digit OTP sent to ${resetEmail}.`}
-                {resetStep === 3 && 'Create a strong new password for your account.'}
+              <h3 className="text-xl font-extrabold text-slate-900">Need Password Help?</h3>
+              <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                Online OTP password reset is currently disabled. Please contact our Jaipur support
+                desk from your registered mobile number or email to reset your account password
+                immediately.
               </p>
             </div>
 
-            {resetError && (
-              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
-                {resetError}
-              </div>
-            )}
-            {resetSuccess && (
-              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
-                {resetSuccess}
-              </div>
-            )}
-            {devOtpHint && resetStep === 2 && (
-              <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs">
-                Dev Mode OTP: <strong className="font-mono">{devOtpHint}</strong>
-              </div>
-            )}
-
-            {resetStep === 1 && (
-              <form onSubmit={handleSendResetOtp} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Registered Email Address *
-                  </label>
-                  <div className="relative flex items-center">
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5" />
-                    <input
-                      type="email"
-                      value={resetEmail}
-                      onChange={(e) => setResetEmail(e.target.value)}
-                      placeholder="you@company.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      required
-                    />
-                  </div>
-                </div>
-                <button
-                  type="submit"
-                  disabled={resetLoading}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center gap-2"
-                >
-                  <span>{resetLoading ? 'Sending OTP...' : 'Send OTP'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-
-            {resetStep === 2 && (
-              <form onSubmit={handleVerifyResetOtpStep} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    6-Digit OTP *
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    value={resetOtp}
-                    onChange={(e) => setResetOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="000000"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    required
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center gap-2"
-                >
-                  <span>Continue</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-
-            {resetStep === 3 && (
-              <form onSubmit={handleResetPassword} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    New Password *
-                  </label>
-                  <input
-                    type="password"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Min 8 chars, number + special char"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Confirm New Password *
-                  </label>
-                  <input
-                    type="password"
-                    value={confirmNewPassword}
-                    onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    placeholder="Re-enter password"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    required
-                  />
-                </div>
-                <button
-                  type="submit"
-                  disabled={resetLoading}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-bold text-sm flex items-center justify-center gap-2"
-                >
-                  <span>{resetLoading ? 'Updating...' : 'Update Password'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
+            <div className="pt-2 flex gap-3">
+              <a
+                href="/contact/"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-bold text-sm text-center"
+              >
+                Contact Support →
+              </a>
+              <button
+                type="button"
+                onClick={() => setForgotOpen(false)}
+                className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}

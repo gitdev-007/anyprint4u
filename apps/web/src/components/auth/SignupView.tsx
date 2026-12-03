@@ -14,7 +14,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { setLocalSession, type AccountSegment } from '../../lib/auth';
-import { lookupPincode, sendAuthOtp, signupAccount, verifyAuthOtp } from '../../lib/authApi';
+import { lookupPincode, signupAccount } from '../../lib/authApi';
 
 const SEGMENTS: Array<{
   id: AccountSegment;
@@ -53,18 +53,7 @@ export default function SignupView() {
   // Form fields
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [emailVerified, setEmailVerified] = useState(false);
-  const [emailOtpSent, setEmailOtpSent] = useState(false);
-  const [emailOtpCode, setEmailOtpCode] = useState('');
-  const [emailDevOtp, setEmailDevOtp] = useState<string | null>(null);
-  const [emailBusy, setEmailBusy] = useState(false);
-
   const [whatsappNumber, setWhatsappNumber] = useState('');
-  const [whatsappVerified, setWhatsappVerified] = useState(false);
-  const [whatsappOtpSent, setWhatsappOtpSent] = useState(false);
-  const [whatsappOtpCode, setWhatsappOtpCode] = useState('');
-  const [whatsappDevOtp, setWhatsappDevOtp] = useState<string | null>(null);
-  const [whatsappBusy, setWhatsappBusy] = useState(false);
 
   const [alternatePhone, setAlternatePhone] = useState('');
   const [needsGstInvoice, setNeedsGstInvoice] = useState(false);
@@ -134,88 +123,6 @@ export default function SignupView() {
     return { done, total: 6, percent: Math.round((done / 6) * 100) };
   }, [fullName, email, whatsappNumber, addressLine, pincode, city, stateName, password, confirmPassword]);
 
-  async function handleSendEmailOtp() {
-    setError(null);
-    if (!email.includes('@')) {
-      setError('Enter a valid email address first.');
-      return;
-    }
-    setEmailBusy(true);
-    try {
-      const res = await sendAuthOtp({
-        channel: 'email',
-        target: email.trim(),
-        purpose: 'verify_email',
-      });
-      setEmailOtpSent(true);
-      if (res.devOtp) setEmailDevOtp(res.devOtp);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to send email OTP.');
-    } finally {
-      setEmailBusy(false);
-    }
-  }
-
-  async function handleVerifyEmailOtp() {
-    setError(null);
-    setEmailBusy(true);
-    try {
-      const ok = await verifyAuthOtp({
-        channel: 'email',
-        target: email.trim(),
-        purpose: 'verify_email',
-        code: emailOtpCode.trim(),
-      });
-      if (ok) setEmailVerified(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Invalid email OTP.');
-    } finally {
-      setEmailBusy(false);
-    }
-  }
-
-  async function handleSendWhatsappOtp() {
-    setError(null);
-    const clean = whatsappNumber.replace(/\D/g, '').slice(-10);
-    if (clean.length !== 10) {
-      setError('Enter a valid 10-digit WhatsApp number first.');
-      return;
-    }
-    setWhatsappBusy(true);
-    try {
-      const res = await sendAuthOtp({
-        channel: 'whatsapp',
-        target: clean,
-        purpose: 'verify_whatsapp',
-      });
-      setWhatsappOtpSent(true);
-      if (res.devOtp) setWhatsappDevOtp(res.devOtp);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to send WhatsApp verification code.');
-    } finally {
-      setWhatsappBusy(false);
-    }
-  }
-
-  async function handleVerifyWhatsappOtp() {
-    setError(null);
-    const clean = whatsappNumber.replace(/\D/g, '').slice(-10);
-    setWhatsappBusy(true);
-    try {
-      const ok = await verifyAuthOtp({
-        channel: 'whatsapp',
-        target: clean,
-        purpose: 'verify_whatsapp',
-        code: whatsappOtpCode.trim(),
-      });
-      if (ok) setWhatsappVerified(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Invalid WhatsApp OTP.');
-    } finally {
-      setWhatsappBusy(false);
-    }
-  }
-
   async function handlePincodeChange(val: string) {
     const clean = val.replace(/\D/g, '').slice(0, 6);
     setPincode(clean);
@@ -236,13 +143,7 @@ export default function SignupView() {
   function handleClear() {
     setFullName('');
     setEmail('');
-    setEmailVerified(false);
-    setEmailOtpSent(false);
-    setEmailOtpCode('');
     setWhatsappNumber('');
-    setWhatsappVerified(false);
-    setWhatsappOtpSent(false);
-    setWhatsappOtpCode('');
     setAlternatePhone('');
     setNeedsGstInvoice(false);
     setCompanyName('');
@@ -281,8 +182,8 @@ export default function SignupView() {
         state: stateName.trim(),
         city: city.trim(),
         password,
-        emailVerified,
-        whatsappVerified,
+        emailVerified: false,
+        whatsappVerified: false,
       });
 
       setLocalSession(token, user, true);
@@ -439,141 +340,43 @@ export default function SignupView() {
                   />
                 </div>
 
-                {/* 2. Email Address + Verify Email */}
+                {/* 2. Email Address */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Email Address *
                   </label>
-                  <div className="flex gap-2">
-                    <div className="relative flex-1 flex items-center">
-                      <Mail className="w-4 h-4 text-slate-400 absolute left-3" />
-                      <input
-                        type="email"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          setEmailVerified(false);
-                          setEmailOtpSent(false);
-                        }}
-                        placeholder="you@example.com"
-                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        required
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleSendEmailOtp}
-                      disabled={emailBusy || emailVerified}
-                      className={`px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
-                        emailVerified
-                          ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                          : 'bg-blue-600 hover:bg-blue-700 text-white'
-                      }`}
-                    >
-                      {emailVerified ? 'Verified ✓' : emailBusy ? 'Sending...' : 'Verify Email'}
-                    </button>
+                  <div className="relative flex items-center">
+                    <Mail className="w-4 h-4 text-slate-400 absolute left-3" />
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      required
+                    />
                   </div>
-
-                  {emailOtpSent && !emailVerified && (
-                    <div className="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                      {emailDevOtp && (
-                        <div className="text-[11px] text-amber-700">
-                          Dev OTP: <strong className="font-mono">{emailDevOtp}</strong>
-                        </div>
-                      )}
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          maxLength={6}
-                          value={emailOtpCode}
-                          onChange={(e) =>
-                            setEmailOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
-                          }
-                          placeholder="6-digit OTP"
-                          className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleVerifyEmailOtp}
-                          disabled={emailBusy}
-                          className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold"
-                        >
-                          Confirm
-                        </button>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
-                {/* 3. WhatsApp Number + Verify WhatsApp */}
+                {/* 3. WhatsApp Number */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     WhatsApp Number *
                   </label>
-                  <div className="flex gap-2">
-                    <div className="relative flex-1 flex items-center">
-                      <MessageCircle className="w-4 h-4 text-emerald-600 absolute left-3" />
-                      <input
-                        type="tel"
-                        maxLength={10}
-                        value={whatsappNumber}
-                        onChange={(e) => {
-                          setWhatsappNumber(e.target.value.replace(/\D/g, '').slice(0, 10));
-                          setWhatsappVerified(false);
-                          setWhatsappOtpSent(false);
-                        }}
-                        placeholder="10-digit WhatsApp number"
-                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                        required
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleSendWhatsappOtp}
-                      disabled={whatsappBusy || whatsappVerified}
-                      className={`px-3.5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
-                        whatsappVerified
-                          ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                          : 'bg-emerald-500 hover:bg-emerald-600 text-white'
-                      }`}
-                    >
-                      {whatsappVerified
-                        ? 'Verified ✓'
-                        : whatsappBusy
-                          ? 'Sending...'
-                          : 'Verify WhatsApp'}
-                    </button>
+                  <div className="relative flex items-center">
+                    <MessageCircle className="w-4 h-4 text-emerald-600 absolute left-3" />
+                    <input
+                      type="tel"
+                      maxLength={10}
+                      value={whatsappNumber}
+                      onChange={(e) =>
+                        setWhatsappNumber(e.target.value.replace(/\D/g, '').slice(0, 10))
+                      }
+                      placeholder="10-digit WhatsApp number"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      required
+                    />
                   </div>
-
-                  {whatsappOtpSent && !whatsappVerified && (
-                    <div className="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                      {whatsappDevOtp && (
-                        <div className="text-[11px] text-amber-700">
-                          Dev OTP: <strong className="font-mono">{whatsappDevOtp}</strong>
-                        </div>
-                      )}
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          maxLength={6}
-                          value={whatsappOtpCode}
-                          onChange={(e) =>
-                            setWhatsappOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
-                          }
-                          placeholder="6-digit code"
-                          className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleVerifyWhatsappOtp}
-                          disabled={whatsappBusy}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold"
-                        >
-                          Confirm
-                        </button>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 {/* 4. Alternate Mobile Number */}
