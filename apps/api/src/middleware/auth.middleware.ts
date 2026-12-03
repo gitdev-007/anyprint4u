@@ -73,7 +73,12 @@ export function createAttachAppUser(
           : typeof payload?.['https://shreeprinters.com/email'] === 'string'
             ? String(payload['https://shreeprinters.com/email'])
             : '';
-      const name = typeof payload?.name === 'string' ? payload.name : undefined;
+      const name =
+        typeof payload?.name === 'string'
+          ? payload.name
+          : typeof payload?.['https://shreeprinters.com/name'] === 'string'
+            ? String(payload['https://shreeprinters.com/name'])
+            : undefined;
 
       req.appUser = await userRepository.upsertByAuth0Sub({
         auth0Sub,
@@ -99,8 +104,18 @@ export function createAttachOptionalAppUser(
         return;
       }
 
-      const email = typeof payload?.email === 'string' ? payload.email : '';
-      const name = typeof payload?.name === 'string' ? payload.name : undefined;
+      const email =
+        typeof payload?.email === 'string'
+          ? payload.email
+          : typeof payload?.['https://shreeprinters.com/email'] === 'string'
+            ? String(payload['https://shreeprinters.com/email'])
+            : '';
+      const name =
+        typeof payload?.name === 'string'
+          ? payload.name
+          : typeof payload?.['https://shreeprinters.com/name'] === 'string'
+            ? String(payload['https://shreeprinters.com/name'])
+            : undefined;
       req.appUser = await userRepository.upsertByAuth0Sub({
         auth0Sub,
         email,
