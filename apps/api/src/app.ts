@@ -9,6 +9,7 @@ import { createApiRouter } from './routes/index.js';
 import type { HealthCheckFn } from './routes/health.routes.js';
 import type { ArtworkRepository } from './repositories/artwork.repository.js';
 import type { EnquiryRepository } from './repositories/enquiry.repository.js';
+import type { OrderRepository } from './repositories/order.repository.js';
 import type { UserRepository } from './repositories/user.repository.js';
 import type { StorageService } from './services/storage.service.js';
 import type { RequestHandler } from 'express';
@@ -19,6 +20,7 @@ export interface AppOptions {
   enquiryRepository?: EnquiryRepository;
   userRepository?: UserRepository;
   artworkRepository?: ArtworkRepository;
+  orderRepository?: OrderRepository;
   storageService?: StorageService;
   jwtVerifier?: RequestHandler;
   apiRateLimitMax?: number;
@@ -43,6 +45,7 @@ export function createApp(options: AppOptions = {}) {
       enquiryRepository: options.enquiryRepository,
       userRepository: options.userRepository,
       artworkRepository: options.artworkRepository,
+      orderRepository: options.orderRepository,
       storageService: options.storageService,
       jwtVerifier: options.jwtVerifier,
       enquiryRateLimitMax: options.enquiryRateLimitMax,

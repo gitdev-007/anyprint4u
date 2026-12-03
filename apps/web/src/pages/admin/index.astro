@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+import RegistrationMark from '../../components/ui/RegistrationMark.astro';
+import AdminDashboard from '../../components/admin/AdminDashboard';
+---
+
+<BaseLayout
+  title="Print-Desk Admin | Shree Computers & Printers"
+  current="account"
+  headerTheme="light"
+  description="Jaipur print-desk console for managing enquiries, artwork review, quotes, and dispatch."
+>
+  <section class="page-hero container-shell pb-8">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Account', href: '/account/' },
+        { label: 'Print-Desk Admin' },
+      ]}
+    />
+    <div class="page-hero-grid items-end">
+      <div>
+        <div class="reg-label">
+          <span class="text-orange"><RegistrationMark size={14} /></span>
+          <span>[ STUDIO OPERATIONS · ADMIN ]</span>
+        </div>
+        <h1>
+          Print-Desk<br />
+          <em>Control.</em>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 container-shell">
+    <AdminDashboard client:only="react" />
+  </section>
+</BaseLayout>

@@ -127,3 +127,15 @@ export function createAttachOptionalAppUser(
     }
   };
 }
+
+export const requireAdmin: RequestHandler = (req: Request, res: Response, next: NextFunction) => {
+  if (!req.appUser) {
+    res.status(401).json({ success: false, message: 'Authentication required.' });
+    return;
+  }
+  if (req.appUser.role !== 'admin') {
+    res.status(403).json({ success: false, message: 'Admin access required.' });
+    return;
+  }
+  next();
+};

@@ -168,6 +168,7 @@ export interface StoredArtworkFile {
   productId: string | null;
   specSummary: Record<string, unknown> | null;
   status: 'pending' | 'uploaded' | 'approved' | 'needs_fix';
+  reviewNote?: string | null;
   createdAt: string;
 }
 
@@ -220,6 +221,134 @@ export async function fetchMyArtwork(token: string): Promise<StoredArtworkFile[]
 export async function fetchArtworkDownloadUrl(token: string, artworkId: string): Promise<string> {
   const res = await requestJson<ApiSuccessResponse<{ downloadUrl: string }>>(
     `/api/my/artwork/${encodeURIComponent(artworkId)}/download`,
+    {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  return res.data.downloadUrl;
+}
+
+export type OrderStatus =
+  | 'quoted'
+  | 'confirmed'
+  | 'paid'
+  | 'in_production'
+  | 'ready_for_dispatch'
+  | 'dispatched'
+  | 'cancelled';
+
+export interface StoredOrder {
+  id: string;
+  orderNumber: string;
+  userId: string | null;
+  enquiryId: string | null;
+  artworkFileId: string | null;
+  title: string;
+  quantity: number | null;
+  quoteAmountInr: number | null;
+  gstAmountInr: number | null;
+  turnaroundDays: number | null;
+  adminNotes: string | null;
+  trackingCode: string | null;
+  status: OrderStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminEnquiryItem extends MyEnquiryItem {
+  userId: string | null;
+}
+
+export interface AdminOverviewData {
+  enquiries: AdminEnquiryItem[];
+  artworkFiles: StoredArtworkFile[];
+  orders: StoredOrder[];
+}
+
+export async function fetchMyOrders(token: string): Promise<StoredOrder[]> {
+  const res = await requestJson<ApiSuccessResponse<{ orders: StoredOrder[] }>>('/api/my/orders', {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.data.orders;
+}
+
+export async function confirmMyOrder(token: string, orderId: string): Promise<StoredOrder> {
+  const res = await requestJson<ApiSuccessResponse<{ order: StoredOrder }>>(
+    `/api/my/orders/${encodeURIComponent(orderId)}/confirm`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  return res.data.order;
+}
+
+export async function fetchAdminOverview(token: string): Promise<AdminOverviewData> {
+  const res = await requestJson<ApiSuccessResponse<AdminOverviewData>>('/api/admin/overview', {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.data;
+}
+
+export async function createAdminOrder(
+  token: string,
+  payload: {
+    enquiryId: string;
+    quoteAmountInr: number;
+    gstAmountInr?: number;
+    turnaroundDays?: number;
+    adminNotes?: string;
+  },
+): Promise<StoredOrder> {
+  const res = await requestJson<ApiSuccessResponse<{ order: StoredOrder }>>('/api/admin/orders', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+  return res.data.order;
+}
+
+export async function updateAdminOrder(
+  token: string,
+  orderId: string,
+  patch: { status: OrderStatus; trackingCode?: string; adminNotes?: string },
+): Promise<StoredOrder> {
+  const res = await requestJson<ApiSuccessResponse<{ order: StoredOrder }>>(
+    `/api/admin/orders/${encodeURIComponent(orderId)}`,
+    {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(patch),
+    },
+  );
+  return res.data.order;
+}
+
+export async function reviewAdminArtwork(
+  token: string,
+  artworkId: string,
+  patch: { status: 'uploaded' | 'approved' | 'needs_fix'; reviewNote?: string },
+): Promise<StoredArtworkFile> {
+  const res = await requestJson<ApiSuccessResponse<{ artwork: StoredArtworkFile }>>(
+    `/api/admin/artwork/${encodeURIComponent(artworkId)}`,
+    {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(patch),
+    },
+  );
+  return res.data.artwork;
+}
+
+export async function fetchAdminArtworkDownloadUrl(
+  token: string,
+  artworkId: string,
+): Promise<string> {
+  const res = await requestJson<ApiSuccessResponse<{ downloadUrl: string }>>(
+    `/api/admin/artwork/${encodeURIComponent(artworkId)}/download`,
     {
       method: 'GET',
       headers: { Authorization: `Bearer ${token}` },

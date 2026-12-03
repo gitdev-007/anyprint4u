@@ -11,6 +11,7 @@ export interface StoredArtworkFile {
   productId: string | null;
   specSummary: Record<string, unknown> | null;
   status: 'pending' | 'uploaded' | 'approved' | 'needs_fix';
+  reviewNote: string | null;
   createdAt: string;
 }
 
@@ -28,8 +29,14 @@ export interface CreateArtworkFileInput {
 export interface ArtworkRepository {
   create(input: CreateArtworkFileInput): Promise<StoredArtworkFile>;
   listByUserId(userId: string): Promise<StoredArtworkFile[]>;
+  listAll(): Promise<StoredArtworkFile[]>;
+  findById(id: string): Promise<StoredArtworkFile | null>;
   findByIdAndUser(id: string, userId: string): Promise<StoredArtworkFile | null>;
   linkToEnquiry(id: string, userId: string, enquiryId: string): Promise<void>;
+  updateReviewStatus(
+    id: string,
+    patch: { status: 'uploaded' | 'approved' | 'needs_fix'; reviewNote?: string | null },
+  ): Promise<StoredArtworkFile | null>;
 }
 
 interface ArtworkRow {
@@ -43,6 +50,7 @@ interface ArtworkRow {
   product_id: string | null;
   spec_summary: Record<string, unknown> | null;
   status: 'pending' | 'uploaded' | 'approved' | 'needs_fix';
+  review_note?: string | null;
   created_at: Date | string;
 }
 
@@ -58,6 +66,7 @@ function mapArtworkRow(row: ArtworkRow): StoredArtworkFile {
     productId: row.product_id,
     specSummary: row.spec_summary,
     status: row.status,
+    reviewNote: row.review_note ?? null,
     createdAt:
       row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
   };
@@ -116,5 +125,34 @@ export const pgArtworkRepository: ArtworkRepository = {
       `UPDATE artwork_files SET enquiry_id = $1 WHERE id = $2 AND user_id = $3`,
       [enquiryId, id, userId],
     );
+  },
+
+  async listAll(): Promise<StoredArtworkFile[]> {
+    const result = await query<ArtworkRow>(
+      `SELECT * FROM artwork_files ORDER BY created_at DESC LIMIT 100`,
+    );
+    return result.rows.map(mapArtworkRow);
+  },
+
+  async findById(id: string): Promise<StoredArtworkFile | null> {
+    const result = await query<ArtworkRow>(`SELECT * FROM artwork_files WHERE id = $1 LIMIT 1`, [
+      id,
+    ]);
+    const row = result.rows[0];
+    return row ? mapArtworkRow(row) : null;
+  },
+
+  async updateReviewStatus(id, patch): Promise<StoredArtworkFile | null> {
+    const result = await query<ArtworkRow>(
+      `
+      UPDATE artwork_files
+      SET status = $2, review_note = COALESCE($3, review_note)
+      WHERE id = $1
+      RETURNING *
+      `,
+      [id, patch.status, patch.reviewNote ?? null],
+    );
+    const row = result.rows[0];
+    return row ? mapArtworkRow(row) : null;
   },
 };
