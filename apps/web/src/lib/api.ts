@@ -8,6 +8,7 @@ export interface EnquiryPayload {
   service: string;
   quantity?: number;
   message: string;
+  artworkFileId?: string;
   source?: string;
 }
 
@@ -103,6 +104,7 @@ export async function submitEnquiry(
     ...(typeof payload.quantity === 'number' && payload.quantity > 0
       ? { quantity: payload.quantity }
       : {}),
+    ...(payload.artworkFileId?.trim() ? { artworkFileId: payload.artworkFileId.trim() } : {}),
   };
 
   const token = await getAccessToken();
@@ -153,6 +155,77 @@ export async function fetchMyEnquiries(token: string): Promise<MyEnquiryItem[]> 
     },
   );
   return res.data.enquiries;
+}
+
+export interface StoredArtworkFile {
+  id: string;
+  userId: string;
+  enquiryId: string | null;
+  fileKey: string;
+  originalFilename: string;
+  mimeType: string;
+  sizeBytes: number;
+  productId: string | null;
+  specSummary: Record<string, unknown> | null;
+  status: 'pending' | 'uploaded' | 'approved' | 'needs_fix';
+  createdAt: string;
+}
+
+export async function uploadArtworkFile(
+  token: string,
+  file: File,
+  meta?: { productId?: string; specSummary?: Record<string, unknown> },
+): Promise<StoredArtworkFile> {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) {
+    throw new ApiClientError('API URL is not configured.');
+  }
+
+  const form = new FormData();
+  form.append('file', file);
+  if (meta?.productId) form.append('productId', meta.productId);
+  if (meta?.specSummary) form.append('specSummary', JSON.stringify(meta.specSummary));
+
+  const response = await fetch(`${baseUrl}/api/uploads`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: form,
+  });
+
+  const data = (await response.json().catch(() => null)) as
+    | (ApiSuccessResponse<{ artwork: StoredArtworkFile }> & { message?: string })
+    | null;
+
+  if (!response.ok || !data?.data?.artwork) {
+    throw new ApiClientError(
+      data?.message || `Upload failed with status ${response.status}.`,
+      response.status,
+    );
+  }
+
+  return data.data.artwork;
+}
+
+export async function fetchMyArtwork(token: string): Promise<StoredArtworkFile[]> {
+  const res = await requestJson<ApiSuccessResponse<{ files: StoredArtworkFile[] }>>(
+    '/api/my/artwork',
+    {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  return res.data.files;
+}
+
+export async function fetchArtworkDownloadUrl(token: string, artworkId: string): Promise<string> {
+  const res = await requestJson<ApiSuccessResponse<{ downloadUrl: string }>>(
+    `/api/my/artwork/${encodeURIComponent(artworkId)}/download`,
+    {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  return res.data.downloadUrl;
 }
 
 export async function checkApiHealth(): Promise<{ status: string; database: string }> {

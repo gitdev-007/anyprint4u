@@ -4,8 +4,11 @@ import { createHealthRouter } from './health.routes.js';
 import type { HealthCheckFn } from './health.routes.js';
 import { createEnquiryRouter } from './enquiry.routes.js';
 import { createMeRouter } from './me.routes.js';
+import { createUploadRouter } from './upload.routes.js';
+import type { ArtworkRepository } from '../repositories/artwork.repository.js';
 import type { EnquiryRepository } from '../repositories/enquiry.repository.js';
 import type { UserRepository } from '../repositories/user.repository.js';
+import type { StorageService } from '../services/storage.service.js';
 import {
   createAttachAppUser,
   createAttachOptionalAppUser,
@@ -17,6 +20,8 @@ export interface ApiRouterOptions {
   checkDb?: HealthCheckFn;
   enquiryRepository?: EnquiryRepository;
   userRepository?: UserRepository;
+  artworkRepository?: ArtworkRepository;
+  storageService?: StorageService;
   jwtVerifier?: RequestHandler;
   enquiryRateLimitMax?: number;
 }
@@ -33,6 +38,7 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
     '/enquiries',
     createEnquiryRouter({
       repository: options.enquiryRepository,
+      artworkRepository: options.artworkRepository,
       maxSubmissionsPerWindow: options.enquiryRateLimitMax,
       optionalAuth,
       attachOptionalUser,
@@ -44,6 +50,15 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
       requireAuth,
       attachUser,
       userRepository: options.userRepository,
+    }),
+  );
+  router.use(
+    '/',
+    createUploadRouter({
+      requireAuth,
+      attachUser,
+      artworkRepository: options.artworkRepository,
+      storageService: options.storageService,
     }),
   );
 

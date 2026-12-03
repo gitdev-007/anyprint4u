@@ -10,6 +10,11 @@ const envSchema = z.object({
   FRONTEND_ORIGINS: z.string().trim().default('http://localhost:4321'),
   AUTH0_DOMAIN: z.string().trim().default('dev-jkflurphnrtow6o0.us.auth0.com'),
   AUTH0_AUDIENCE: z.string().trim().default('https://api.shreeprinters.com'),
+  AWS_ACCESS_KEY_ID: z.string().trim().optional().default(''),
+  AWS_SECRET_ACCESS_KEY: z.string().trim().optional().default(''),
+  AWS_ENDPOINT_URL_S3: z.string().trim().optional().default(''),
+  AWS_REGION: z.string().trim().optional().default('ap-southeast-1'),
+  S3_BUCKET: z.string().trim().optional().default('artwork'),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -30,5 +35,10 @@ export const env = {
   allowedOrigins,
   auth0Domain: parsed.data.AUTH0_DOMAIN,
   auth0Audience: parsed.data.AUTH0_AUDIENCE,
+  awsAccessKeyId: parsed.data.AWS_ACCESS_KEY_ID,
+  awsSecretAccessKey: parsed.data.AWS_SECRET_ACCESS_KEY,
+  awsEndpointUrlS3: parsed.data.AWS_ENDPOINT_URL_S3,
+  awsRegion: parsed.data.AWS_REGION,
+  s3Bucket: parsed.data.S3_BUCKET,
   isProduction: parsed.data.NODE_ENV === 'production',
 };

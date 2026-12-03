@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { VisitingCardSpecItem } from '../../data/services';
+import { getAccessToken, loginWithRedirect } from '../../lib/auth';
+import { uploadArtworkFile } from '../../lib/api';
 
 const Crosshair = ({ size = 14 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -196,6 +198,9 @@ export default function VisitingCardDetailConfigurator({
   const [shareLater, setShareLater] = useState(false);
   const [artworkNotes, setArtworkNotes] = useState('');
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [uploadedArtworkId, setUploadedArtworkId] = useState<string | null>(null);
+  const [cloudStatus, setCloudStatus] = useState<'idle' | 'uploading' | 'saved' | 'guest' | 'error'>('idle');
+  const [cloudMessage, setCloudMessage] = useState<string | null>(null);
 
   const needsBackSide = !/front only|single side/i.test(printing);
   const needsFinishMask =
@@ -222,6 +227,40 @@ export default function VisitingCardDetailConfigurator({
       if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
       return { name: raw.name, sizeBytes: raw.size, previewUrl };
     });
+
+    void (async () => {
+      setCloudStatus('uploading');
+      setCloudMessage('Saving artwork to your Neon cloud storage…');
+      try {
+        const token = await getAccessToken();
+        if (!token) {
+          setCloudStatus('guest');
+          setCloudMessage(null);
+          return;
+        }
+        const stored = await uploadArtworkFile(token, raw, {
+          productId: item.id,
+          specSummary: {
+            serviceName,
+            title: item.title,
+            quantity,
+            printing,
+            trimSize: item.trimSize,
+            bleedSize: item.bleedSize,
+          },
+        });
+        setUploadedArtworkId(stored.id);
+        setCloudStatus('saved');
+        setCloudMessage(`Saved "${stored.originalFilename}" to your Account`);
+      } catch (err) {
+        setCloudStatus('error');
+        setCloudMessage(
+          err instanceof Error
+            ? err.message
+            : 'Preview ready locally — cloud backup unavailable right now.',
+        );
+      }
+    })();
   };
 
   const clearArtworkFile = (setter: React.Dispatch<React.SetStateAction<UploadedArtwork | null>>) => {
@@ -316,7 +355,7 @@ export default function VisitingCardDetailConfigurator({
     .filter(Boolean)
     .join(' | ');
 
-  const contactHref = `/contact/?service=${encodeURIComponent(serviceName)}&grade=${encodeURIComponent(summarySpec)}`;
+  const contactHref = `/contact/?service=${encodeURIComponent(serviceName)}&grade=${encodeURIComponent(summarySpec)}${uploadedArtworkId ? `&artworkId=${encodeURIComponent(uploadedArtworkId)}` : ''}`;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -715,6 +754,34 @@ export default function VisitingCardDetailConfigurator({
               {uploadError && (
                 <div role="alert" className="border border-orange bg-orange/10 px-3 py-2 text-xs font-semibold text-ink">
                   {uploadError}
+                </div>
+              )}
+
+              {cloudStatus === 'uploading' && (
+                <div className="border border-rule bg-white px-3 py-2 text-xs font-mono text-muted">
+                  {cloudMessage}
+                </div>
+              )}
+              {cloudStatus === 'saved' && cloudMessage && (
+                <div className="border border-emerald-600/40 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900">
+                  ✓ {cloudMessage}
+                </div>
+              )}
+              {cloudStatus === 'guest' && (
+                <div className="border border-rule bg-white px-3 py-2 text-xs text-muted flex flex-wrap items-center justify-between gap-2">
+                  <span>Preview ready locally. Sign in to save this file directly to your account.</span>
+                  <button
+                    type="button"
+                    onClick={() => loginWithRedirect({ returnTo: window.location.pathname })}
+                    className="font-mono text-[10px] uppercase tracking-wider font-bold text-orange hover:underline cursor-pointer bg-transparent border-0 p-0"
+                  >
+                    Sign In →
+                  </button>
+                </div>
+              )}
+              {cloudStatus === 'error' && cloudMessage && (
+                <div className="border border-amber-400/50 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                  {cloudMessage}
                 </div>
               )}
 

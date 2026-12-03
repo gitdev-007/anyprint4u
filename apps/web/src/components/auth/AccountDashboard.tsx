@@ -7,10 +7,13 @@ import {
   logoutFromApp,
 } from '../../lib/auth';
 import {
+  fetchArtworkDownloadUrl,
+  fetchMyArtwork,
   fetchMyEnquiries,
   fetchMyProfile,
   type MyEnquiryItem,
   type MyProfile,
+  type StoredArtworkFile,
 } from '../../lib/api';
 
 export default function AccountDashboard() {
@@ -18,6 +21,7 @@ export default function AccountDashboard() {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<MyProfile | null>(null);
   const [enquiries, setEnquiries] = useState<MyEnquiryItem[]>([]);
+  const [artworkFiles, setArtworkFiles] = useState<StoredArtworkFile[]>([]);
   const [apiError, setApiError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,13 +42,15 @@ export default function AccountDashboard() {
       try {
         const token = await getAccessToken();
         if (token) {
-          const [p, list] = await Promise.all([
+          const [p, list, files] = await Promise.all([
             fetchMyProfile(token),
             fetchMyEnquiries(token),
+            fetchMyArtwork(token),
           ]);
           if (active) {
             setProfile(p);
             setEnquiries(list);
+            setArtworkFiles(files);
           }
         }
       } catch (err) {
@@ -237,6 +243,66 @@ export default function AccountDashboard() {
                     })}
                   </p>
                 </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="border border-rule bg-surface p-6 sm:p-8">
+        <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-rule">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange font-bold">
+              [ NEON OBJECT STORAGE ]
+            </p>
+            <h3 className="text-xl font-black text-ink">Uploaded Print Artwork</h3>
+          </div>
+          <span className="font-mono text-xs text-muted">{artworkFiles.length} Files</span>
+        </div>
+
+        {artworkFiles.length === 0 ? (
+          <div className="py-6 text-center">
+            <p className="text-sm text-muted">
+              No artwork files uploaded yet. Upload a print-ready PDF, CDR, AI, or PNG on any
+              product configurator while signed in.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {artworkFiles.map((file) => (
+              <div
+                key={file.id}
+                className="border border-rule p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#141413] text-white font-bold">
+                      {file.status}
+                    </span>
+                    <span className="font-mono text-[11px] text-muted">
+                      {(file.sizeBytes / (1024 * 1024) >= 1
+                        ? `${(file.sizeBytes / (1024 * 1024)).toFixed(2)} MB`
+                        : `${Math.max(1, Math.round(file.sizeBytes / 1024))} KB`)}
+                    </span>
+                    {file.productId && (
+                      <span className="font-mono text-[11px] text-orange font-bold">
+                        · {file.productId}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-ink font-semibold break-all">{file.originalFilename}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const token = await getAccessToken();
+                    if (!token) return;
+                    const url = await fetchArtworkDownloadUrl(token, file.id);
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                  }}
+                  className="pill-btn cursor-pointer shrink-0"
+                >
+                  <span>Download ↓</span>
+                </button>
               </div>
             ))}
           </div>

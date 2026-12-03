@@ -57,6 +57,7 @@ export const createEnquirySchema = z.object({
       { message: 'Quantity must be a positive whole number.' },
     ),
   message: cleanRequiredText('Message', 5, 2000),
+  artworkFileId: z.string().uuid().optional(),
   source: z
     .union([z.string(), z.null(), z.undefined()])
     .transform((val) => {

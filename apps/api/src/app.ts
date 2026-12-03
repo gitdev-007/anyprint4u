@@ -7,8 +7,10 @@ import { notFoundHandler } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
 import { createApiRouter } from './routes/index.js';
 import type { HealthCheckFn } from './routes/health.routes.js';
+import type { ArtworkRepository } from './repositories/artwork.repository.js';
 import type { EnquiryRepository } from './repositories/enquiry.repository.js';
 import type { UserRepository } from './repositories/user.repository.js';
+import type { StorageService } from './services/storage.service.js';
 import type { RequestHandler } from 'express';
 
 export interface AppOptions {
@@ -16,6 +18,8 @@ export interface AppOptions {
   checkDb?: HealthCheckFn;
   enquiryRepository?: EnquiryRepository;
   userRepository?: UserRepository;
+  artworkRepository?: ArtworkRepository;
+  storageService?: StorageService;
   jwtVerifier?: RequestHandler;
   apiRateLimitMax?: number;
   enquiryRateLimitMax?: number;
@@ -38,6 +42,8 @@ export function createApp(options: AppOptions = {}) {
       checkDb: options.checkDb,
       enquiryRepository: options.enquiryRepository,
       userRepository: options.userRepository,
+      artworkRepository: options.artworkRepository,
+      storageService: options.storageService,
       jwtVerifier: options.jwtVerifier,
       enquiryRateLimitMax: options.enquiryRateLimitMax,
     }),

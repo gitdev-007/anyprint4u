@@ -16,6 +16,7 @@ export default function ContactForm({
 }: ContactFormProps) {
   const [selectedService, setSelectedService] = useState(initialService);
   const [initialNotes, setInitialNotes] = useState('');
+  const [artworkFileId, setArtworkFileId] = useState<string | undefined>(undefined);
   const [status, setStatus] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
@@ -23,6 +24,7 @@ export default function ContactForm({
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get('service')?.trim();
     const gradeParam = params.get('grade')?.trim();
+    const artworkParam = params.get('artworkId')?.trim();
     if (serviceParam) {
       const matched = siteConfig.serviceOptions.find(
         (opt) => opt.toLowerCase() === serviceParam.toLowerCase(),
@@ -31,6 +33,9 @@ export default function ContactForm({
     }
     if (gradeParam) {
       setInitialNotes(`Interested specification: ${gradeParam}\nQuantity: `);
+    }
+    if (artworkParam) {
+      setArtworkFileId(artworkParam);
     }
   }, []);
 
@@ -76,6 +81,7 @@ export default function ContactForm({
         service,
         quantity,
         message,
+        ...(artworkFileId ? { artworkFileId } : {}),
         source: DEFAULT_ENQUIRY_SOURCE,
       });
 

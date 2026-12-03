@@ -2,12 +2,14 @@ import { Router } from 'express';
 import type { RequestHandler } from 'express';
 import { createEnquiryController } from '../controllers/enquiry.controller.js';
 import { createEnquiryService } from '../services/enquiry.service.js';
+import type { ArtworkRepository } from '../repositories/artwork.repository.js';
 import type { EnquiryRepository } from '../repositories/enquiry.repository.js';
 import { pgEnquiryRepository } from '../repositories/enquiry.repository.js';
 import { createEnquiryRateLimiter } from '../middleware/rate-limiter.js';
 
 export interface EnquiryRouterOptions {
   repository?: EnquiryRepository;
+  artworkRepository?: ArtworkRepository;
   maxSubmissionsPerWindow?: number;
   optionalAuth?: RequestHandler;
   attachOptionalUser?: RequestHandler;
@@ -15,7 +17,10 @@ export interface EnquiryRouterOptions {
 
 export function createEnquiryRouter(options: EnquiryRouterOptions = {}): Router {
   const router = Router();
-  const service = createEnquiryService(options.repository ?? pgEnquiryRepository);
+  const service = createEnquiryService(
+    options.repository ?? pgEnquiryRepository,
+    options.artworkRepository,
+  );
   const controller = createEnquiryController(service);
   const enquiryLimiter = createEnquiryRateLimiter(options.maxSubmissionsPerWindow);
 
