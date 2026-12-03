@@ -347,6 +347,7 @@ button {
   display: inline-flex;
 }
 
+.mobile-auth-wrap,
 .menu-toggle,
 .mobile-nav {
   display: none;
@@ -1011,6 +1012,7 @@ button {
 
   .header-inner {
     min-height: 68px;
+    gap: 10px;
   }
 
   .desktop-nav,
@@ -1018,8 +1020,16 @@ button {
     display: none;
   }
 
+  .mobile-auth-wrap {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
   .menu-toggle {
     display: flex;
+    flex-shrink: 0;
     width: 42px;
     height: 42px;
     padding: 0;

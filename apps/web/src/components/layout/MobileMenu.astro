@@ -18,5 +18,9 @@ const { links, current = '' } = Astro.props;
       </a>
     ))
   }
+  <a href="/account/" class:list={[{ active: current === 'account' }]} data-nav-key="account">
+    Account / Sign In
+    <span aria-hidden="true">↗</span>
+  </a>
   <a href="/contact/" class="mobile-nav-cta">Tell us about your project ↗</a>
 </nav>
