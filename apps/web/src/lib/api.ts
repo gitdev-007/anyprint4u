@@ -285,6 +285,45 @@ export async function confirmMyOrder(token: string, orderId: string): Promise<St
   return res.data.order;
 }
 
+export interface OrderPaymentInit {
+  razorpayOrderId: string;
+  amountPaise: number;
+  currency: string;
+  keyId: string;
+  orderNumber: string;
+}
+
+export async function createOrderPayment(token: string, orderId: string): Promise<OrderPaymentInit> {
+  const res = await requestJson<ApiSuccessResponse<OrderPaymentInit>>(
+    `/api/my/orders/${encodeURIComponent(orderId)}/pay`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  return res.data;
+}
+
+export async function verifyOrderPayment(
+  token: string,
+  orderId: string,
+  payload: {
+    razorpayOrderId: string;
+    razorpayPaymentId: string;
+    razorpaySignature: string;
+  },
+): Promise<StoredOrder | null> {
+  const res = await requestJson<ApiSuccessResponse<{ order: StoredOrder | null }>>(
+    `/api/my/orders/${encodeURIComponent(orderId)}/verify-payment`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    },
+  );
+  return res.data.order;
+}
+
 export async function fetchAdminOverview(token: string): Promise<AdminOverviewData> {
   const res = await requestJson<ApiSuccessResponse<AdminOverviewData>>('/api/admin/overview', {
     method: 'GET',

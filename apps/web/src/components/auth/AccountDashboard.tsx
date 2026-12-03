@@ -8,16 +8,30 @@ import {
 } from '../../lib/auth';
 import {
   confirmMyOrder,
+  createOrderPayment,
   fetchArtworkDownloadUrl,
   fetchMyArtwork,
   fetchMyEnquiries,
   fetchMyOrders,
   fetchMyProfile,
+  verifyOrderPayment,
   type MyEnquiryItem,
   type MyProfile,
   type StoredArtworkFile,
   type StoredOrder,
 } from '../../lib/api';
+
+function loadRazorpayScript(): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') return resolve(false);
+    if ((window as unknown as { Razorpay?: unknown }).Razorpay) return resolve(true);
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 export default function AccountDashboard() {
   const [loading, setLoading] = useState(true);
@@ -272,30 +286,103 @@ export default function AccountDashboard() {
                         ) : null}
                       </div>
                     )}
-                    {ord.status === 'quoted' && (
-                      <button
-                        type="button"
-                        disabled={confirmingOrderId === ord.id}
-                        onClick={async () => {
-                          const token = await getAccessToken();
-                          if (!token) return;
-                          setConfirmingOrderId(ord.id);
-                          try {
-                            const updated = await confirmMyOrder(token, ord.id);
-                            setOrders((prev) =>
-                              prev.map((x) => (x.id === updated.id ? updated : x)),
-                            );
-                          } finally {
-                            setConfirmingOrderId(null);
-                          }
-                        }}
-                        className="pill-btn pill-btn--orange cursor-pointer"
-                      >
-                        <span>
-                          {confirmingOrderId === ord.id ? 'Confirming…' : 'Confirm Order →'}
-                        </span>
-                      </button>
-                    )}
+                    <div className="flex flex-wrap gap-2">
+                      {ord.status === 'quoted' && (
+                        <button
+                          type="button"
+                          disabled={confirmingOrderId === ord.id}
+                          onClick={async () => {
+                            const token = await getAccessToken();
+                            if (!token) return;
+                            setConfirmingOrderId(ord.id);
+                            try {
+                              const updated = await confirmMyOrder(token, ord.id);
+                              setOrders((prev) =>
+                                prev.map((x) => (x.id === updated.id ? updated : x)),
+                              );
+                            } finally {
+                              setConfirmingOrderId(null);
+                            }
+                          }}
+                          className="pill-btn cursor-pointer"
+                        >
+                          <span>
+                            {confirmingOrderId === ord.id ? 'Confirming…' : 'Confirm Order'}
+                          </span>
+                        </button>
+                      )}
+                      {(ord.status === 'quoted' || ord.status === 'confirmed') &&
+                        totalInr > 0 && (
+                          <button
+                            type="button"
+                            disabled={confirmingOrderId === ord.id}
+                            onClick={async () => {
+                              setApiError(null);
+                              const token = await getAccessToken();
+                              if (!token) return;
+                              setConfirmingOrderId(ord.id);
+                              try {
+                                const [loaded, init] = await Promise.all([
+                                  loadRazorpayScript(),
+                                  createOrderPayment(token, ord.id),
+                                ]);
+                                if (!loaded) {
+                                  throw new Error('Could not load Razorpay Checkout.');
+                                }
+                                const Rzp = (
+                                  window as unknown as {
+                                    Razorpay: new (opts: Record<string, unknown>) => {
+                                      open: () => void;
+                                    };
+                                  }
+                                ).Razorpay;
+                                const rzp = new Rzp({
+                                  key: init.keyId,
+                                  amount: init.amountPaise,
+                                  currency: init.currency,
+                                  name: 'Shree Computers & Printers',
+                                  description: `Order ${init.orderNumber}`,
+                                  order_id: init.razorpayOrderId,
+                                  prefill: {
+                                    name: profile?.name || user?.name || '',
+                                    email: profile?.email || user?.email || '',
+                                  },
+                                  handler: async (resp: {
+                                    razorpay_order_id: string;
+                                    razorpay_payment_id: string;
+                                    razorpay_signature: string;
+                                  }) => {
+                                    const freshToken = await getAccessToken();
+                                    if (!freshToken) return;
+                                    const paidOrder = await verifyOrderPayment(freshToken, ord.id, {
+                                      razorpayOrderId: resp.razorpay_order_id,
+                                      razorpayPaymentId: resp.razorpay_payment_id,
+                                      razorpaySignature: resp.razorpay_signature,
+                                    });
+                                    if (paidOrder) {
+                                      setOrders((prev) =>
+                                        prev.map((x) => (x.id === paidOrder.id ? paidOrder : x)),
+                                      );
+                                    }
+                                  },
+                                });
+                                rzp.open();
+                              } catch (err) {
+                                setApiError(
+                                  err instanceof Error
+                                    ? err.message
+                                    : 'Unable to start online payment.',
+                                );
+                              } finally {
+                                setConfirmingOrderId(null);
+                              }
+                            }}
+                            className="pill-btn pill-btn--orange cursor-pointer"
+                          >
+                            <span>Pay ₹{totalInr.toLocaleString('en-IN')} Now →</span>
+                          </button>
+                        )}
+                    </div>
                   </div>
                 </div>
               );

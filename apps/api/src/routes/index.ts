@@ -6,10 +6,14 @@ import { createEnquiryRouter } from './enquiry.routes.js';
 import { createMeRouter } from './me.routes.js';
 import { createUploadRouter } from './upload.routes.js';
 import { createAdminRouter } from './admin.routes.js';
+import { createPaymentRouter } from './payment.routes.js';
 import type { ArtworkRepository } from '../repositories/artwork.repository.js';
 import type { EnquiryRepository } from '../repositories/enquiry.repository.js';
 import type { OrderRepository } from '../repositories/order.repository.js';
+import type { PaymentRepository } from '../repositories/payment.repository.js';
 import type { UserRepository } from '../repositories/user.repository.js';
+import type { EmailService } from '../services/email.service.js';
+import type { PaymentGatewayService } from '../services/razorpay.service.js';
 import type { StorageService } from '../services/storage.service.js';
 import {
   createAttachAppUser,
@@ -24,7 +28,10 @@ export interface ApiRouterOptions {
   userRepository?: UserRepository;
   artworkRepository?: ArtworkRepository;
   orderRepository?: OrderRepository;
+  paymentRepository?: PaymentRepository;
   storageService?: StorageService;
+  paymentGateway?: PaymentGatewayService;
+  emailService?: EmailService;
   jwtVerifier?: RequestHandler;
   enquiryRateLimitMax?: number;
 }
@@ -73,6 +80,17 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
       orderRepository: options.orderRepository,
       artworkRepository: options.artworkRepository,
       storageService: options.storageService,
+    }),
+  );
+  router.use(
+    '/',
+    createPaymentRouter({
+      requireAuth,
+      attachUser,
+      orderRepository: options.orderRepository,
+      paymentRepository: options.paymentRepository,
+      paymentGateway: options.paymentGateway,
+      emailService: options.emailService,
     }),
   );
 

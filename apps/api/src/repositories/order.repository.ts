@@ -55,6 +55,7 @@ export interface OrderRepository {
   listAllOrders(): Promise<StoredOrder[]>;
   listAllEnquiries(): Promise<AdminEnquiryItem[]>;
   listOrdersByUserId(userId: string): Promise<StoredOrder[]>;
+  findOrderByIdAndUser(id: string, userId: string): Promise<StoredOrder | null>;
   updateOrderStatus(
     id: string,
     patch: { status: OrderStatus; trackingCode?: string | null; adminNotes?: string | null },
@@ -196,6 +197,15 @@ export const pgOrderRepository: OrderRepository = {
       [userId],
     );
     return result.rows.map(mapOrderRow);
+  },
+
+  async findOrderByIdAndUser(id: string, userId: string): Promise<StoredOrder | null> {
+    const result = await query<OrderRow>(
+      `SELECT * FROM orders WHERE id = $1 AND user_id = $2 LIMIT 1`,
+      [id, userId],
+    );
+    const row = result.rows[0];
+    return row ? mapOrderRow(row) : null;
   },
 
   async updateOrderStatus(id, patch): Promise<StoredOrder | null> {

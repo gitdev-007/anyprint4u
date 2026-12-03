@@ -15,6 +15,12 @@ const envSchema = z.object({
   AWS_ENDPOINT_URL_S3: z.string().trim().optional().default(''),
   AWS_REGION: z.string().trim().optional().default('ap-southeast-1'),
   S3_BUCKET: z.string().trim().optional().default('artwork'),
+  RAZORPAY_KEY_ID: z.string().trim().optional().default(''),
+  RAZORPAY_KEY_SECRET: z.string().trim().optional().default(''),
+  RAZORPAY_WEBHOOK_SECRET: z.string().trim().optional().default(''),
+  RESEND_API_KEY: z.string().trim().optional().default(''),
+  MAIL_FROM: z.string().trim().optional().default('Shree Printers <onboarding@resend.dev>'),
+  STUDIO_ALERT_EMAIL: z.string().trim().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -40,5 +46,11 @@ export const env = {
   awsEndpointUrlS3: parsed.data.AWS_ENDPOINT_URL_S3,
   awsRegion: parsed.data.AWS_REGION,
   s3Bucket: parsed.data.S3_BUCKET,
+  razorpayKeyId: parsed.data.RAZORPAY_KEY_ID,
+  razorpayKeySecret: parsed.data.RAZORPAY_KEY_SECRET,
+  razorpayWebhookSecret: parsed.data.RAZORPAY_WEBHOOK_SECRET,
+  resendApiKey: parsed.data.RESEND_API_KEY,
+  mailFrom: parsed.data.MAIL_FROM,
+  studioAlertEmail: parsed.data.STUDIO_ALERT_EMAIL,
   isProduction: parsed.data.NODE_ENV === 'production',
 };
