@@ -1,0 +1,114 @@
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
+import { auth } from 'express-oauth2-jwt-bearer';
+import { env } from '../config/env.js';
+import type { AppUser, UserRepository } from '../repositories/user.repository.js';
+import { pgUserRepository } from '../repositories/user.repository.js';
+
+export interface AuthPayload {
+  sub?: string;
+  email?: string;
+  name?: string;
+  [key: string]: unknown;
+}
+
+declare global {
+  namespace Express {
+    interface Request {
+      appUser?: AppUser;
+    }
+  }
+}
+
+export interface AuthMiddlewareOptions {
+  auth0Domain?: string;
+  auth0Audience?: string;
+  jwtVerifier?: RequestHandler;
+  userRepository?: UserRepository;
+}
+
+export function createJwtVerifier(options: AuthMiddlewareOptions = {}): RequestHandler {
+  if (options.jwtVerifier) {
+    return options.jwtVerifier;
+  }
+
+  const domain = options.auth0Domain ?? env.auth0Domain;
+  const audience = options.auth0Audience ?? env.auth0Audience;
+
+  return auth({
+    audience,
+    issuerBaseURL: `https://${domain}/`,
+    tokenSigningAlg: 'RS256',
+  });
+}
+
+export function createOptionalJwtVerifier(jwtVerifier: RequestHandler): RequestHandler {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      next();
+      return;
+    }
+    jwtVerifier(req, res, next);
+  };
+}
+
+export function createAttachAppUser(
+  userRepository: UserRepository = pgUserRepository,
+): RequestHandler {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const payload = (req as Request & { auth?: { payload?: AuthPayload } }).auth?.payload;
+      const auth0Sub = typeof payload?.sub === 'string' ? payload.sub : '';
+      if (!auth0Sub) {
+        res.status(401).json({
+          success: false,
+          message: 'Authentication required.',
+        });
+        return;
+      }
+
+      const email =
+        typeof payload?.email === 'string'
+          ? payload.email
+          : typeof payload?.['https://shreeprinters.com/email'] === 'string'
+            ? String(payload['https://shreeprinters.com/email'])
+            : '';
+      const name = typeof payload?.name === 'string' ? payload.name : undefined;
+
+      req.appUser = await userRepository.upsertByAuth0Sub({
+        auth0Sub,
+        email,
+        name,
+      });
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
+export function createAttachOptionalAppUser(
+  userRepository: UserRepository = pgUserRepository,
+): RequestHandler {
+  return async (req: Request, _res: Response, next: NextFunction) => {
+    try {
+      const payload = (req as Request & { auth?: { payload?: AuthPayload } }).auth?.payload;
+      const auth0Sub = typeof payload?.sub === 'string' ? payload.sub : '';
+      if (!auth0Sub) {
+        next();
+        return;
+      }
+
+      const email = typeof payload?.email === 'string' ? payload.email : '';
+      const name = typeof payload?.name === 'string' ? payload.name : undefined;
+      req.appUser = await userRepository.upsertByAuth0Sub({
+        auth0Sub,
+        email,
+        name,
+      });
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+}

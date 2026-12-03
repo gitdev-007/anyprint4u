@@ -1,4 +1,5 @@
 import { API_TIMEOUT_MS, DEFAULT_ENQUIRY_SOURCE } from './constants';
+import { getAccessToken } from './auth';
 
 export interface EnquiryPayload {
   name: string;
@@ -104,10 +105,54 @@ export async function submitEnquiry(
       : {}),
   };
 
+  const token = await getAccessToken();
+
   return requestJson<ApiSuccessResponse<{ id: string }>>('/api/enquiries', {
     method: 'POST',
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     body: JSON.stringify(cleanPayload),
   });
+}
+
+export interface MyProfile {
+  id: string;
+  auth0Sub: string;
+  email: string;
+  name: string | null;
+  phone: string | null;
+  role: 'customer' | 'admin';
+  createdAt: string;
+}
+
+export interface MyEnquiryItem {
+  id: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  service: string;
+  quantity: number | null;
+  message: string;
+  status: string;
+  createdAt: string;
+}
+
+export async function fetchMyProfile(token: string): Promise<MyProfile> {
+  const res = await requestJson<ApiSuccessResponse<{ user: MyProfile }>>('/api/me', {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return res.data.user;
+}
+
+export async function fetchMyEnquiries(token: string): Promise<MyEnquiryItem[]> {
+  const res = await requestJson<ApiSuccessResponse<{ enquiries: MyEnquiryItem[] }>>(
+    '/api/my/enquiries',
+    {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  return res.data.enquiries;
 }
 
 export async function checkApiHealth(): Promise<{ status: string; database: string }> {

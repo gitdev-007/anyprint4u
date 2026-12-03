@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthCallback from '../../components/auth/AuthCallback';
+---
+
+<BaseLayout
+  title="Signing in… | Shree Computers & Printers"
+  current="account"
+  headerTheme="light"
+  description="Completing Auth0 authentication."
+>
+  <section class="page-hero container-shell py-20 lg:py-28">
+    <AuthCallback client:only="react" />
+  </section>
+</BaseLayout>

@@ -37,6 +37,18 @@ export function errorHandler(
     return;
   }
 
+  if (typeof err === 'object' && err !== null) {
+    const authStatus = (err as { status?: number; statusCode?: number }).status ??
+      (err as { statusCode?: number }).statusCode;
+    if (authStatus === 401 || authStatus === 403) {
+      res.status(authStatus).json({
+        success: false,
+        message: authStatus === 401 ? 'Authentication required.' : 'Access denied.',
+      });
+      return;
+    }
+  }
+
   logger.error('Unhandled API error', {
     path: req.path,
     method: req.method,

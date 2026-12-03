@@ -8,11 +8,15 @@ import { errorHandler } from './middleware/error-handler.js';
 import { createApiRouter } from './routes/index.js';
 import type { HealthCheckFn } from './routes/health.routes.js';
 import type { EnquiryRepository } from './repositories/enquiry.repository.js';
+import type { UserRepository } from './repositories/user.repository.js';
+import type { RequestHandler } from 'express';
 
 export interface AppOptions {
   allowedOrigins?: string[];
   checkDb?: HealthCheckFn;
   enquiryRepository?: EnquiryRepository;
+  userRepository?: UserRepository;
+  jwtVerifier?: RequestHandler;
   apiRateLimitMax?: number;
   enquiryRateLimitMax?: number;
 }
@@ -33,6 +37,8 @@ export function createApp(options: AppOptions = {}) {
     createApiRouter({
       checkDb: options.checkDb,
       enquiryRepository: options.enquiryRepository,
+      userRepository: options.userRepository,
+      jwtVerifier: options.jwtVerifier,
       enquiryRateLimitMax: options.enquiryRateLimitMax,
     }),
   );

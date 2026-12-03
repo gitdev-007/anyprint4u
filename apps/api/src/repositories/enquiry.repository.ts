@@ -7,14 +7,19 @@ export interface StoredEnquiry {
 }
 
 export interface EnquiryRepository {
-  create(id: string, input: CreateEnquiryInput): Promise<StoredEnquiry>;
+  create(id: string, input: CreateEnquiryInput, userId?: string | null): Promise<StoredEnquiry>;
 }
 
 export const pgEnquiryRepository: EnquiryRepository = {
-  async create(id: string, input: CreateEnquiryInput): Promise<StoredEnquiry> {
+  async create(
+    id: string,
+    input: CreateEnquiryInput,
+    userId: string | null = null,
+  ): Promise<StoredEnquiry> {
     const sql = `
       INSERT INTO enquiries (
         id,
+        user_id,
         name,
         phone,
         email,
@@ -24,12 +29,13 @@ export const pgEnquiryRepository: EnquiryRepository = {
         source,
         status
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'new')
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'new')
       RETURNING id, created_at
     `;
 
     const params = [
       id,
+      userId,
       input.name,
       input.phone,
       input.email ?? null,

@@ -8,6 +8,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   DATABASE_URL: z.string().trim().optional().default(''),
   FRONTEND_ORIGINS: z.string().trim().default('http://localhost:4321'),
+  AUTH0_DOMAIN: z.string().trim().default('dev-jkflurphnrtow6o0.us.auth0.com'),
+  AUTH0_AUDIENCE: z.string().trim().default('https://api.shreeprinters.com'),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -26,5 +28,7 @@ export const env = {
   port: parsed.data.PORT,
   databaseUrl: parsed.data.DATABASE_URL,
   allowedOrigins,
+  auth0Domain: parsed.data.AUTH0_DOMAIN,
+  auth0Audience: parsed.data.AUTH0_AUDIENCE,
   isProduction: parsed.data.NODE_ENV === 'production',
 };

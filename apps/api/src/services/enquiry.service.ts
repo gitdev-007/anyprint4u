@@ -4,16 +4,19 @@ import { pgEnquiryRepository } from '../repositories/enquiry.repository.js';
 import type { CreateEnquiryInput } from '../validators/enquiry.schema.js';
 
 export interface EnquiryService {
-  submitEnquiry(input: CreateEnquiryInput): Promise<StoredEnquiry>;
+  submitEnquiry(input: CreateEnquiryInput, userId?: string | null): Promise<StoredEnquiry>;
 }
 
 export function createEnquiryService(
   repository: EnquiryRepository = pgEnquiryRepository,
 ): EnquiryService {
   return {
-    async submitEnquiry(input: CreateEnquiryInput): Promise<StoredEnquiry> {
+    async submitEnquiry(
+      input: CreateEnquiryInput,
+      userId: string | null = null,
+    ): Promise<StoredEnquiry> {
       const id = randomUUID();
-      return repository.create(id, input);
+      return repository.create(id, input, userId);
     },
   };
 }

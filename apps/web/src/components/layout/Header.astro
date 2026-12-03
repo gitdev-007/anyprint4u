@@ -2,6 +2,7 @@
 import { siteConfig } from '../../data/site';
 import MobileMenu from './MobileMenu.astro';
 import RegistrationMark from '../ui/RegistrationMark.astro';
+import AuthNavButton from '../auth/AuthNavButton';
 
 interface Props {
   current?: string;
@@ -48,7 +49,8 @@ const initialHero = headerTheme === 'hero';
       }
     </nav>
 
-    <div class="header-cta-wrap">
+    <div class="header-cta-wrap flex items-center gap-2.5">
+      <AuthNavButton client:only="react" />
       <a
         href="/contact/"
         data-header-cta

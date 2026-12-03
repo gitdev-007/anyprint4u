@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import type { RequestHandler } from 'express';
 import { createEnquiryController } from '../controllers/enquiry.controller.js';
 import { createEnquiryService } from '../services/enquiry.service.js';
 import type { EnquiryRepository } from '../repositories/enquiry.repository.js';
@@ -8,6 +9,8 @@ import { createEnquiryRateLimiter } from '../middleware/rate-limiter.js';
 export interface EnquiryRouterOptions {
   repository?: EnquiryRepository;
   maxSubmissionsPerWindow?: number;
+  optionalAuth?: RequestHandler;
+  attachOptionalUser?: RequestHandler;
 }
 
 export function createEnquiryRouter(options: EnquiryRouterOptions = {}): Router {
@@ -16,7 +19,11 @@ export function createEnquiryRouter(options: EnquiryRouterOptions = {}): Router 
   const controller = createEnquiryController(service);
   const enquiryLimiter = createEnquiryRateLimiter(options.maxSubmissionsPerWindow);
 
-  router.post('/', enquiryLimiter, (req, res, next) => controller.submit(req, res, next));
+  const middlewares: RequestHandler[] = [enquiryLimiter];
+  if (options.optionalAuth) middlewares.push(options.optionalAuth);
+  if (options.attachOptionalUser) middlewares.push(options.attachOptionalUser);
+
+  router.post('/', ...middlewares, (req, res, next) => controller.submit(req, res, next));
 
   return router;
 }

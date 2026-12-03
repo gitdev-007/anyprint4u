@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/react": "^4.2.0",
     "@astrojs/tailwind": "^6.0.0",
+    "@auth0/auth0-spa-js": "^2.31.0",
     "astro": "^5.0.0",
     "lucide-react": "^0.469.0",
     "react": "^19.0.0",

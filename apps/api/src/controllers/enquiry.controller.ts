@@ -17,7 +17,7 @@ export function createEnquiryController(enquiryService: EnquiryService) {
           return;
         }
 
-        const stored = await enquiryService.submitEnquiry(parsed.data);
+        const stored = await enquiryService.submitEnquiry(parsed.data, req.appUser?.id ?? null);
 
         logger.info('Enquiry persisted successfully', {
           enquiryId: stored.id,
