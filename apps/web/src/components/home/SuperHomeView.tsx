@@ -138,7 +138,7 @@ function ExpressBuyCard({
               </span>
             </span>
           ) : (
-            <span className="font-bold text-orange-600">Unavailable (Select pincode)</span>
+            <span className="font-bold text-pink-600">Unavailable (Select pincode)</span>
           )}
         </div>
 
@@ -184,22 +184,22 @@ export default function SuperHomeView() {
 
   return (
     <div className="bg-white text-slate-900 font-sans">
-      {/* 1. Loyalty Promo Strip (SUPER COINS) */}
-      <section className="bg-gradient-to-r from-[#2E1065] via-[#581C87] to-[#701A75] text-white">
+      {/* 1. Loyalty Promo Strip (SHREE COINS) */}
+      <section className="bg-sky-50 border-b border-sky-100 text-slate-900">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-yellow-400 text-slate-950 font-black text-[11px] tracking-wide">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-black text-[11px] tracking-wide">
               <Coins className="w-3.5 h-3.5" />
               SHREE COINS
             </span>
-            <span className="font-bold">Earn Super Coins on Every Order!</span>
-            <span className="hidden md:inline text-purple-200 text-xs">
+            <span className="font-bold text-slate-900">Earn Super Coins on Every Order!</span>
+            <span className="hidden md:inline text-slate-500 text-xs">
               Get 50 bonus coins on signup · Earn on PDF uploads &amp; redeem at checkout.
             </span>
           </div>
           <a
             href="/signup/"
-            className="text-yellow-300 hover:text-yellow-200 font-bold text-xs underline underline-offset-4"
+            className="text-pink-600 hover:text-pink-700 font-extrabold text-xs underline underline-offset-4"
           >
             Claim 50 Free Coins →
           </a>
@@ -344,7 +344,7 @@ export default function SuperHomeView() {
             </div>
 
             {!deliveryLoc && (
-              <div className="text-xs font-semibold text-orange-700 bg-orange-50 border border-orange-200 px-3.5 py-2 rounded-xl">
+              <div className="text-xs font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-xl">
                 Tip: Select your delivery pincode in the top bar to see live dispatch ETAs &amp; pricing.
               </div>
             )}

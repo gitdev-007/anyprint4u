@@ -520,7 +520,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     priceTag: 'From ₹199',
     image: '/images/visiting-cards.jpg',
     href: '/services/visiting-cards/',
-    gradient: 'from-sky-500 to-blue-700',
+    gradient: 'from-sky-500 to-sky-700',
   },
   {
     id: 'promo-2',
@@ -531,7 +531,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     priceTag: 'From ₹1,199',
     image: '/images/posters-banners.jpg',
     href: '/services/posters-banners/',
-    gradient: 'from-indigo-600 to-violet-700',
+    gradient: 'from-slate-800 to-slate-900',
   },
   {
     id: 'promo-3',
@@ -542,7 +542,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     priceTag: 'From ₹49',
     image: '/images/corporate-gifting.jpg',
     href: '/services/corporate-gifting/',
-    gradient: 'from-pink-600 to-rose-600',
+    gradient: 'from-pink-600 to-pink-700',
   },
   {
     id: 'promo-4',
@@ -553,7 +553,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     priceTag: 'From ₹599',
     image: '/images/packaging-cartons.jpg',
     href: '/services/packaging/',
-    gradient: 'from-emerald-600 to-teal-700',
+    gradient: 'from-sky-600 to-pink-600',
   },
 ];
 
