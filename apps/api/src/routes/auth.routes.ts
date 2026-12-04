@@ -475,7 +475,7 @@ export function createAuthRouter(options: AuthRouterOptions = {}): Router {
       return;
     }
 
-    const mapped = inferStateFromPincodePrefix(pincode);
+    const mapped = PINCODE_MAP[pincode];
     if (mapped) {
       res.json({
         success: true,
@@ -485,6 +485,58 @@ export function createAuthRouter(options: AuthRouterOptions = {}): Router {
           state: mapped.state,
           serviceable: true,
           etaDays: mapped.state === 'Rajasthan' ? '1–2 business days' : '2–4 business days',
+        },
+      });
+      return;
+    }
+
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 2500);
+      const postalRes = await fetch(`https://api.postalpincode.in/pincode/${pincode}`, {
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+
+      if (postalRes.ok) {
+        const postalJson = (await postalRes.json()) as Array<{
+          Status?: string;
+          PostOffice?: Array<{ District?: string; Division?: string; State?: string }>;
+        }>;
+        const first = postalJson?.[0];
+        const po = first?.PostOffice?.[0];
+        if (first?.Status === 'Success' && po?.State) {
+          const city = po.District || po.Division || 'India';
+          const state = po.State;
+          res.json({
+            success: true,
+            data: {
+              pincode,
+              city,
+              state,
+              serviceable: true,
+              etaDays: state.toLowerCase().includes('rajasthan')
+                ? '1–2 business days'
+                : '2–4 business days',
+            },
+          });
+          return;
+        }
+      }
+    } catch {
+      // Fallback to prefix inference if external lookup fails or times out
+    }
+
+    const inferred = inferStateFromPincodePrefix(pincode);
+    if (inferred) {
+      res.json({
+        success: true,
+        data: {
+          pincode,
+          city: inferred.city,
+          state: inferred.state,
+          serviceable: true,
+          etaDays: inferred.state === 'Rajasthan' ? '1–2 business days' : '2–4 business days',
         },
       });
       return;

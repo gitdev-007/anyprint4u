@@ -17,17 +17,15 @@ import {
   Sparkles,
   Star,
   Truck,
-  X,
 } from 'lucide-react';
 import { SUPER_CATEGORIES, type SuperCategory } from '../../data/superCatalog';
 import {
   getSavedDeliveryLocation,
-  setSavedDeliveryLocation,
   type SavedDeliveryLocation,
 } from '../../lib/auth';
-import { lookupPincode } from '../../lib/authApi';
 import { getCartCount } from '../../lib/cart';
 import AuthNavButton from '../auth/AuthNavButton';
+import DeliveryLocationModal from './DeliveryLocationModal';
 
 function CategoryIcon({ name, className }: { name: SuperCategory['iconName']; className?: string }) {
   const cls = className || 'w-4 h-4';
@@ -65,9 +63,6 @@ export default function SuperHeader() {
   // Delivery address modal
   const [deliveryLoc, setDeliveryLoc] = useState<SavedDeliveryLocation | null>(null);
   const [addressModalOpen, setAddressModalOpen] = useState(false);
-  const [pincodeInput, setPincodeInput] = useState('');
-  const [pincodeError, setPincodeError] = useState<string | null>(null);
-  const [pincodeBusy, setPincodeBusy] = useState(false);
 
   // Cart count
   const [cartCount, setCartCount] = useState(0);
@@ -121,38 +116,6 @@ export default function SuperHeader() {
     return matches.slice(0, 8);
   }, [searchQuery]);
 
-  async function handleSavePincode(e: React.FormEvent) {
-    e.preventDefault();
-    setPincodeError(null);
-    const clean = pincodeInput.replace(/\D/g, '').slice(0, 6);
-    if (clean.length !== 6) {
-      setPincodeError('Enter a valid 6-digit Indian pincode.');
-      return;
-    }
-    setPincodeBusy(true);
-    try {
-      const info = await lookupPincode(clean);
-      setSavedDeliveryLocation({
-        pincode: info.pincode,
-        city: info.city,
-        state: info.state,
-        etaDays: info.etaDays,
-      });
-      setAddressModalOpen(false);
-    } catch {
-      // Fallback if API is offline
-      setSavedDeliveryLocation({
-        pincode: clean,
-        city: clean.startsWith('302') ? 'Jaipur' : 'India',
-        state: clean.startsWith('302') ? 'Rajasthan' : 'India',
-        etaDays: '2–3 business days',
-      });
-      setAddressModalOpen(false);
-    } finally {
-      setPincodeBusy(false);
-    }
-  }
-
   function openMega() {
     if (megaTimeoutRef.current) window.clearTimeout(megaTimeoutRef.current);
     setMegaOpen(true);
@@ -181,21 +144,20 @@ export default function SuperHeader() {
 
           <button
             type="button"
-            onClick={() => {
-              setPincodeInput(deliveryLoc?.pincode ?? '');
-              setPincodeError(null);
-              setAddressModalOpen(true);
-            }}
-            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-sky-400 bg-slate-50/70 text-left transition-colors"
+            onClick={() => setAddressModalOpen(true)}
+            aria-label="Select delivery address"
+            className="hidden md:flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border border-slate-200 hover:border-sky-400 bg-white text-left transition-colors"
           >
-            <MapPin className="w-4 h-4 text-sky-600 shrink-0" />
+            <span className="w-8 h-8 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <MapPin className="w-4 h-4" />
+            </span>
             <div className="leading-tight">
               <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                DELIVER TO:
+                DELIVER TO
               </div>
-              <div className="text-xs font-bold text-slate-800 flex items-center gap-1">
+              <div className="text-xs font-extrabold text-slate-900 flex items-center gap-1">
                 <span>
-                  {deliveryLoc ? `${deliveryLoc.city} ${deliveryLoc.pincode}` : 'Select address'}
+                  {deliveryLoc ? `${deliveryLoc.city} · ${deliveryLoc.pincode}` : 'Select address'}
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </div>
@@ -523,51 +485,19 @@ export default function SuperHeader() {
         )}
       </div>
 
-      {/* Delivery Address / Pincode Modal */}
-      {addressModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 relative space-y-4">
-            <button
-              type="button"
-              onClick={() => setAddressModalOpen(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-700"
-              aria-label="Close delivery location modal"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div>
-              <h3 className="text-lg font-extrabold text-slate-900">Select Delivery Pincode</h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Check express dispatch availability and delivery ETA for your area.
-              </p>
-            </div>
-            {pincodeError && (
-              <div className="p-2.5 rounded-lg bg-red-50 text-red-700 text-xs font-medium">
-                {pincodeError}
-              </div>
-            )}
-            <form onSubmit={handleSavePincode} className="space-y-3">
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                value={pincodeInput}
-                onChange={(e) => setPincodeInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder="Enter 6-digit pincode (e.g. 302001)"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sky-500"
-                required
-              />
-              <button
-                type="submit"
-                disabled={pincodeBusy}
-                className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition-colors"
-              >
-                {pincodeBusy ? 'Checking...' : 'Apply Delivery Location'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Screen-reader live region for delivery location updates */}
+      <div className="sr-only" aria-live="polite">
+        {deliveryLoc
+          ? `Delivery location set to ${deliveryLoc.city} (${deliveryLoc.pincode})`
+          : ''}
+      </div>
+
+      {/* Super91-style Delivery Address / Location Modal */}
+      <DeliveryLocationModal
+        open={addressModalOpen}
+        onClose={() => setAddressModalOpen(false)}
+        currentLocation={deliveryLoc}
+      />
     </header>
   );
 }
