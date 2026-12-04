@@ -4,18 +4,18 @@
 
 :root {
   color-scheme: light;
-  --ivory: #FFFFFF;
-  --ivory-deep: #F8FAFC;
+  --ivory: #F5F2EB;
+  --ivory-deep: #EAE5DA;
   --white: #FFFFFF;
-  --ink: #0F172A;
-  --ink-surface: #1E293B;
-  --orange: #0284C7;
-  --orange-dark: #0369A1;
-  --eblue: #0284C7;
-  --spink: #DB2777;
-  --muted: #64748B;
-  --line: #E2E8F0;
-  --dark-line: rgba(15, 23, 42, 0.12);
+  --ink: #171717;
+  --ink-surface: #212121;
+  --orange: #FF5A36;
+  --orange-dark: #E04422;
+  --eblue: #444DCE;
+  --spink: #F2B8D4;
+  --muted: #6E6B65;
+  --line: #DAD5CA;
+  --dark-line: rgba(245, 242, 235, 0.14);
   --sans: 'Inter', Arial, sans-serif;
   --mono: 'Fragment Mono', ui-monospace, SFMono-Regular, monospace;
   --ease: cubic-bezier(0.22, 0.68, 0, 1);
@@ -74,7 +74,7 @@ button {
 }
 
 ::selection {
-  background: #0284C7;
+  background: var(--orange);
   color: var(--white);
 }
 
@@ -162,19 +162,19 @@ button {
 }
 
 .pill-btn--orange {
-  background: #0284C7;
+  background: var(--orange);
   color: var(--white);
-  border: 1px solid #0284C7;
+  border: 1px solid var(--orange);
 }
 
 .pill-btn--orange .pill-btn__icon {
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--white);
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 .pill-btn--orange:hover {
-  background: #0369A1;
-  border-color: #0369A1;
+  background: var(--orange-dark);
+  border-color: var(--orange-dark);
 }
 
 .pill-btn--ink-solid {
@@ -560,11 +560,10 @@ button {
   }
 }
 
-/* Light Clean Section Band (replacing heavy dark grid) */
 .dark-grid-surface {
-  background-color: #F8FAFC;
-  border-color: #E2E8F0;
-  color: #0F172A;
+  background-color: var(--ink);
+  border-color: rgba(245, 242, 235, 0.14);
+  color: var(--ivory);
 }
 
 /* Interior Page Hero */
@@ -579,18 +578,18 @@ button {
   align-items: center;
   gap: 8px;
   margin-bottom: 18px;
-  color: #64748B;
+  color: var(--muted);
   font-family: var(--sans);
   font-size: 12px;
   font-weight: 600;
 }
 
 .dark-grid-surface .breadcrumb {
-  color: #64748B;
+  color: rgba(245, 242, 235, 0.65);
 }
 
 .breadcrumb a:hover {
-  color: #0284C7;
+  color: var(--orange);
 }
 
 .page-hero-grid {
@@ -605,25 +604,25 @@ button {
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  color: #0F172A;
+  color: var(--ink);
   margin: 10px 0 0;
 }
 
 .page-hero h1 em {
   font-style: normal;
-  color: #DB2777;
+  color: var(--orange);
 }
 
 .page-hero-copy {
   max-width: 440px;
   padding-bottom: 4px;
-  color: #64748B;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
 }
 
 .dark-grid-surface .page-hero-copy {
-  color: #64748B;
+  color: rgba(245, 242, 235, 0.78);
 }
 
 .page-banner {
@@ -632,8 +631,8 @@ button {
   aspect-ratio: 2.2 / 1;
   object-fit: cover;
   border-radius: 16px;
-  border: 1px solid #E2E8F0;
-  background: #F1F5F9;
+  border: 1px solid var(--line);
+  background: var(--ivory-deep);
 }
 
 .page-intro {
@@ -676,10 +675,10 @@ button {
 
 .filter-button {
   padding: 9px 18px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--line);
   border-radius: 9999px;
-  background: #FFFFFF;
-  color: #475569;
+  background: var(--white);
+  color: var(--muted);
   font-family: var(--sans);
   font-size: 12px;
   font-weight: 700;
@@ -688,9 +687,9 @@ button {
 
 .filter-button[aria-pressed='true'],
 .filter-button:hover {
-  border-color: #0284C7;
-  background: #0284C7;
-  color: #FFFFFF;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 .portfolio-grid {
@@ -775,17 +774,17 @@ button {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: #0284C7;
+  border-color: var(--orange);
   background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 90, 54, 0.14);
 }
 
 .form-panel--dark .form-field input:focus,
 .form-panel--dark .form-field select:focus,
 .form-panel--dark .form-field textarea:focus {
-  border-color: #0284C7;
+  border-color: var(--orange);
   background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 90, 54, 0.14);
 }
 
 .form-field textarea {
@@ -826,10 +825,10 @@ button {
   width: 44px;
   height: 44px;
   border-radius: 9999px;
-  border: 1px solid #E2E8F0;
-  background: #0284C7;
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  border: 1px solid rgba(245, 242, 235, 0.22);
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: 0 4px 12px rgba(23, 23, 23, 0.25);
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -847,8 +846,8 @@ button {
 }
 
 .back-to-top:hover {
-  background: #0369A1;
-  border-color: #0369A1;
+  background: var(--orange);
+  border-color: var(--orange);
   color: #FFFFFF;
 }
 
@@ -890,7 +889,7 @@ button {
   display: inline-block;
   padding: 5px 12px;
   border-radius: 9999px;
-  background: #DB2777;
+  background: var(--orange);
   color: var(--white);
   font-family: var(--sans);
   font-weight: 800;

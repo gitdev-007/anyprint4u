@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { VisitingCardSpecItem } from '../../data/services';
 import { getAccessToken, getAuthState, loginWithRedirect } from '../../lib/auth';
@@ -535,35 +535,35 @@ export default function VisitingCardDetailConfigurator({
         </div>
 
         {/* Artwork & Production Spec Readout Box */}
-        <div className="bg-slate-50 text-slate-900 rounded-2xl border border-slate-200 p-5 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-600">
+        <div className="bg-ivory-deep text-ink rounded-2xl border border-rule p-5 space-y-4">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-orange">
             <Crosshair size={14} />
             <span>Artwork &amp; Cut Guidelines</span>
           </div>
 
           <div className="grid grid-cols-3 gap-3 pt-1">
-            <div className="bg-white rounded-xl border border-slate-200 p-3">
-              <div className="text-[10px] font-bold uppercase text-slate-400 mb-1">Trim Size</div>
-              <div className="text-xs font-extrabold text-slate-900">{item.trimSize}</div>
+            <div className="bg-white rounded-xl border border-rule p-3">
+              <div className="text-[10px] font-bold uppercase text-muted mb-1">Trim Size</div>
+              <div className="text-xs font-extrabold text-ink">{item.trimSize}</div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-3">
-              <div className="text-[10px] font-bold uppercase text-slate-400 mb-1">With Bleed</div>
-              <div className="text-xs font-extrabold text-slate-900">{item.bleedSize}</div>
+            <div className="bg-white rounded-xl border border-rule p-3">
+              <div className="text-[10px] font-bold uppercase text-muted mb-1">With Bleed</div>
+              <div className="text-xs font-extrabold text-ink">{item.bleedSize}</div>
             </div>
-            <div className="bg-white rounded-xl border border-slate-200 p-3">
-              <div className="text-[10px] font-bold uppercase text-slate-400 mb-1">Safe Area</div>
-              <div className="text-xs font-extrabold text-pink-600">{item.safeArea}</div>
+            <div className="bg-white rounded-xl border border-rule p-3">
+              <div className="text-[10px] font-bold uppercase text-muted mb-1">Safe Area</div>
+              <div className="text-xs font-extrabold text-orange">{item.safeArea}</div>
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 leading-relaxed mb-0">
+          <p className="text-xs text-muted leading-relaxed mb-0">
             Pricing &amp; turnaround for Jaipur or outstation dispatch are finalized cleanly when you send this configured brief.
           </p>
         </div>
       </div>
 
       {/* Right Column: Interactive Finish Selector, Info Tabs, Dropdown Options, Design & Delivery Modes */}
-      <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10 space-y-8">
+      <div className="lg:col-span-7 bg-white rounded-2xl border border-rule shadow-sm p-6 sm:p-8 lg:p-10 space-y-8">
         {/* Finish Variant Swatch Picker (matching Velvet / Matt / Gloss boxes in Super91) */}
         <div>
           <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-orange font-bold mb-3">
@@ -581,8 +581,8 @@ export default function VisitingCardDetailConfigurator({
                   data-variant-btn={variant.label}
                   onClick={() => handleSelectVariant(idx)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl border transition-all duration-200 text-left ${selected
-                    ? 'border-sky-600 bg-sky-50/70 ring-1 ring-sky-600'
-                    : 'border-slate-200 bg-white hover:border-sky-300'
+                    ? 'border-orange bg-ivory/70 ring-1 ring-orange'
+                    : 'border-rule bg-white hover:border-orange'
                     }`}
                 >
                   <span
@@ -740,14 +740,14 @@ export default function VisitingCardDetailConfigurator({
                   aria-pressed={active}
                   onClick={() => setDesignMode(key)}
                   className={`p-3.5 rounded-xl border text-left transition-all duration-200 ${active
-                    ? 'border-sky-600 bg-sky-600 text-white shadow-sm'
-                    : 'border-slate-200 bg-slate-50 text-slate-900 hover:border-sky-300'
+                    ? 'border-orange bg-orange text-white shadow-sm'
+                    : 'border-rule bg-ivory-deep text-ink hover:border-orange'
                     }`}
                 >
-                  <div className={`text-xs font-extrabold ${active ? 'text-white' : 'text-slate-900'}`}>
+                  <div className={`text-xs font-extrabold ${active ? 'text-white' : 'text-ink'}`}>
                     {title}
                   </div>
-                  <div className={`text-[11px] mt-1 leading-snug ${active ? 'text-sky-100' : 'text-slate-500'}`}>
+                  <div className={`text-[11px] mt-1 leading-snug ${active ? 'text-orange/15' : 'text-muted'}`}>
                     {desc}
                   </div>
                 </button>
@@ -973,14 +973,14 @@ export default function VisitingCardDetailConfigurator({
                   aria-pressed={active}
                   onClick={() => setDeliveryMode(key)}
                   className={`p-3.5 rounded-xl border text-left transition-all duration-200 ${active
-                    ? 'border-sky-600 bg-sky-600 text-white shadow-sm'
-                    : 'border-slate-200 bg-slate-50 text-slate-900 hover:border-sky-300'
+                    ? 'border-orange bg-orange text-white shadow-sm'
+                    : 'border-rule bg-ivory-deep text-ink hover:border-orange'
                     }`}
                 >
-                  <div className={`text-xs font-extrabold ${active ? 'text-white' : 'text-slate-900'}`}>
+                  <div className={`text-xs font-extrabold ${active ? 'text-white' : 'text-ink'}`}>
                     {title}
                   </div>
-                  <div className={`text-[11px] mt-1 leading-snug ${active ? 'text-sky-100' : 'text-slate-500'}`}>
+                  <div className={`text-[11px] mt-1 leading-snug ${active ? 'text-orange/15' : 'text-muted'}`}>
                     {desc}
                   </div>
                 </button>

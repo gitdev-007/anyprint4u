@@ -11,22 +11,22 @@ interface Props {
 const { eyebrow, headingLine1, headingAccent, body, buttonHref, buttonLabel } = Astro.props;
 ---
 
-<section class="bg-slate-50 border-t border-slate-200 py-14 lg:py-16 font-sans">
+<section class="bg-ivory-deep border-t border-rule py-14 lg:py-16 font-sans">
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6" data-reveal>
-    <div class="rounded-2xl bg-white border border-slate-200 p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-sm">
+    <div class="rounded-2xl bg-ink text-ivory p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-sm">
       <div class="space-y-2 max-w-2xl">
-        <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+        <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-orange">
           <span>{eyebrow}</span>
         </div>
-        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight m-0">
-          {headingLine1} <span class="text-pink-600">{headingAccent}</span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-ivory leading-tight m-0">
+          {headingLine1} <span class="text-orange">{headingAccent}</span>
         </h2>
-        <p class="text-sm text-slate-500 leading-relaxed m-0 pt-1">{body}</p>
+        <p class="text-sm text-ivory/75 leading-relaxed m-0 pt-1">{body}</p>
       </div>
 
       <div class="shrink-0">
         <a
-          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-orange hover:bg-orange-dark text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm"
           href={buttonHref}
         >
           <span>{buttonLabel}</span>

@@ -5,45 +5,45 @@ import { servicePages } from '../../data/services';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-slate-50 text-slate-700 border-t border-slate-200 pt-14 pb-8 font-sans">
+<footer class="bg-ink text-ivory border-t border-ivory/15 pt-14 pb-8 font-sans">
   <div class="max-w-[1400px] mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
       <div class="lg:col-span-3 space-y-3">
         <a class="inline-flex flex-col leading-none group" href="/">
           <div class="text-xl sm:text-2xl font-black tracking-tight">
-            <span class="text-sky-500">SHREE</span>
-            <span class="text-pink-600">91</span>
+            <span class="text-ivory">SHREE</span>
+            <span class="text-orange">91</span>
           </div>
-          <span class="text-[11px] font-medium text-slate-500 mt-1">
+          <span class="text-[11px] font-medium text-ivory/65 mt-1">
             Jaipur&apos;s Affordable Printing &amp; Gifting
           </span>
         </a>
-        <p class="text-xs text-slate-500 max-w-xs leading-relaxed mb-0 pt-1">
+        <p class="text-xs text-ivory/75 max-w-xs leading-relaxed mb-0 pt-1">
           Commercial printing, packaging, custom stationery, graphic design and corporate gifting in Jaipur with pan-India delivery.
         </p>
       </div>
 
       <div class="lg:col-span-2 space-y-3">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 m-0">Pages</h3>
-        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-slate-600">
-          <li><a href="/" class="hover:text-sky-600 transition-colors">Home</a></li>
-          <li><a href="/work/" class="hover:text-sky-600 transition-colors">Work</a></li>
-          <li><a href="/services/" class="hover:text-sky-600 transition-colors">Services</a></li>
-          <li><a href="/gifting/" class="hover:text-sky-600 transition-colors">Gifting</a></li>
-          <li><a href="/studio/" class="hover:text-sky-600 transition-colors">Studio</a></li>
-          <li><a href="/contact/" class="hover:text-sky-600 transition-colors">Contact</a></li>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-ivory/60 m-0">Pages</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-ivory/85">
+          <li><a href="/" class="hover:text-orange transition-colors">Home</a></li>
+          <li><a href="/work/" class="hover:text-orange transition-colors">Work</a></li>
+          <li><a href="/services/" class="hover:text-orange transition-colors">Services</a></li>
+          <li><a href="/gifting/" class="hover:text-orange transition-colors">Gifting</a></li>
+          <li><a href="/studio/" class="hover:text-orange transition-colors">Studio</a></li>
+          <li><a href="/contact/" class="hover:text-orange transition-colors">Contact</a></li>
         </ul>
       </div>
 
       <div class="lg:col-span-2 space-y-3">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 m-0">Services</h3>
-        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-slate-600">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-ivory/60 m-0">Services</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-ivory/85">
           {
             servicePages.map((service) => (
               <li>
                 <a
                   href={`/services/${service.slug}/`}
-                  class="hover:text-sky-600 transition-colors"
+                  class="hover:text-spink transition-colors"
                 >
                   {service.navTitle}
                 </a>
@@ -54,26 +54,26 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <div class="lg:col-span-2 space-y-3">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 m-0">Policies</h3>
-        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-slate-600">
-          <li><a href="/policy/?tab=terms" class="hover:text-sky-600 transition-colors">Terms &amp; Conditions</a></li>
-          <li><a href="/policy/?tab=privacy" class="hover:text-sky-600 transition-colors">Privacy Policy</a></li>
-          <li><a href="/policy/?tab=refund" class="hover:text-sky-600 transition-colors">Refund &amp; Reprint</a></li>
-          <li><a href="/policy/?tab=cancellation" class="hover:text-sky-600 transition-colors">Cancellation Policy</a></li>
-          <li><a href="/policy/?tab=shipping" class="hover:text-sky-600 transition-colors">Shipping &amp; Delivery</a></li>
-          <li><a href="/policy/?tab=artwork" class="hover:text-sky-600 transition-colors">Artwork Guidelines</a></li>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-ivory/60 m-0">Policies</h3>
+        <ul class="list-none p-0 m-0 space-y-2 text-xs font-medium text-ivory/85">
+          <li><a href="/policy/?tab=terms" class="hover:text-orange transition-colors">Terms &amp; Conditions</a></li>
+          <li><a href="/policy/?tab=privacy" class="hover:text-orange transition-colors">Privacy Policy</a></li>
+          <li><a href="/policy/?tab=refund" class="hover:text-orange transition-colors">Refund &amp; Reprint</a></li>
+          <li><a href="/policy/?tab=cancellation" class="hover:text-orange transition-colors">Cancellation Policy</a></li>
+          <li><a href="/policy/?tab=shipping" class="hover:text-orange transition-colors">Shipping &amp; Delivery</a></li>
+          <li><a href="/policy/?tab=artwork" class="hover:text-orange transition-colors">Artwork Guidelines</a></li>
         </ul>
       </div>
 
       <div class="lg:col-span-3 space-y-3">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 m-0">Studio</h3>
-        <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
-          <div class="font-bold text-slate-900">{siteConfig.brandName}</div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-ivory/60 m-0">Studio</h3>
+        <div class="text-xs text-ivory/80 space-y-2 leading-relaxed">
+          <div class="font-bold text-ivory">{siteConfig.brandName}</div>
           <div>{siteConfig.location}</div>
           <div>
             <a
               href={`mailto:${siteConfig.contactEmail}`}
-              class="text-sky-600 hover:text-sky-700 font-semibold transition-colors underline underline-offset-4"
+              class="text-ivory hover:text-orange font-semibold transition-colors underline underline-offset-4"
             >
               {siteConfig.contactEmail}
             </a>
@@ -81,7 +81,7 @@ const currentYear = new Date().getFullYear();
           <div class="pt-2">
             <a
               href="/contact/"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-orange hover:bg-orange-dark text-white text-xs font-extrabold transition-colors"
             >
               Start an enquiry →
             </a>
@@ -90,21 +90,22 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="grid grid-cols-4 h-1 w-full mt-6 mb-5 rounded-full overflow-hidden" aria-hidden="true">
-      <span class="bg-sky-500" />
-      <span class="bg-pink-600" />
-      <span class="bg-amber-400" />
-      <span class="bg-emerald-500" />
+    <div class="grid grid-cols-5 h-1.5 w-full mt-6 mb-5 rounded-full overflow-hidden" aria-hidden="true">
+      <span class="bg-ivory" />
+      <span class="bg-orange" />
+      <span class="bg-eblue" />
+      <span class="bg-spink" />
+      <span class="bg-ink-surface" />
     </div>
 
-    <div class="pr-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-medium text-slate-500">
+    <div class="pr-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-medium text-ivory/60">
       <div>© <span data-current-year>{currentYear}</span> Shree Computers &amp; Printers</div>
       <div class="flex flex-wrap items-center gap-6">
-        <a href="/policy/?tab=privacy" class="hover:text-sky-600 transition-colors">Privacy</a>
-        <a href="/policy/?tab=terms" class="hover:text-sky-600 transition-colors">Terms</a>
-        <a href="/policy/" class="hover:text-sky-600 transition-colors">Legal Policies</a>
+        <a href="/policy/?tab=privacy" class="hover:text-ivory transition-colors">Privacy</a>
+        <a href="/policy/?tab=terms" class="hover:text-ivory transition-colors">Terms</a>
+        <a href="/policy/" class="hover:text-ivory transition-colors">Legal Policies</a>
         <span data-jaipur-time>Jaipur · IST</span>
-        <a href="#top" class="text-slate-700 font-semibold hover:text-sky-600 transition-colors">Back to top ↑</a>
+        <a href="#top" class="text-ivory font-semibold hover:text-orange transition-colors">Back to top ↑</a>
       </div>
     </div>
   </div>

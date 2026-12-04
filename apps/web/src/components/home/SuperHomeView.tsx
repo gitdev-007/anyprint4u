@@ -70,9 +70,9 @@ function ExpressBuyCard({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 hover:border-sky-300 hover:shadow-lg transition-all p-4 flex flex-col justify-between">
+    <div className="bg-white rounded-2xl border border-rule hover:border-orange hover:shadow-lg transition-all p-4 flex flex-col justify-between">
       <div className="space-y-3">
-        <div className="relative rounded-xl overflow-hidden bg-slate-100 aspect-[4/3]">
+        <div className="relative rounded-xl overflow-hidden bg-ivory aspect-[4/3]">
           <img
             src={product.image}
             alt={product.title}
@@ -84,10 +84,10 @@ function ExpressBuyCard({
               aria-label={`Quantity for ${product.title}`}
               value={qty}
               onChange={(e) => setQty(Number(e.target.value))}
-              className="px-2.5 py-1 rounded-full bg-sky-600 text-white text-[11px] font-bold shadow cursor-pointer focus:outline-none"
+              className="px-2.5 py-1 rounded-full bg-ink text-ivory text-[11px] font-bold shadow cursor-pointer focus:outline-none"
             >
               {product.quantities.map((q) => (
-                <option key={q} value={q} className="text-slate-900 bg-white">
+                <option key={q} value={q} className="text-ink bg-white">
                   Qty: {q}
                 </option>
               ))}
@@ -96,10 +96,10 @@ function ExpressBuyCard({
         </div>
 
         <div>
-          <h3 className="text-sm font-extrabold text-slate-900 leading-snug line-clamp-1">
+          <h3 className="text-sm font-extrabold text-ink leading-snug line-clamp-1">
             {product.title}
           </h3>
-          <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-muted mt-1 line-clamp-2 leading-relaxed">
             {product.tagline}
           </p>
         </div>
@@ -107,7 +107,7 @@ function ExpressBuyCard({
         <div className="space-y-2 pt-1">
           {product.options.map((opt) => (
             <div key={opt.label}>
-              <label className="block text-[9px] font-extrabold uppercase tracking-wider text-slate-400 mb-0.5">
+              <label className="block text-[9px] font-extrabold uppercase tracking-wider text-muted mb-0.5">
                 {opt.label}
               </label>
               <select
@@ -115,7 +115,7 @@ function ExpressBuyCard({
                 onChange={(e) =>
                   setSelectedOptions((prev) => ({ ...prev, [opt.label]: e.target.value }))
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-rule bg-ivory/70 text-xs font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-orange"
               >
                 {opt.choices.map((c) => (
                   <option key={c} value={c}>
@@ -128,17 +128,17 @@ function ExpressBuyCard({
         </div>
       </div>
 
-      <div className="pt-4 mt-4 border-t border-slate-100 space-y-2.5">
+      <div className="pt-4 mt-4 border-t border-rule space-y-2.5">
         <div className="flex items-center justify-between text-xs">
           {deliveryLoc ? (
-            <span className="font-extrabold text-slate-900">
+            <span className="font-extrabold text-ink">
               ₹{estimatedPrice.toLocaleString('en-IN')}{' '}
-              <span className="text-[10px] font-semibold text-emerald-600">
+              <span className="text-[10px] font-semibold text-emerald-700">
                 · {deliveryLoc.etaDays || '2–3 days'}
               </span>
             </span>
           ) : (
-            <span className="font-bold text-pink-600">Unavailable (Select pincode)</span>
+            <span className="font-bold text-orange">Unavailable (Select pincode)</span>
           )}
         </div>
 
@@ -148,7 +148,7 @@ function ExpressBuyCard({
           className={`w-full py-2.5 px-4 rounded-full text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors ${
             addedToast
               ? 'bg-emerald-600 text-white'
-              : 'bg-sky-600 hover:bg-sky-700 text-white'
+              : 'bg-ink hover:bg-orange text-ivory'
           }`}
         >
           <span>{addedToast ? 'ADDED TO CART ✓' : 'BUY NOW'}</span>
@@ -157,7 +157,7 @@ function ExpressBuyCard({
 
         <a
           href={product.href}
-          className="block text-center text-[11px] font-semibold text-slate-500 hover:text-sky-600"
+          className="block text-center text-[11px] font-semibold text-muted hover:text-orange"
         >
           Customize More
         </a>
@@ -183,23 +183,23 @@ export default function SuperHomeView() {
     : SHOP_BY_CATEGORY_ITEMS.slice(0, 10);
 
   return (
-    <div className="bg-white text-slate-900 font-sans">
+    <div className="bg-ivory text-ink font-sans">
       {/* 1. Loyalty Promo Strip (SHREE COINS) */}
-      <section className="bg-sky-50 border-b border-sky-100 text-slate-900">
+      <section className="bg-ink text-ivory border-b border-ivory/10">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-black text-[11px] tracking-wide">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange text-white font-black text-[11px] tracking-wide">
               <Coins className="w-3.5 h-3.5" />
               SHREE COINS
             </span>
-            <span className="font-bold text-slate-900">Earn Super Coins on Every Order!</span>
-            <span className="hidden md:inline text-slate-500 text-xs">
+            <span className="font-bold text-ivory">Earn Super Coins on Every Order!</span>
+            <span className="hidden md:inline text-ivory/70 text-xs">
               Get 50 bonus coins on signup · Earn on PDF uploads &amp; redeem at checkout.
             </span>
           </div>
           <a
             href="/signup/"
-            className="text-pink-600 hover:text-pink-700 font-extrabold text-xs underline underline-offset-4"
+            className="text-orange hover:text-spink font-extrabold text-xs underline underline-offset-4"
           >
             Claim 50 Free Coins →
           </a>
@@ -247,7 +247,7 @@ export default function SuperHomeView() {
               type="button"
               onClick={() => setBannerOffset((p) => Math.max(0, p - 1))}
               disabled={bannerOffset === 0}
-              className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+              className="w-8 h-8 rounded-full border border-rule bg-white flex items-center justify-center text-ink hover:border-orange disabled:opacity-40"
               aria-label="Previous banners"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -259,7 +259,7 @@ export default function SuperHomeView() {
                   type="button"
                   onClick={() => setBannerOffset(idx)}
                   className={`h-2 rounded-full transition-all ${
-                    bannerOffset === idx ? 'w-6 bg-sky-600' : 'w-2 bg-slate-300'
+                    bannerOffset === idx ? 'w-6 bg-orange' : 'w-2 bg-rule'
                   }`}
                   aria-label={`Banner slide ${idx + 1}`}
                 />
@@ -269,7 +269,7 @@ export default function SuperHomeView() {
               type="button"
               onClick={() => setBannerOffset((p) => Math.min(1, p + 1))}
               disabled={bannerOffset === 1}
-              className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-40"
+              className="w-8 h-8 rounded-full border border-rule bg-white flex items-center justify-center text-ink hover:border-orange disabled:opacity-40"
               aria-label="Next banners"
             >
               <ChevronRight className="w-4 h-4" />
@@ -279,20 +279,20 @@ export default function SuperHomeView() {
       </section>
 
       {/* 3. Shop By Category */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 border-t border-slate-100">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 border-t border-rule">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-2xl sm:text-[30px] font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-[30px] font-extrabold tracking-tight text-ink">
               Shop By Category
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            <p className="text-xs sm:text-sm text-muted mt-1">
               Explore our complete range of printing, packaging &amp; custom gifting.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setShowAllCategories((p) => !p)}
-            className="px-4 py-2 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-extrabold transition-colors"
+            className="px-4 py-2 rounded-full bg-ink hover:bg-orange text-ivory text-xs font-extrabold transition-colors"
           >
             {showAllCategories ? 'Show less ↑' : 'View all ↓'}
           </button>
@@ -303,9 +303,9 @@ export default function SuperHomeView() {
             <a
               key={cat.id}
               href={cat.href}
-              className="group flex flex-col items-center text-center gap-2.5 p-3 rounded-2xl hover:bg-slate-50 transition-colors"
+              className="group flex flex-col items-center text-center gap-2.5 p-3 rounded-2xl hover:bg-white transition-colors"
             >
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-slate-200 group-hover:border-sky-500 shadow-sm transition-all">
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-rule group-hover:border-orange shadow-sm transition-all">
                 <img
                   src={cat.image}
                   alt={cat.title}
@@ -313,12 +313,12 @@ export default function SuperHomeView() {
                   loading="lazy"
                 />
                 {cat.isNewArrival && (
-                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-pink-600 text-white text-[8px] font-black uppercase tracking-wider whitespace-nowrap shadow">
+                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-orange text-white text-[8px] font-black uppercase tracking-wider whitespace-nowrap shadow">
                     NEW ARRIVALS
                   </span>
                 )}
               </div>
-              <span className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-700">
+              <span className="text-xs sm:text-sm font-bold text-ink group-hover:text-orange">
                 {cat.title}
               </span>
             </a>
@@ -327,24 +327,24 @@ export default function SuperHomeView() {
       </section>
 
       {/* 4. Express Buy (INSTANT QUICK ORDER) */}
-      <section className="bg-slate-50/80 border-t border-b border-slate-200/80 py-12">
+      <section className="bg-ivory-deep/70 border-t border-b border-rule py-12">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-sky-600 mb-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-orange mb-1">
                 <Zap className="w-3.5 h-3.5" />
                 <span>INSTANT QUICK ORDER</span>
               </div>
-              <h2 className="text-2xl sm:text-[30px] font-extrabold tracking-tight text-slate-900">
-                Express <span className="text-pink-600">Buy</span>
+              <h2 className="text-2xl sm:text-[30px] font-extrabold tracking-tight text-ink">
+                Express <span className="text-orange">Buy</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              <p className="text-xs sm:text-sm text-muted mt-1">
                 Configure quantity &amp; specs inline and checkout in seconds.
               </p>
             </div>
 
             {!deliveryLoc && (
-              <div className="text-xs font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-xl">
+              <div className="text-xs font-semibold text-ink bg-white border border-rule px-3.5 py-2 rounded-xl">
                 Tip: Select your delivery pincode in the top bar to see live dispatch ETAs &amp; pricing.
               </div>
             )}
@@ -364,9 +364,9 @@ export default function SuperHomeView() {
           {TRUST_MARQUEE_ITEMS.map((item) => (
             <div
               key={item.title}
-              className="p-5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3.5 shadow-sm"
+              className="p-5 rounded-2xl border border-rule bg-white flex items-start gap-3.5 shadow-sm"
             >
-              <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-orange/10 text-orange flex items-center justify-center shrink-0">
                 {item.title.includes('Delivery') ? (
                   <Truck className="w-5 h-5" />
                 ) : item.title.includes('Quality') ? (
@@ -376,8 +376,8 @@ export default function SuperHomeView() {
                 )}
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-slate-900">{item.title}</h3>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">{item.desc}</p>
+                <h3 className="text-sm font-extrabold text-ink">{item.title}</h3>
+                <p className="text-xs text-muted mt-1 leading-relaxed">{item.desc}</p>
               </div>
             </div>
           ))}

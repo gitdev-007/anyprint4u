@@ -1,4 +1,4 @@
----
+﻿---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import ServiceGrid from '../../components/services/ServiceGrid.astro';
@@ -14,12 +14,12 @@ import { siteConfig } from '../../data/site';
   headerTheme="light"
   description="Visiting cards, flyers, brochures, packaging, business stationery, posters, banners and corporate gifting in Jaipur."
 >
-  <section class="page-hero bg-white border-b border-slate-200 font-sans">
+  <section class="page-hero bg-white border-b border-rule font-sans">
     <div class="container-shell">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
       <div class="page-hero-grid">
         <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange">
             Print, Packaging &amp; Gifting
           </div>
           <h1>
@@ -38,14 +38,14 @@ import { siteConfig } from '../../data/site';
   <section class="py-14 lg:py-20 container-shell font-sans">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
       <div>
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 mb-1">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange mb-1">
           ALL SERVICE SPECIFICATIONS
         </div>
-        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 m-0">
-          Every sheet &amp; box, <span class="text-pink-600">tailored to spec.</span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-ink m-0">
+          Every sheet &amp; box, <span class="text-orange">tailored to spec.</span>
         </h2>
       </div>
-      <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+      <span class="text-xs font-bold uppercase tracking-wider text-muted">
         0{servicePages.length} Services
       </span>
     </div>

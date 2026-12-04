@@ -31,7 +31,7 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
     />
     <div class="page-hero-grid">
       <div>
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-orange">
           {group.num} · Corporate Gifting · {group.title}
         </div>
         <h1>
@@ -44,7 +44,7 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
         <div class="flex flex-wrap gap-3">
           <a
             href="/services/corporate-gifting/"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-sky-300 text-slate-700 text-xs font-bold transition-colors"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-rule hover:border-orange text-ink/80 text-xs font-bold transition-colors"
           >
             ← All Gifting Categories
           </a>
@@ -54,12 +54,12 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
   </section>
 
   <section class="pb-16 lg:pb-24 container-shell font-sans">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-slate-200">
-      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-600" aria-hidden="true" />
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-rule">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-orange" aria-hidden="true" />
         <span>{group.title} — All Models &amp; Branding Options</span>
       </div>
-      <span class="text-xs font-semibold text-slate-500">
+      <span class="text-xs font-semibold text-muted">
         0{group.items.length} Product{group.items.length > 1 ? 's' : ''} · Click any item to configure
       </span>
     </div>
@@ -69,17 +69,17 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
         group.items.map((item, idx) => (
           <a
             href={`/services/corporate-gifting/${group.key}/${item.id}/`}
-            class="group bg-white rounded-2xl border border-slate-200 hover:border-sky-300 hover:shadow-lg transition-all p-5 flex flex-col justify-between"
+            class="group bg-white rounded-2xl border border-rule hover:border-orange hover:shadow-lg transition-all p-5 flex flex-col justify-between"
             data-reveal
             style={`--reveal-delay:${(idx % 3) * 60}ms`}
           >
             <div class="space-y-4">
               <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
-                <span class="text-slate-700">{item.weightBadge}</span>
-                <span class="text-pink-600">{item.materialTag}</span>
+                <span class="text-ink/80">{item.weightBadge}</span>
+                <span class="text-orange">{item.materialTag}</span>
               </div>
 
-              <div class="rounded-xl overflow-hidden bg-slate-100 aspect-[4/3]">
+              <div class="rounded-xl overflow-hidden bg-ivory-deep aspect-[4/3]">
                 <img
                   src={item.image}
                   alt={item.alt}
@@ -91,18 +91,18 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
               </div>
 
               <div>
-                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted mb-1.5">
                   <span class="inline-block w-2.5 h-2.5 rounded-full" style={`background:${item.accentColor}`} aria-hidden="true" />
                   <span>{group.title} · {item.trimSize}</span>
                 </div>
-                <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mb-2.5 group-hover:text-sky-700 transition-colors">
+                <h2 class="text-lg font-extrabold tracking-tight text-ink mb-2.5 group-hover:text-orange-dark transition-colors">
                   {item.title}
                 </h2>
-                <ul class="space-y-1 text-xs text-slate-600 leading-relaxed pl-0 list-none mb-3">
+                <ul class="space-y-1 text-xs text-muted leading-relaxed pl-0 list-none mb-3">
                   {
                     item.features.map((feat) => (
                       <li class="flex items-start gap-2">
-                        <span class="text-sky-600 font-bold mt-0.5" aria-hidden="true">✓</span>
+                        <span class="text-orange font-bold mt-0.5" aria-hidden="true">✓</span>
                         <span>{feat}</span>
                       </li>
                     ))
@@ -111,9 +111,9 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
               </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-              <span class="text-slate-400">{item.variants.length} Finishes</span>
-              <span class="text-sky-600 group-hover:translate-x-0.5 transition-transform">
+            <div class="pt-3 border-t border-ivory-deep flex items-center justify-between text-xs font-bold">
+              <span class="text-muted">{item.variants.length} Finishes</span>
+              <span class="text-orange group-hover:translate-x-0.5 transition-transform">
                 Configure &amp; Specs →
               </span>
             </div>
@@ -122,8 +122,8 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
       }
     </div>
 
-    <div class="mt-14 pt-8 border-t border-slate-200">
-      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-4">
+    <div class="mt-14 pt-8 border-t border-rule">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-muted mb-4">
         Explore Other Corporate Gifting Categories
       </div>
       <div class="flex flex-wrap gap-2.5">
@@ -131,7 +131,7 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
           otherGroups.map((other) => (
             <a
               href={`/services/corporate-gifting/${other.key}/`}
-              class="px-4 py-2 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:border-sky-400 hover:text-sky-700 transition-colors"
+              class="px-4 py-2 rounded-full border border-rule bg-white text-xs font-bold text-ink/80 hover:border-orange hover:text-orange-dark transition-colors"
             >
               {other.title} →
             </a>
