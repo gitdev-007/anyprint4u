@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
 import type { SwatchServiceItem } from '../../data/site';
 
@@ -142,7 +142,7 @@ export default function ServiceSwatches({ items }: { items: SwatchServiceItem[] 
                         <div className="flex gap-1.5">
                           <span className="w-3 h-1.5 rounded-full bg-white/80" />
                           <span className="w-3 h-1.5 rounded-full bg-orange" />
-                          <span className="w-3 h-1.5 rounded-full bg-pink-500" />
+                          <span className="w-3 h-1.5 rounded-full bg-spink" />
                         </div>
                         <span className="text-[11px] font-extrabold tracking-wider uppercase opacity-90">
                           {item.number}

@@ -181,16 +181,16 @@ export default function SuperHeader() {
           </div>
 
           {searchFocused && searchResults.length > 0 && (
-            <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50">
+            <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl shadow-xl border border-rule py-2 z-50">
               {searchResults.map((item, idx) => (
                 <a
                   key={`${item.href}-${idx}`}
                   href={item.href}
-                  className="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 transition-colors"
+                  className="flex items-center justify-between px-4 py-2.5 hover:bg-ivory/70 transition-colors"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-slate-900">{item.title}</div>
-                    <div className="text-xs text-slate-500">{item.subtitle}</div>
+                    <div className="text-sm font-semibold text-ink">{item.title}</div>
+                    <div className="text-xs text-muted">{item.subtitle}</div>
                   </div>
                   {item.price !== undefined && (
                     <span className="text-xs font-bold text-orange-600">
@@ -256,7 +256,7 @@ export default function SuperHeader() {
 
       {/* Tier 2: Horizontal Category Navigation Bar */}
       <div
-        className="border-t border-slate-100 bg-white relative"
+        className="border-t border-rule/60 bg-white relative"
         onMouseLeave={closeMegaDelayed}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
@@ -266,18 +266,18 @@ export default function SuperHeader() {
               type="button"
               onMouseEnter={openMega}
               onClick={() => setMegaOpen((p) => !p)}
-              className="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl hover:bg-slate-100 shrink-0 transition-colors group"
+              className="flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl hover:bg-ivory-deep shrink-0 transition-colors group"
             >
-              <span className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+              <span className="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center">
                 <Grid className="w-4 h-4" />
               </span>
-              <span className="text-[11px] font-bold text-slate-900 whitespace-nowrap flex items-center gap-0.5">
+              <span className="text-[11px] font-bold text-ink whitespace-nowrap flex items-center gap-0.5">
                 Categories
-                <ChevronDown className="w-3 h-3 text-slate-500" />
+                <ChevronDown className="w-3 h-3 text-muted" />
               </span>
             </button>
 
-            <div className="h-8 w-px bg-slate-200 mx-1 shrink-0" />
+            <div className="h-8 w-px bg-rule mx-1 shrink-0" />
 
             {SUPER_CATEGORIES.map((cat) => (
               <a
@@ -329,12 +329,12 @@ export default function SuperHeader() {
           <div
             onMouseEnter={openMega}
             onMouseLeave={closeMegaDelayed}
-            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-t border-b border-slate-200 shadow-2xl z-50"
+            className="hidden lg:block absolute left-0 right-0 top-full bg-white border-t border-b border-rule shadow-2xl z-50"
           >
             <div className="max-w-[1400px] mx-auto grid grid-cols-12">
               {/* Left Sidebar: ALL CATEGORIES */}
-              <div className="col-span-3 bg-slate-50 border-r border-slate-200 p-4 space-y-1 max-h-[440px] overflow-y-auto">
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3 pb-2">
+              <div className="col-span-3 bg-ivory border-r border-rule p-4 space-y-1 max-h-[440px] overflow-y-auto">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-muted px-3 pb-2">
                   ALL CATEGORIES
                 </div>
                 {SUPER_CATEGORIES.map((cat) => {
@@ -346,15 +346,15 @@ export default function SuperHeader() {
                       onMouseEnter={() => setActiveCatId(cat.id)}
                       className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-colors ${
                         isActive
-                          ? 'bg-white text-sky-700 font-bold shadow-sm border border-slate-200/80'
-                          : 'text-slate-700 hover:bg-white/70 font-medium'
+                          ? 'bg-white text-orange font-bold shadow-sm border border-rule'
+                          : 'text-ink/80 hover:bg-white/70 font-medium'
                       }`}
                     >
                       <span className="flex items-center gap-2.5 truncate">
                         <CategoryIcon name={cat.iconName} className="w-4 h-4 shrink-0" />
                         <span className="truncate">{cat.label}</span>
                       </span>
-                      <span className="text-[10px] text-slate-400 shrink-0 ml-2">
+                      <span className="text-[10px] text-muted shrink-0 ml-2">
                         {cat.collectionsCount} collections
                       </span>
                     </a>
@@ -365,12 +365,12 @@ export default function SuperHeader() {
               {/* Center: Collections & Products */}
               <div className="col-span-6 p-6 max-h-[440px] overflow-y-auto">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-base font-extrabold text-slate-900">
+                  <h3 className="text-base font-extrabold text-ink">
                     {activeCategory.label}
                   </h3>
                   <a
                     href={activeCategory.href}
-                    className="text-xs font-bold text-sky-600 hover:underline"
+                    className="text-xs font-bold text-orange hover:underline"
                   >
                     Explore all →
                   </a>
@@ -381,18 +381,18 @@ export default function SuperHeader() {
                     <div key={col.id} className="space-y-2.5">
                       <a
                         href={col.href}
-                        className="flex items-center gap-2.5 pb-2 border-b border-slate-100 group"
+                        className="flex items-center gap-2.5 pb-2 border-b border-rule/60 group"
                       >
                         <img
                           src={col.headerImage}
                           alt={col.title}
-                          className="w-9 h-9 rounded-lg object-cover border border-slate-200"
+                          className="w-9 h-9 rounded-lg object-cover border border-rule"
                         />
                         <div>
-                          <div className="text-xs font-extrabold text-slate-900 group-hover:text-sky-600">
+                          <div className="text-xs font-extrabold text-ink group-hover:text-orange">
                             {col.title}
                           </div>
-                          <div className="text-[10px] text-slate-400">{col.itemCount} items</div>
+                          <div className="text-[10px] text-muted">{col.itemCount} items</div>
                         </div>
                       </a>
 
@@ -401,15 +401,15 @@ export default function SuperHeader() {
                           <a
                             key={item.id}
                             href={item.href}
-                            className="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-slate-50 transition-colors"
+                            className="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-ivory/70 transition-colors"
                           >
                             <img
                               src={item.image}
                               alt={item.title}
-                              className="w-8 h-8 rounded object-cover border border-slate-100 shrink-0"
+                              className="w-8 h-8 rounded object-cover border border-rule/60 shrink-0"
                             />
                             <div className="min-w-0 flex-1">
-                              <div className="text-xs font-semibold text-slate-800 truncate">
+                              <div className="text-xs font-semibold text-ink truncate">
                                 {item.title}
                               </div>
                               <div className="flex items-center gap-2">
@@ -432,26 +432,26 @@ export default function SuperHeader() {
               </div>
 
               {/* Right: Promotional Card */}
-              <div className="col-span-3 p-5 border-l border-slate-100 flex flex-col justify-between bg-gradient-to-b from-slate-50 to-white">
-                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+              <div className="col-span-3 p-5 border-l border-rule/60 flex flex-col justify-between bg-gradient-to-b from-ivory to-white">
+                <div className="rounded-2xl overflow-hidden border border-rule bg-white shadow-sm">
                   <img
                     src={activeCategory.promoCard.image}
                     alt={activeCategory.promoCard.title}
                     className="w-full h-40 object-cover"
                   />
                   <div className="p-4 space-y-2">
-                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-pink-100 text-pink-700">
+                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-orange/15 text-orange">
                       {activeCategory.promoCard.badge}
                     </span>
-                    <div className="text-sm font-extrabold text-slate-900">
+                    <div className="text-sm font-extrabold text-ink">
                       {activeCategory.promoCard.title}
                     </div>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-muted leading-relaxed">
                       {activeCategory.promoCard.subtitle}
                     </p>
                     <a
                       href={activeCategory.promoCard.href}
-                      className="inline-flex items-center gap-1 mt-2 px-4 py-1.5 rounded-full bg-slate-900 hover:bg-sky-600 text-white text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1 mt-2 px-4 py-1.5 rounded-full bg-ink hover:bg-orange text-white text-xs font-bold transition-colors"
                     >
                       order now →
                     </a>
@@ -461,20 +461,20 @@ export default function SuperHeader() {
             </div>
 
             {/* Bottom Mega-Menu Trust Bar */}
-            <div className="bg-slate-50 border-t border-slate-200">
+            <div className="bg-ivory border-t border-rule">
               <div className="max-w-[1400px] mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
-                <div className="flex flex-wrap items-center gap-6 text-slate-600 font-semibold">
+                <div className="flex flex-wrap items-center gap-6 text-muted font-semibold">
                   <span>✓ Free delivery ₹499+</span>
                   <span>✓ 2–3 day pan-India delivery</span>
                   <span>✓ 100% Quality Assurance</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <a href="/contact/" className="text-slate-600 hover:text-sky-600 font-semibold">
+                  <a href="/contact/" className="text-muted hover:text-orange font-semibold">
                     Need help choosing? <span className="underline">Talk to an expert</span>
                   </a>
                   <a
                     href="/services/"
-                    className="px-4 py-1.5 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 transition-colors"
+                    className="px-4 py-1.5 rounded-full bg-ink text-white font-bold hover:bg-orange transition-colors"
                   >
                     View all products ↗
                   </a>

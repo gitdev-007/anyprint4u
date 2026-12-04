@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { VisitingCardSpecItem } from '../../data/services';
 import { getAccessToken, getAuthState, loginWithRedirect } from '../../lib/auth';
@@ -412,7 +412,7 @@ export default function VisitingCardDetailConfigurator({
                       onClick={() => setGalleryIdx(tIdx)}
                       aria-label={`View gallery image ${tIdx + 1}`}
                       className={`w-full aspect-square bg-ivory border p-0.5 overflow-hidden transition-all ${isActiveThumb
-                        ? 'border-blue ring-2 ring-blue/40'
+                        ? 'border-orange ring-2 ring-orange/40'
                         : 'border-rule hover:border-ink/50'
                         }`}
                     >
@@ -1254,7 +1254,7 @@ export default function VisitingCardDetailConfigurator({
                         type="button"
                         onClick={() => setGalleryIdx(tIdx)}
                         className={`aspect-[4/3] border p-1 bg-ivory overflow-hidden transition-all ${isActiveThumb
-                          ? 'border-blue ring-2 ring-blue/40'
+                          ? 'border-orange ring-2 ring-orange/40'
                           : 'border-rule hover:border-ink/50'
                           }`}
                       >

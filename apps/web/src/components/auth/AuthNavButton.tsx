@@ -31,7 +31,7 @@ export default function AuthNavButton() {
     return (
       <a
         href="/login/"
-        className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:border-blue-600 hover:text-blue-600 transition-colors whitespace-nowrap"
+        className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-rule text-ink/80 hover:border-orange hover:text-orange transition-colors whitespace-nowrap"
       >
         Login
       </a>
@@ -49,12 +49,12 @@ export default function AuthNavButton() {
     return (
       <a
         href="/account/"
-        className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-blue-600 transition-colors whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-ink text-white hover:bg-orange transition-colors whitespace-nowrap"
         title={localUser?.email || user?.email || 'My Account'}
       >
         <span>{label}</span>
         {coins > 0 && (
-          <span className="px-1.5 py-0.5 rounded bg-yellow-400 text-slate-950 text-[10px] font-black">
+          <span className="px-1.5 py-0.5 rounded bg-orange text-white text-[10px] font-black">
             {coins}★
           </span>
         )}
@@ -65,7 +65,7 @@ export default function AuthNavButton() {
   return (
     <a
       href="/login/"
-      className="text-xs font-semibold px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-600 transition-colors whitespace-nowrap"
+      className="text-xs font-semibold px-3.5 py-1.5 rounded-lg border border-rule text-ink hover:border-orange hover:text-orange transition-colors whitespace-nowrap"
     >
       Login
     </a>

@@ -190,7 +190,7 @@ export default function DeliveryLocationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 font-sans"
+      className="fixed inset-0 z-50 bg-ink/50 flex items-center justify-center p-4 font-sans"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -203,13 +203,13 @@ export default function DeliveryLocationModal({
       >
         {/* Header Row */}
         <div className="flex items-center justify-between gap-4">
-          <h3 id="delivery-modal-title" className="text-lg font-extrabold text-slate-900 m-0">
+          <h3 id="delivery-modal-title" className="text-lg font-extrabold text-ink m-0">
             Select Delivery Location
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink/80 hover:bg-ivory-deep transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -229,7 +229,7 @@ export default function DeliveryLocationModal({
         <form onSubmit={handleSubmitPincode} className="space-y-2">
           <label
             htmlFor="delivery-pincode-input"
-            className="block text-xs font-semibold text-slate-500"
+            className="block text-xs font-semibold text-muted"
           >
             Enter Pincode
           </label>

@@ -225,7 +225,7 @@ export default function SuperHomeView() {
                   </h2>
                   <p className="text-xs text-white/85 leading-relaxed">{banner.subtitle}</p>
                   <div className="pt-1 flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-extrabold">
+                    <span className="px-3 py-1 rounded-full bg-white text-ink text-xs font-extrabold">
                       {banner.priceTag}
                     </span>
                     <span className="text-xs font-bold group-hover:translate-x-1 transition-transform">

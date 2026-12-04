@@ -196,15 +196,15 @@ export default function SignupView() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-ivory flex flex-col font-sans">
       {/* Minimal Centered Logo Header */}
-      <header className="w-full bg-white border-b border-slate-200 py-4 px-6 flex justify-center">
+      <header className="w-full bg-white border-b border-rule py-4 px-6 flex justify-center">
         <a href="/" className="flex flex-col items-center">
           <div className="text-2xl font-black tracking-tight leading-none">
-            <span className="text-sky-500">SHREE</span>
-            <span className="text-pink-600">91</span>
+            <span className="text-ink">SHREE</span>
+            <span className="text-orange">91</span>
           </div>
-          <span className="text-[11px] font-medium text-slate-500 mt-1">
+          <span className="text-[11px] font-medium text-muted mt-1">
             Jaipur&apos;s Affordable Printing &amp; Gifting Solution
           </span>
         </a>
@@ -213,8 +213,8 @@ export default function SignupView() {
       <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
         {step === 1 ? (
           /* STEP 1: Role Selection Card (matching Super91) */
-          <div className="w-full max-w-5xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-5 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div className="w-full max-w-5xl bg-white rounded-3xl shadow-xl border border-rule overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-5 bg-ink text-ivory p-8 sm:p-10 flex flex-col justify-between">
               <div className="space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
                   <ShieldCheck className="w-4 h-4 text-emerald-300" />
@@ -223,12 +223,12 @@ export default function SignupView() {
                 <h1 className="text-3xl font-extrabold tracking-tight leading-tight">
                   Join Our Print Community
                 </h1>
-                <p className="text-sm text-blue-100 leading-relaxed">
+                <p className="text-sm text-ivory/80 leading-relaxed">
                   Choose the account segment that best fits how you order — unlock tailored pricing,
                   GST invoicing, and 50 welcome Super Coins.
                 </p>
               </div>
-              <div className="pt-8 mt-8 border-t border-white/15 text-xs text-blue-100">
+              <div className="pt-8 mt-8 border-t border-white/15 text-xs text-ivory/80">
                 Already have an account?{' '}
                 <a href="/login/" className="text-white font-bold underline underline-offset-4">
                   Sign in here →
@@ -238,10 +238,10 @@ export default function SignupView() {
 
             <div className="lg:col-span-7 p-8 sm:p-10 space-y-5">
               <div>
-                <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+                <h2 className="text-2xl font-extrabold text-ink tracking-tight">
                   Select Your Account Type
                 </h2>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-sm text-muted mt-1">
                   Pick one option below to continue to registration.
                 </p>
               </div>
@@ -254,25 +254,25 @@ export default function SignupView() {
                       key={item.id}
                       type="button"
                       onClick={() => selectSegment(item.id)}
-                      className="w-full text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50/40 transition-all flex items-center justify-between gap-4 group"
+                      className="w-full text-left p-5 rounded-2xl border-2 border-rule hover:border-orange hover:bg-ivory transition-all flex items-center justify-between gap-4 group"
                     >
                       <div className="flex items-start gap-4">
-                        <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                        <div className="w-11 h-11 rounded-xl bg-orange/10 text-orange group-hover:bg-orange group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-extrabold text-slate-900 text-sm tracking-wide">
+                            <span className="font-extrabold text-ink text-sm tracking-wide">
                               {item.title}
                             </span>
-                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-ivory-deep text-muted">
                               {item.badge}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-500 mt-1">{item.subtitle}</p>
+                          <p className="text-xs text-muted mt-1">{item.subtitle}</p>
                         </div>
                       </div>
-                      <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-blue-600 shrink-0" />
+                      <ArrowRight className="w-5 h-5 text-muted group-hover:text-orange shrink-0" />
                     </button>
                   );
                 })}
@@ -281,9 +281,9 @@ export default function SignupView() {
           </div>
         ) : (
           /* STEP 2: Full Registration Form (matching Super91) */
-          <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+          <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl border border-rule overflow-hidden">
             {/* Top Progress Header */}
-            <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-700 text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-ink text-ivory px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -294,7 +294,7 @@ export default function SignupView() {
                   <span>Back</span>
                 </button>
                 <div>
-                  <div className="text-xs text-blue-100 font-semibold uppercase tracking-wider">
+                  <div className="text-xs text-ivory/80 font-semibold uppercase tracking-wider">
                     {segment.replace('_', ' ')} REGISTRATION
                   </div>
                   <h1 className="text-lg sm:text-xl font-extrabold">Complete Your Profile</h1>
@@ -304,7 +304,7 @@ export default function SignupView() {
               <div className="flex items-center gap-3">
                 <div className="text-right">
                   <div className="text-xs font-extrabold">{completion.percent}%</div>
-                  <div className="text-[10px] text-blue-100 uppercase tracking-wider">
+                  <div className="text-[10px] text-ivory/80 uppercase tracking-wider">
                     {completion.done} / {completion.total} REQUIRED
                   </div>
                 </div>
@@ -327,7 +327,7 @@ export default function SignupView() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* 1. Full Name */}
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -335,24 +335,24 @@ export default function SignupView() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Enter your full name"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                     required
                   />
                 </div>
 
                 {/* 2. Email Address */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                     Email Address *
                   </label>
                   <div className="relative flex items-center">
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3" />
+                    <Mail className="w-4 h-4 text-muted absolute left-3" />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                       required
                     />
                   </div>
@@ -360,7 +360,7 @@ export default function SignupView() {
 
                 {/* 3. WhatsApp Number */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                     WhatsApp Number *
                   </label>
                   <div className="relative flex items-center">
@@ -373,7 +373,7 @@ export default function SignupView() {
                         setWhatsappNumber(e.target.value.replace(/\D/g, '').slice(0, 10))
                       }
                       placeholder="10-digit WhatsApp number"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                       required
                     />
                   </div>
@@ -381,7 +381,7 @@ export default function SignupView() {
 
                 {/* 4. Alternate Mobile Number */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                     Alternate Mobile Number
                   </label>
                   <input
@@ -390,33 +390,33 @@ export default function SignupView() {
                     value={alternatePhone}
                     onChange={(e) => setAlternatePhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                     placeholder="Optional 10-digit number"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                   />
                 </div>
 
                 {/* 5. GST Invoice Radio */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-2">
                     Do you need a GST invoice?
                   </label>
                   <div className="flex items-center gap-6 pt-1">
-                    <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+                    <label className="inline-flex items-center gap-2 text-sm font-medium text-ink/80 cursor-pointer">
                       <input
                         type="radio"
                         name="gstInvoice"
                         checked={needsGstInvoice === true}
                         onChange={() => setNeedsGstInvoice(true)}
-                        className="text-blue-600 focus:ring-blue-500"
+                        className="text-orange focus:ring-orange/25"
                       />
                       <span>Yes</span>
                     </label>
-                    <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+                    <label className="inline-flex items-center gap-2 text-sm font-medium text-ink/80 cursor-pointer">
                       <input
                         type="radio"
                         name="gstInvoice"
                         checked={needsGstInvoice === false}
                         onChange={() => setNeedsGstInvoice(false)}
-                        className="text-blue-600 focus:ring-blue-500"
+                        className="text-orange focus:ring-orange/25"
                       />
                       <span>No</span>
                     </label>
@@ -426,7 +426,7 @@ export default function SignupView() {
                 {needsGstInvoice && (
                   <>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                         Company / Billing Name
                       </label>
                       <input
@@ -434,11 +434,11 @@ export default function SignupView() {
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                         placeholder="Registered business name"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                         GSTIN Number
                       </label>
                       <input
@@ -447,21 +447,21 @@ export default function SignupView() {
                         value={gstin}
                         onChange={(e) => setGstin(e.target.value.toUpperCase())}
                         placeholder="e.g. 08AAAAA0000A1Z5"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-orange/25"
                       />
                     </div>
                   </>
                 )}
 
                 {/* 6. Delivery Address */}
-                <div className="md:col-span-2 pt-2 border-t border-slate-100">
-                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-3">
-                    <MapPin className="w-4 h-4 text-blue-600" />
+                <div className="md:col-span-2 pt-2 border-t border-rule/60">
+                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-ink mb-3">
+                    <MapPin className="w-4 h-4 text-orange" />
                     <span>Delivery Address *</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="sm:col-span-3">
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                      <label className="block text-xs font-bold text-ink/80 mb-1">
                         Address Line *
                       </label>
                       <input
@@ -469,13 +469,13 @@ export default function SignupView() {
                         value={addressLine}
                         onChange={(e) => setAddressLine(e.target.value)}
                         placeholder="House/Shop no, Street, Area, Landmark"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        Pincode * {pincodeLoading && <span className="text-blue-600">(Looking up...)</span>}
+                      <label className="block text-xs font-bold text-ink/80 mb-1">
+                        Pincode * {pincodeLoading && <span className="text-orange">(Looking up...)</span>}
                       </label>
                       <input
                         type="text"
@@ -484,29 +484,29 @@ export default function SignupView() {
                         value={pincode}
                         onChange={(e) => handlePincodeChange(e.target.value)}
                         placeholder="e.g. 302001"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm font-mono focus:outline-none focus:ring-2 focus:ring-orange/25"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">State *</label>
+                      <label className="block text-xs font-bold text-ink/80 mb-1">State *</label>
                       <input
                         type="text"
                         value={stateName}
                         onChange={(e) => setStateName(e.target.value)}
                         placeholder="State"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                      <label className="block text-xs font-bold text-ink/80 mb-1">City *</label>
                       <input
                         type="text"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                         placeholder="City"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                         required
                       />
                     </div>
@@ -515,7 +515,7 @@ export default function SignupView() {
 
                 {/* 7. Passwords */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                     Create Password *
                   </label>
                   <div className="relative flex items-center">
@@ -524,13 +524,13 @@ export default function SignupView() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Min 8 chars, number + special char"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((p) => !p)}
-                      className="absolute right-3 text-slate-400 hover:text-slate-700"
+                      className="absolute right-3 text-muted hover:text-ink/80"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -538,7 +538,7 @@ export default function SignupView() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-ink/80 mb-1.5">
                     Confirm Password *
                   </label>
                   <input
@@ -546,18 +546,18 @@ export default function SignupView() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-rule text-sm focus:outline-none focus:ring-2 focus:ring-orange/25"
                     required
                   />
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-4 border-t border-rule flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="px-6 py-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition-colors"
+                  className="px-6 py-3 rounded-xl border border-rule hover:bg-ivory-deep text-ink/80 font-bold text-sm transition-colors"
                 >
                   Clear
                 </button>
@@ -565,7 +565,7 @@ export default function SignupView() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-8 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 flex items-center gap-2 transition-all disabled:opacity-60"
+                  className="px-8 py-3 rounded-xl bg-gradient-to-r bg-orange hover:bg-orange-dark text-white font-bold text-sm shadow-md shadow-orange/20 flex items-center gap-2 transition-all disabled:opacity-60"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{submitting ? 'Submitting...' : 'Submit Application'}</span>
