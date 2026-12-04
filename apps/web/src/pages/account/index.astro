@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
-import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import AccountDashboard from '../../components/auth/AccountDashboard';
 ---
 
@@ -11,13 +10,12 @@ import AccountDashboard from '../../components/auth/AccountDashboard';
   headerTheme="light"
   description="Sign in, manage your Shree Computers & Printers account, and view submitted print briefs."
 >
-  <section class="page-hero container-shell pb-8">
+  <section class="page-hero container-shell pb-6 font-sans">
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Account' }]} />
     <div class="page-hero-grid items-end">
       <div>
-        <div class="reg-label">
-          <span class="text-orange"><RegistrationMark size={14} /></span>
-          <span>[ CLIENT PORTAL · AUTH0 ]</span>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+          CLIENT PORTAL
         </div>
         <h1>
           Your Print Studio<br />
@@ -27,7 +25,7 @@ import AccountDashboard from '../../components/auth/AccountDashboard';
     </div>
   </section>
 
-  <section class="pb-20 container-shell">
+  <section class="pb-16 container-shell font-sans">
     <AccountDashboard client:only="react" />
   </section>
 </BaseLayout>

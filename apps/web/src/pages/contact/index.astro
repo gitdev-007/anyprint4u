@@ -2,44 +2,42 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import ContactForm from '../../components/forms/ContactForm';
-import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import { siteConfig } from '../../data/site';
 ---
 
 <BaseLayout
   title="Contact & Enquiries | Shree Computers & Printers"
   current="contact"
-  headerTheme="dark"
+  headerTheme="light"
   description="Request a printing, packaging or corporate gifting quote from Shree Computers & Printers in Jaipur."
 >
-  <section class="dark-grid-surface page-hero border-b border-ivory/10">
+  <section class="page-hero bg-slate-50/70 border-b border-slate-200 font-sans">
     <div class="container-shell">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5 space-y-6" data-reveal>
-          <div class="reg-label reg-label--ivory">
-            <span class="text-orange"><RegistrationMark size={14} /></span>
-            <span>[ START A CONVERSATION ]</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-5" data-reveal>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+            START A CONVERSATION
           </div>
 
-          <h1 class="reg-heading reg-heading--lg text-ivory">
-            Tell us what<br />you have in <span class="text-orange">mind.</span>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight m-0">
+            Tell us what<br />you have in <span class="text-pink-600">mind.</span>
           </h1>
 
-          <p class="text-sm text-ivory/75 leading-relaxed max-w-md mb-0">
+          <p class="text-sm text-slate-600 leading-relaxed max-w-md mb-0">
             Whether you know exactly what you need or are still figuring out the right paper, carton or gift combination, share your requirement and our Jaipur team will take it from there.
           </p>
 
-          <div class="pt-6 border-t border-ivory/15 font-mono text-xs text-ivory/75 space-y-2 leading-relaxed">
-            <strong class="block text-ivory font-sans text-sm">{siteConfig.brandName}</strong>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600 space-y-2 leading-relaxed shadow-sm">
+            <strong class="block text-slate-900 text-sm font-extrabold">{siteConfig.brandName}</strong>
             <div>{siteConfig.location}</div>
-            <div data-jaipur-time class="text-spink">Jaipur · IST</div>
-            <div class="pt-2">
-              <span class="text-ivory/50 uppercase tracking-wider text-[10px] block">Email</span>
+            <div data-jaipur-time class="text-sky-600 font-semibold">Jaipur · IST</div>
+            <div class="pt-2 border-t border-slate-100">
+              <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] block mb-0.5">Email</span>
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
-                class="text-ivory hover:text-orange transition-colors underline underline-offset-4"
+                class="text-sky-600 hover:text-sky-700 font-bold transition-colors underline underline-offset-4"
               >
                 {siteConfig.contactEmail}
               </a>
@@ -48,7 +46,7 @@ import { siteConfig } from '../../data/site';
         </div>
 
         <div class="lg:col-span-7" data-reveal style="--reveal-delay: 80ms">
-          <ContactForm client:load theme="dark" />
+          <ContactForm client:load theme="light" />
         </div>
       </div>
     </div>

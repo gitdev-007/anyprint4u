@@ -8,34 +8,35 @@ interface Props {
 const { products } = Astro.props;
 ---
 
-<div class="detail-grid">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 font-sans">
   {
     products.map((item, index) => (
-      <article class="proof-card group" data-reveal style={`--reveal-delay:${index * 80}ms`}>
-        <div class="proof-card__top">
-          <span>FORMAT 0{index + 1}</span>
-          <span>SPEC REFERENCE</span>
-        </div>
+      <article
+        class="group bg-white rounded-2xl border border-slate-200 hover:border-sky-300 hover:shadow-lg transition-all p-5 flex flex-col justify-between"
+        data-reveal
+        style={`--reveal-delay:${index * 60}ms`}
+      >
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Format 0{index + 1}</span>
+            <span class="text-sky-600">Spec Reference</span>
+          </div>
 
-        <div class="crop-frame">
-          <span class="crop-corner crop-corner--tl" aria-hidden="true" />
-          <span class="crop-corner crop-corner--tr" aria-hidden="true" />
-          <span class="crop-corner crop-corner--bl" aria-hidden="true" />
-          <span class="crop-corner crop-corner--br" aria-hidden="true" />
-          <div class="proof-card__media">
+          <div class="rounded-xl overflow-hidden bg-slate-100 aspect-[4/3]">
             <img
               src={item.image}
               alt={item.alt ?? item.title}
               width="900"
               height="750"
               loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
           </div>
         </div>
 
-        <div class="proof-card__bottom">
-          <h3 class="text-lg font-extrabold tracking-tight text-ink mb-2">{item.title}</h3>
-          <p class="text-xs text-[#54524d] leading-relaxed mb-0">{item.text}</p>
+        <div class="pt-4 mt-4 border-t border-slate-100">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1.5">{item.title}</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-0">{item.text}</p>
         </div>
       </article>
     ))

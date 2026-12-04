@@ -280,7 +280,7 @@ export default function SuperHeader() {
           <AuthNavButton />
 
           <a
-            href="/contact/"
+            href="/cart/"
             className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs transition-colors"
           >
             <ShoppingBag className="w-4 h-4" />

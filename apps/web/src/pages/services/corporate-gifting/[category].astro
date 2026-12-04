@@ -2,7 +2,6 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
 import CTASection from '../../../components/ui/CTASection.astro';
-import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
 import { corporateGiftingCatalog, getGiftingCategoryByKey } from '../../../data/gifting';
 
 export function getStaticPaths() {
@@ -22,7 +21,7 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
   headerTheme="light"
   description={group.summary}
 >
-  <section class="page-hero container-shell">
+  <section class="page-hero container-shell font-sans">
     <Breadcrumb
       items={[
         { label: 'Home', href: '/' },
@@ -32,9 +31,8 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
     />
     <div class="page-hero-grid">
       <div>
-        <div class="reg-label">
-          <span class="text-orange"><RegistrationMark size={14} /></span>
-          <span>[ {group.num} · CORPORATE GIFTING · {group.title.toUpperCase()} ]</span>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+          {group.num} · Corporate Gifting · {group.title}
         </div>
         <h1>
           {group.title.split(' ')[0]}<br />
@@ -44,72 +42,67 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
       <div class="space-y-4">
         <p class="page-hero-copy mb-0">{group.summary}</p>
         <div class="flex flex-wrap gap-3">
-          <a href="/services/corporate-gifting/" class="pill-btn">
-            <span class="pill-btn__icon">
-              <RegistrationMark size={12} />
-            </span>
-            <span>← All Gifting Categories</span>
+          <a
+            href="/services/corporate-gifting/"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-sky-300 text-slate-700 text-xs font-bold transition-colors"
+          >
+            ← All Gifting Categories
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="pb-16 lg:pb-24 container-shell">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-rule">
-      <div class="font-mono text-[11px] tracking-[0.14em] uppercase font-bold text-ink flex items-center gap-2">
-        <span class="inline-block w-2 h-2 bg-orange" aria-hidden="true" />
+  <section class="pb-16 lg:pb-24 container-shell font-sans">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-slate-200">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-600" aria-hidden="true" />
         <span>{group.title} — All Models &amp; Branding Options</span>
       </div>
-      <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
+      <span class="text-xs font-semibold text-slate-500">
         0{group.items.length} Product{group.items.length > 1 ? 's' : ''} · Click any item to configure
       </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {
         group.items.map((item, idx) => (
           <a
             href={`/services/corporate-gifting/${group.key}/${item.id}/`}
-            class="proof-card group relative overflow-hidden flex flex-col justify-between"
+            class="group bg-white rounded-2xl border border-slate-200 hover:border-sky-300 hover:shadow-lg transition-all p-5 flex flex-col justify-between"
             data-reveal
-            style={`--reveal-delay:${(idx % 3) * 80}ms`}
+            style={`--reveal-delay:${(idx % 3) * 60}ms`}
           >
-            <div>
-              <div class="proof-card__top">
-                <span class="font-bold text-ink">{item.weightBadge}</span>
-                <span class="text-orange font-bold">{item.materialTag}</span>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+                <span class="text-slate-700">{item.weightBadge}</span>
+                <span class="text-pink-600">{item.materialTag}</span>
               </div>
 
-              <div class="crop-frame">
-                <span class="crop-corner crop-corner--tl" aria-hidden="true" />
-                <span class="crop-corner crop-corner--tr" aria-hidden="true" />
-                <span class="crop-corner crop-corner--bl" aria-hidden="true" />
-                <span class="crop-corner crop-corner--br" aria-hidden="true" />
-                <div class="proof-card__media">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    width="960"
-                    height="720"
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                  />
-                </div>
+              <div class="rounded-xl overflow-hidden bg-slate-100 aspect-[4/3]">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="960"
+                  height="720"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
               </div>
 
-              <div class="proof-card__bottom">
-                <div class="flex items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-muted mb-2">
-                  <span class="inline-block w-2.5 h-2.5" style={`background:${item.accentColor}`} aria-hidden="true" />
+              <div>
+                <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                  <span class="inline-block w-2.5 h-2.5 rounded-full" style={`background:${item.accentColor}`} aria-hidden="true" />
                   <span>{group.title} · {item.trimSize}</span>
                 </div>
-                <h2 class="text-lg sm:text-xl font-black tracking-tight text-ink mb-3 group-hover:text-orange transition-colors">
+                <h2 class="text-lg font-extrabold tracking-tight text-slate-900 mb-2.5 group-hover:text-sky-700 transition-colors">
                   {item.title}
                 </h2>
-                <ul class="space-y-1.5 text-xs text-[#4f4d47] leading-relaxed pl-0 list-none mb-4">
+                <ul class="space-y-1 text-xs text-slate-600 leading-relaxed pl-0 list-none mb-3">
                   {
                     item.features.map((feat) => (
                       <li class="flex items-start gap-2">
-                        <span class="text-orange font-bold mt-0.5" aria-hidden="true">✓</span>
+                        <span class="text-sky-600 font-bold mt-0.5" aria-hidden="true">✓</span>
                         <span>{feat}</span>
                       </li>
                     ))
@@ -118,9 +111,9 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
               </div>
             </div>
 
-            <div class="pt-3 border-t border-rule flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase">
-              <span class="text-muted">{item.variants.length} Finishes</span>
-              <span class="font-bold text-ink group-hover:text-orange transition-colors">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-400">{item.variants.length} Finishes</span>
+              <span class="text-sky-600 group-hover:translate-x-0.5 transition-transform">
                 Configure &amp; Specs →
               </span>
             </div>
@@ -129,9 +122,8 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
       }
     </div>
 
-    <!-- Quick Switch to Other Gifting Categories -->
-    <div class="mt-14 pt-8 border-t border-rule">
-      <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-muted mb-4">
+    <div class="mt-14 pt-8 border-t border-slate-200">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-4">
         Explore Other Corporate Gifting Categories
       </div>
       <div class="flex flex-wrap gap-2.5">
@@ -139,7 +131,7 @@ const otherGroups = corporateGiftingCatalog.filter((g) => g.key !== group.key);
           otherGroups.map((other) => (
             <a
               href={`/services/corporate-gifting/${other.key}/`}
-              class="px-3.5 py-2 border border-rule bg-white text-xs font-bold text-ink hover:border-orange hover:text-orange transition-colors"
+              class="px-4 py-2 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:border-sky-400 hover:text-sky-700 transition-colors"
             >
               {other.title} →
             </a>

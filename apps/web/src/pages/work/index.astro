@@ -3,26 +3,24 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import PortfolioGallery from '../../components/portfolio/PortfolioGallery.astro';
 import CTASection from '../../components/ui/CTASection.astro';
-import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import { portfolioProjects } from '../../data/portfolio';
 ---
 
 <BaseLayout
   title="Selected Work | Shree Computers & Printers"
   current="work"
-  headerTheme="dark"
+  headerTheme="light"
   description="Explore print, packaging and corporate gifting concepts from Shree Computers & Printers in Jaipur."
 >
-  <section class="dark-grid-surface page-hero border-b border-ivory/10">
+  <section class="page-hero bg-white border-b border-slate-200 font-sans">
     <div class="container-shell">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Work' }]} />
       <div class="page-hero-grid">
         <div>
-          <div class="reg-label reg-label--ivory">
-            <span class="text-orange"><RegistrationMark size={14} /></span>
-            <span>[ A selection of what we make ]</span>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+            Selected Work &amp; Print Proofs
           </div>
-          <h1 class="text-ivory">
+          <h1>
             Every job,<br />in <em>register.</em>
           </h1>
         </div>
@@ -33,7 +31,7 @@ import { portfolioProjects } from '../../data/portfolio';
     </div>
   </section>
 
-  <section class="py-16 lg:py-24 container-shell">
+  <section class="py-12 lg:py-16 container-shell font-sans">
     <PortfolioGallery items={portfolioProjects} />
   </section>
 

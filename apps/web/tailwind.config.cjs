@@ -4,16 +4,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ivory: '#F5F2EB',
-        'ivory-deep': '#EAE5DA',
-        ink: '#171717',
-        'ink-surface': '#212121',
-        orange: '#FF5A36',
-        'orange-dark': '#E04422',
-        eblue: '#444DCE',
-        spink: '#F2B8D4',
-        rule: '#DAD5CA',
-        muted: '#6E6B65',
+        ivory: '#FFFFFF',
+        'ivory-deep': '#F8FAFC',
+        ink: '#0F172A',
+        'ink-surface': '#1E293B',
+        orange: '#0284C7',
+        'orange-dark': '#0369A1',
+        eblue: '#0284C7',
+        spink: '#DB2777',
+        rule: '#E2E8F0',
+        muted: '#64748B',
       },
       fontFamily: {
         sans: ['Inter', 'Arial', 'sans-serif'],

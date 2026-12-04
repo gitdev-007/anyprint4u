@@ -4,7 +4,6 @@ import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 import ServiceGrid from '../../components/services/ServiceGrid.astro';
 import ServiceSwatches from '../../components/home/ServiceSwatches';
 import CTASection from '../../components/ui/CTASection.astro';
-import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import { servicePages } from '../../data/services';
 import { siteConfig } from '../../data/site';
 ---
@@ -12,19 +11,18 @@ import { siteConfig } from '../../data/site';
 <BaseLayout
   title="Printing & Design Services | Shree Computers & Printers"
   current="services"
-  headerTheme="dark"
+  headerTheme="light"
   description="Visiting cards, flyers, brochures, packaging, business stationery, posters, banners and corporate gifting in Jaipur."
 >
-  <section class="dark-grid-surface page-hero border-b border-ivory/10">
+  <section class="page-hero bg-white border-b border-slate-200 font-sans">
     <div class="container-shell">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
       <div class="page-hero-grid">
         <div>
-          <div class="reg-label reg-label--ivory">
-            <span class="text-orange"><RegistrationMark size={14} /></span>
-            <span>[ Print, packaging &amp; gifting ]</span>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+            Print, Packaging &amp; Gifting
           </div>
-          <h1 class="text-ivory">
+          <h1>
             Good work starts<br />with <em>good details.</em>
           </h1>
         </div>
@@ -37,18 +35,17 @@ import { siteConfig } from '../../data/site';
 
   <ServiceSwatches client:load items={siteConfig.swatchServices} />
 
-  <section class="py-20 lg:py-24 container-shell">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12" data-reveal>
+  <section class="py-14 lg:py-20 container-shell font-sans">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
       <div>
-        <div class="reg-label mb-3">
-          <span class="text-orange"><RegistrationMark size={14} /></span>
-          <span>[ ALL SERVICE SPECIFICATIONS ]</span>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 mb-1">
+          ALL SERVICE SPECIFICATIONS
         </div>
-        <h2 class="reg-heading text-3xl sm:text-5xl text-ink">
-          Every sheet &amp; box,<br />tailored to spec.
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 m-0">
+          Every sheet &amp; box, <span class="text-pink-600">tailored to spec.</span>
         </h2>
       </div>
-      <span class="font-mono text-xs tracking-widest uppercase text-muted">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
         0{servicePages.length} Services
       </span>
     </div>

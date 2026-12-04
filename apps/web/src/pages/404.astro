@@ -1,35 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RegistrationMark from '../components/ui/RegistrationMark.astro';
 ---
 
 <BaseLayout title="Page not found | Shree Computers & Printers" headerTheme="light">
-  <section class="page-hero container-shell">
-    <div class="reg-label">
-      <span class="text-orange"><RegistrationMark size={14} /></span>
-      <span>[ 404 / Not found ]</span>
-    </div>
-    <h1>
-      That page<br />isn't <em>here.</em>
-    </h1>
-    <p class="page-hero-copy">
-      The page you are looking for may have moved or no longer exists. Return home or browse our printing and gifting services.
-    </p>
-    <div class="flex flex-wrap items-center gap-3 mt-8">
-      <a class="pill-btn pill-btn--orange" href="/">
-        <span class="pill-btn__icon">
-          <RegistrationMark size={13} />
-        </span>
-        <span>Back home</span>
-        <span aria-hidden="true">→</span>
-      </a>
-      <a class="pill-btn pill-btn--ivory-outline" href="/services/">
-        <span class="pill-btn__icon">
-          <RegistrationMark size={13} />
-        </span>
-        <span>Browse services</span>
-        <span aria-hidden="true">→</span>
-      </a>
+  <section class="page-hero container-shell font-sans py-16">
+    <div class="max-w-xl space-y-4">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-sky-600">
+        404 · Page Not Found
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 m-0">
+        That page isn&apos;t <span class="text-pink-600">here.</span>
+      </h1>
+      <p class="text-sm text-slate-500 leading-relaxed m-0">
+        The page you are looking for may have moved or no longer exists. Return home or browse our printing and gifting services.
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-3">
+        <a
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
+          href="/"
+        >
+          <span>Back home</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-slate-200 hover:border-sky-300 text-slate-700 text-xs font-bold transition-colors"
+          href="/services/"
+        >
+          <span>Browse services</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

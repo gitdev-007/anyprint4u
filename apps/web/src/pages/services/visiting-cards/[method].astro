@@ -2,7 +2,6 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
 import CTASection from '../../../components/ui/CTASection.astro';
-import RegistrationMark from '../../../components/ui/RegistrationMark.astro';
 import { visitingCardCatalog } from '../../../data/services';
 import type { VisitingCardMethodGroup } from '../../../data/services';
 
@@ -28,7 +27,7 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
   description={group.summary}
   ogImage={group.items[0]?.image}
 >
-  <section class="page-hero container-shell">
+  <section class="page-hero container-shell font-sans">
     <Breadcrumb
       items={[
         { label: 'Home', href: '/' },
@@ -40,9 +39,8 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
 
     <div class="page-hero-grid">
       <div>
-        <div class="reg-label">
-          <span class="text-orange"><RegistrationMark size={14} /></span>
-          <span>[ {group.num} · Visiting Cards · {group.title} ]</span>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+          {group.num} · Visiting Cards · {group.title}
         </div>
         <h1>
           {group.key === 'offset' ? (
@@ -57,25 +55,22 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
         </h1>
       </div>
 
-      <div class="space-y-5">
+      <div class="space-y-4">
         <p class="page-hero-copy mb-0">{group.summary}</p>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="/services/visiting-cards/" class="pill-btn pill-btn--ivory-outline">
-            <span class="pill-btn__icon">
-              <RegistrationMark size={12} />
-            </span>
-            <span>← All Processes</span>
+          <a
+            href="/services/visiting-cards/"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-sky-300 text-slate-700 text-xs font-bold transition-colors"
+          >
+            ← All Processes
           </a>
 
           {otherGroup && (
             <a
               href={`/services/visiting-cards/${otherGroup.key}/`}
-              class="pill-btn pill-btn--ink-solid"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition-colors"
             >
-              <span class="pill-btn__icon">
-                <RegistrationMark size={12} />
-              </span>
-              <span>Switch to {otherGroup.title} →</span>
+              Switch to {otherGroup.title} →
             </a>
           )}
         </div>
@@ -83,15 +78,15 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
     </div>
   </section>
 
-  <section class="pb-20 lg:pb-28 container-shell">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 mb-10 border-y border-rule" data-reveal>
-      <div class="flex items-center gap-3">
-        <span class="w-2.5 h-2.5 bg-orange inline-block" aria-hidden="true" />
-        <span class="font-mono text-xs tracking-[0.12em] uppercase font-bold text-ink">
+  <section class="pb-16 lg:pb-24 container-shell font-sans">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3.5 mb-8 border-y border-slate-200" data-reveal>
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block" aria-hidden="true" />
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-900">
           {group.title} — All Card Stocks &amp; Finishes
         </span>
       </div>
-      <span class="font-mono text-xs tracking-widest uppercase text-muted">
+      <span class="text-xs font-semibold text-slate-500">
         0{group.items.length} Card Specifications · Click any card for full specs
       </span>
     </div>
@@ -101,54 +96,47 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
         group.items.map((item, idx) => (
           <a
             href={`/services/visiting-cards/${group.key}/${item.id}/`}
-            class="proof-card vc-card-enter group flex flex-col justify-between"
-            style={`--vc-delay:${Math.min(idx, 8) * 60}ms`}
+            class="vc-card-enter group bg-white rounded-2xl border border-slate-200 hover:border-sky-300 hover:shadow-lg transition-all p-5 flex flex-col justify-between"
+            style={`--vc-delay:${Math.min(idx, 8) * 50}ms`}
           >
-            <div>
-              <div class="proof-card__top">
-                <span class="font-bold text-ink">{item.weightBadge}</span>
-                <span class="text-orange font-bold">{item.materialTag}</span>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+                <span class="text-slate-700">{item.weightBadge}</span>
+                <span class="text-pink-600">{item.materialTag}</span>
               </div>
 
-              <div class="crop-frame">
-                <span class="crop-corner crop-corner--tl" aria-hidden="true" />
-                <span class="crop-corner crop-corner--tr" aria-hidden="true" />
-                <span class="crop-corner crop-corner--bl" aria-hidden="true" />
-                <span class="crop-corner crop-corner--br" aria-hidden="true" />
-                <div class="proof-card__media">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    width="960"
-                    height="720"
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                  />
-                </div>
+              <div class="rounded-xl overflow-hidden bg-slate-100 aspect-[4/3]">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="960"
+                  height="720"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
               </div>
 
-              <div class="proof-card__bottom">
-                <div class="flex items-center gap-2 mb-2.5">
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
                   <span
-                    class="w-2.5 h-2.5 inline-block flex-shrink-0"
+                    class="w-2.5 h-2.5 rounded-full inline-block flex-shrink-0"
                     style={`background-color:${item.accentColor}`}
                     aria-hidden="true"
                   />
-                  <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                     {group.title} · {item.trimSize}
                   </span>
                 </div>
 
-                <h2 class="text-lg font-extrabold tracking-tight text-ink mb-3 leading-snug group-hover:text-orange transition-colors">
+                <h3 class="text-lg font-extrabold tracking-tight text-slate-900 mb-2 group-hover:text-sky-700 transition-colors">
                   {item.title}
-                </h2>
+                </h3>
 
-                <ul class="list-none p-0 m-0 space-y-2 mb-5">
+                <ul class="space-y-1 text-xs text-slate-600 leading-relaxed pl-0 list-none mb-3">
                   {
                     item.features.map((feat) => (
-                      <li class="flex items-start gap-2 text-xs text-[#4f4d47] leading-relaxed">
-                        <span class="text-orange mt-0.5 flex-shrink-0" aria-hidden="true">
-                          ✓
-                        </span>
+                      <li class="flex items-start gap-2">
+                        <span class="text-sky-600 font-bold mt-0.5" aria-hidden="true">✓</span>
                         <span>{feat}</span>
                       </li>
                     ))
@@ -157,13 +145,10 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
               </div>
             </div>
 
-            <div class="pt-3 border-t border-rule flex items-center justify-between">
-              <span class="font-mono text-[10px] tracking-widest uppercase text-muted">
-                {item.variants.length} {item.variants.length === 1 ? 'Finish' : 'Finishes'}
-              </span>
-              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] uppercase font-bold text-ink group-hover:text-orange transition-colors">
-                <span>Configure &amp; Specs</span>
-                <span aria-hidden="true">→</span>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-400">{item.variants.length} Finishes</span>
+              <span class="text-sky-600 group-hover:translate-x-0.5 transition-transform">
+                Configure &amp; Specs →
               </span>
             </div>
           </a>
@@ -173,11 +158,11 @@ const otherGroup = visitingCardCatalog.find((g) => g.key !== group.key);
   </section>
 
   <CTASection
-    eyebrow="Ready to print your cards?"
-    headingLine1="Let's put your"
-    headingAccent="cards in register."
-    body="Share your chosen stock weight, finish (Foil, Spot UV, Matt or Gloss) and quantity."
-    buttonHref={`/contact/?service=${encodeURIComponent('Visiting cards')}&grade=${encodeURIComponent(`${group.title} Visiting Cards`)}`}
-    buttonLabel={`Enquire about ${group.title}`}
+    eyebrow={`Ready to print ${group.title} cards?`}
+    headingLine1="Order your batch"
+    headingAccent="with confidence."
+    body="Share your artwork or let our studio typeset your visiting cards on any stock above."
+    buttonHref={`/contact/?service=${encodeURIComponent(`Visiting Cards (${group.title})`)}`}
+    buttonLabel={`Enquire for ${group.title}`}
   />
 </BaseLayout>

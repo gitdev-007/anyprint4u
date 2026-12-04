@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/layout/Breadcrumb.astro';
-import RegistrationMark from '../../components/ui/RegistrationMark.astro';
 import CartCheckoutPage from '../../components/cart/CartCheckoutPage';
 ---
 
@@ -11,13 +10,12 @@ import CartCheckoutPage from '../../components/cart/CartCheckoutPage';
   headerTheme="light"
   description="Review your configured print items, place your order, and complete payment."
 >
-  <section class="page-hero container-shell pb-8">
+  <section class="page-hero container-shell pb-6 font-sans">
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Cart & Checkout' }]} />
     <div class="page-hero-grid items-end">
       <div>
-        <div class="reg-label">
-          <span class="text-orange"><RegistrationMark size={14} /></span>
-          <span>[ PRINT CART · ORDER &amp; PAYMENT ]</span>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+          PRINT CART · ORDER &amp; PAYMENT
         </div>
         <h1>
           Your Print Cart<br />
@@ -27,7 +25,7 @@ import CartCheckoutPage from '../../components/cart/CartCheckoutPage';
     </div>
   </section>
 
-  <section class="pb-20 container-shell">
+  <section class="pb-16 container-shell font-sans">
     <CartCheckoutPage client:only="react" />
   </section>
 </BaseLayout>

@@ -1,6 +1,4 @@
 ---
-import RegistrationMark from './RegistrationMark.astro';
-
 interface Props {
   eyebrow: string;
   headingLine1: string;
@@ -13,28 +11,28 @@ interface Props {
 const { eyebrow, headingLine1, headingAccent, body, buttonHref, buttonLabel } = Astro.props;
 ---
 
-<section class="dark-grid-surface py-20 lg:py-28 border-t border-ivory/10">
-  <div class="container-shell flex flex-col lg:flex-row lg:items-end justify-between gap-10" data-reveal>
-    <div>
-      <div class="reg-label reg-label--ivory mb-4">
-        <span class="text-orange"><RegistrationMark size={14} /></span>
-        <span>[ {eyebrow} ]</span>
+<section class="bg-slate-50 border-t border-slate-200 py-14 lg:py-16 font-sans">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6" data-reveal>
+    <div class="rounded-2xl bg-white border border-slate-200 p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-sm">
+      <div class="space-y-2 max-w-2xl">
+        <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-sky-600">
+          <span>{eyebrow}</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-tight m-0">
+          {headingLine1} <span class="text-pink-600">{headingAccent}</span>
+        </h2>
+        <p class="text-sm text-slate-500 leading-relaxed m-0 pt-1">{body}</p>
       </div>
-      <h2 class="reg-heading reg-heading--lg text-ivory">
-        {headingLine1}<br />
-        <span class="text-orange">{headingAccent}</span>
-      </h2>
-    </div>
 
-    <div class="max-w-sm space-y-5">
-      <p class="text-sm text-ivory/75 leading-relaxed mb-0">{body}</p>
-      <a class="pill-btn pill-btn--orange" href={buttonHref}>
-        <span class="pill-btn__icon">
-          <RegistrationMark size={13} />
-        </span>
-        <span>{buttonLabel}</span>
-        <span aria-hidden="true">→</span>
-      </a>
+      <div class="shrink-0">
+        <a
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm"
+          href={buttonHref}
+        >
+          <span>{buttonLabel}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>

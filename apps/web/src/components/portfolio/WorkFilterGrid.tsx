@@ -18,7 +18,7 @@ export default function WorkFilterGrid({ items }: { items: PortfolioProject[] })
   );
 
   return (
-    <div>
+    <div className="font-sans">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div className="filter-row m-0" role="group" aria-label="Filter showcase categories">
           {filters.map((item) => (
@@ -34,40 +34,44 @@ export default function WorkFilterGrid({ items }: { items: PortfolioProject[] })
           ))}
         </div>
 
-        <div className="font-mono text-xs tracking-widest uppercase text-muted">
-          <strong className="text-ink font-bold">0{filtered.length}</strong> proofs
+        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <strong className="text-slate-900">{filtered.length}</strong> projects
         </div>
       </div>
 
-      <div className="portfolio-grid" aria-live="polite">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" aria-live="polite">
         {filtered.map((item) => (
-          <a className="proof-card group" href={item.href} key={item.title}>
-            <div className="proof-card__top">
-              <span className="ml-auto">{item.label}</span>
-            </div>
+          <a
+            className="group bg-white rounded-2xl border border-slate-200 hover:border-sky-300 hover:shadow-lg transition-all p-5 flex flex-col justify-between"
+            href={item.href}
+            key={item.title}
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span>{item.label}</span>
+                <span className="text-sky-600">View →</span>
+              </div>
 
-            <div className="crop-frame">
-              <span className="crop-corner crop-corner--tl" aria-hidden="true" />
-              <span className="crop-corner crop-corner--tr" aria-hidden="true" />
-              <span className="crop-corner crop-corner--bl" aria-hidden="true" />
-              <span className="crop-corner crop-corner--br" aria-hidden="true" />
-              <div className="proof-card__media">
+              <div className="rounded-xl overflow-hidden bg-slate-100 aspect-[4/3]">
                 <img
                   src={item.image}
                   alt={item.label}
                   width={1400}
                   height={1060}
                   loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
             </div>
 
-            <div className="proof-card__bottom">
-              <h3 className="proof-card__title">{item.title}</h3>
-              <p className="proof-card__tags">{item.tags}</p>
-              <div className="proof-card__badge">
+            <div className="pt-4 mt-4 border-t border-slate-100 space-y-2">
+              <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors m-0">
+                {item.title}
+              </h3>
+              <p className="text-xs text-slate-500 m-0">{item.tags}</p>
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 pt-1">
                 <span
-                  className="proof-card__swatch"
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ background: item.color }}
                   aria-hidden="true"
                 />
@@ -77,7 +81,7 @@ export default function WorkFilterGrid({ items }: { items: PortfolioProject[] })
           </a>
         ))}
         {filtered.length === 0 && (
-          <p className="text-sm text-muted">No showcase items match this category yet.</p>
+          <p className="text-sm text-slate-500">No showcase items match this category yet.</p>
         )}
       </div>
     </div>
